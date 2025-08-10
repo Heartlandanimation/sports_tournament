@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "40eb28e3-bcc3-4015-b737-704151fa55a7",
+		"_postman_id": "08f052ca-627d-4857-887e-a46bd9cbfa53",
 		"name": "Capstone Requests",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "46324343"
+		"_exporter_id": "46314920"
 	},
 	"item": [
 		{
@@ -215,7 +215,10 @@
 			"name": "Get_Users",
 			"request": {
 				"method": "GET",
-				"header": []
+				"header": [],
+				"url": {
+					"raw": ""
+				}
 			},
 			"response": []
 		},
@@ -223,7 +226,10 @@
 			"name": "Update_Username",
 			"request": {
 				"method": "PUT",
-				"header": []
+				"header": [],
+				"url": {
+					"raw": ""
+				}
 			},
 			"response": []
 		},
@@ -231,7 +237,58 @@
 			"name": "Delete_userByID",
 			"request": {
 				"method": "DELETE",
-				"header": []
+				"header": [],
+				"url": {
+					"raw": ""
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create_Tournament",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"sportId\": 1,\r\n  \"name\": \"Summer Cup 2025\",\r\n  \"season\": \"Summer 2025\",\r\n  \"startDate\": \"2025-06-01\",\r\n  \"endDate\": \"2025-06-30\",\r\n  \"numberOfRounds\": 3,\r\n  \"entryFee\": 50,\r\n  \"prizeDescription\": \"Gold Cup\",\r\n  \"location\": \"New York City\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:9000/tournament",
+					"host": [
+						"localhost"
+					],
+					"port": "9000",
+					"path": [
+						"tournament"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create_Tournament Copy",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": ""
+				}
 			},
 			"response": []
 		}

@@ -99,6 +99,38 @@ public class JdbcUserDao implements UserDao {
         return newUser;
     }
 
+    //
+    @Override
+    public void updateUser(int id, User user) throws DaoException {
+        String sql = "UPDATE users SET username = ?, first_name = ?, last_name = ?, email = ? WHERE user_id = ?";
+        try {
+            jdbcTemplate.update(sql,
+                    user.getUsername(),
+                    user.getFirstName(),
+                    user.getLastName(),
+                    user.getEmail(),
+                    id
+            );
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("Data integrity violation", e);
+        }
+    }
+
+    @Override
+    public void deleteUser(int userId) {
+        try {
+//            // First, delete user authorities if you have a separate table
+//            jdbcTemplate.update("DELETE FROM user_authorities WHERE user_id = ?", userId);
+
+            // Then delete the user
+            jdbcTemplate.update("DELETE FROM users WHERE user_id = ?", userId);
+        } catch (CannotGetJdbcConnectionException | DataIntegrityViolationException e) {
+            throw new DaoException("Failed to delete user", e);
+        }
+    }
+
     private User mapRowToUser(SqlRowSet rs) {
         User user = new User();
         user.setId(rs.getInt("user_id"));

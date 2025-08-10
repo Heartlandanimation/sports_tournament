@@ -2,7 +2,9 @@ package com.techelevator.controller;
 
 import com.techelevator.dao.UserDao;
 import com.techelevator.exception.DaoException;
+import com.techelevator.model.RegisterUserDto;
 import com.techelevator.model.User;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -63,5 +65,66 @@ public class UserController {
 
         return user;
     }
+
+    //Add DELETE user function here
+    @ResponseStatus(HttpStatus.NO_CONTENT)  // 204 No Content on successful delete
+    @RequestMapping(path = "/{userId}", method = RequestMethod.DELETE)
+    public void deleteUser(@PathVariable int userId, Principal principal) {
+        try {
+            User existingUser = userDao.getUserById(userId);
+            if (existingUser == null) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found.");
+            }
+
+            // Security check: allow only the user themselves or admin to delete
+            if (!principal.getName().equals(existingUser.getUsername()) && !isAdmin(principal)) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not allowed to delete this account.");
+            }
+
+            userDao.deleteUser(userId);
+        } catch (DaoException e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to delete user.");
+        }
+    }
+
+
+//PUT function right here (updates user information
+    @ResponseStatus(HttpStatus.OK) // 200 OK for successful update
+    @RequestMapping(path = "/{userId}", method = RequestMethod.PUT)
+    public void updateUser(@PathVariable int userId, @Valid @RequestBody User updatedUser, Principal principal) {
+        try {
+            // Optional: Ensure the user exists before updating
+            User existingUser = userDao.getUserById(userId);
+            if (existingUser == null) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found.");
+            }
+
+            // Optional: Security check - only allow account owner or admin
+            if (!principal.getName().equals(existingUser.getUsername()) && !isAdmin(principal)) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not allowed to update this account.");
+            }
+
+            // Make sure the path ID matches the object ID
+            updatedUser.setId(userId);
+
+            // Call DAO to perform update
+            userDao.updateUser(userId, updatedUser);
+
+        } catch (DaoException e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "User update failed.");
+        }
+    }
+
+    // Example of a helper method for admin check (could be in a service)
+    private boolean isAdmin(Principal principal) {
+        User currentUser = userDao.getUserByUsername(principal.getName());
+        if (currentUser == null) {
+            return false;
+        }
+        // Check if authorities contain ROLE_ADMIN
+        return currentUser.getAuthorities().stream()
+                .anyMatch(auth -> "ROLE_ADMIN".equals(auth.getName()));
+    }
+
 
 }

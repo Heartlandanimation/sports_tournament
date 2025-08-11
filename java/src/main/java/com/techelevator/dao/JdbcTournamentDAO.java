@@ -65,14 +65,20 @@ public class JdbcTournamentDAO implements TournamentDao {
                 tournament.getStartDate(),
                 tournament.getEndDate(),
                 tournament.getNumberOfRounds(),
-                organizerId,  // now using the passed organizerId
+                organizerId,
                 tournament.getEntryFee(),
                 tournament.getPrizeDescription(),
                 tournament.getLocation()
         );
 
         tournament.setTournamentId(tournamentId);
-        tournament.setOrganizerId(organizerId); // make sure Tournament model has this setter
+        tournament.setOrganizerId(organizerId);
+
+        // Now fetch the sportName by sportId and set it on tournament
+        String sportNameSql = "SELECT sport_name FROM sport WHERE sport_id = ?";
+        String sportName = jdbcTemplate.queryForObject(sportNameSql, String.class, tournament.getSportId());
+        tournament.setSportName(sportName);
+
         return tournament;
     }
 

@@ -101,7 +101,7 @@ public class JdbcUserDao implements UserDao {
 
     //
     @Override
-    public void updateUser(int id, User user) throws DaoException {
+    public User updateUser(int id, User user) throws DaoException {
         String sql = "UPDATE users SET username = ?, first_name = ?, last_name = ?, email = ? WHERE user_id = ?";
         try {
             jdbcTemplate.update(sql,
@@ -116,10 +116,11 @@ public class JdbcUserDao implements UserDao {
         } catch (DataIntegrityViolationException e) {
             throw new DaoException("Data integrity violation", e);
         }
+        return user;
     }
 
     @Override
-    public void deleteUser(int userId) {
+    public int deleteUser(int userId) {
         try {
 //            // First, delete user authorities if you have a separate table
 //            jdbcTemplate.update("DELETE FROM user_authorities WHERE user_id = ?", userId);
@@ -129,6 +130,7 @@ public class JdbcUserDao implements UserDao {
         } catch (CannotGetJdbcConnectionException | DataIntegrityViolationException e) {
             throw new DaoException("Failed to delete user", e);
         }
+        return userId;
     }
 
     private User mapRowToUser(SqlRowSet rs) {
@@ -140,6 +142,7 @@ public class JdbcUserDao implements UserDao {
         if (role == null) {
             role = "ROLE_USER"; // default role
         }
+        // at this point you don't really need to do the if statements
         user.setAuthorities(role);
         user.setFirstName(rs.getString("first_name"));
         user.setLastName(rs.getString("last_name"));

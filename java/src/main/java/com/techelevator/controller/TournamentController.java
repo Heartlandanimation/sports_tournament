@@ -25,6 +25,7 @@ public class TournamentController {
         return dao.getAllTournament();
     }
 
+    @PreAuthorize("isAuthenticated")
     @RequestMapping(path = "/tournament", method = RequestMethod.POST)
     public ResponseEntity<Tournament> createTournament(@RequestBody Tournament tournament, Principal principal) {
         // Call the DAO to create the tournament and pass the Principal to get the organizerId

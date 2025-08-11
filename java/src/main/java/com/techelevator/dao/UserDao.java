@@ -15,7 +15,7 @@ public interface UserDao {
     User getUserByUsername(String username);
 
     User createUser(RegisterUserDto user);
-    void updateUser(int id, User user) throws DaoException;
+    User updateUser(int id, User user) throws DaoException;
 
-    void deleteUser(int userId);
+    int deleteUser(int userId);
 }

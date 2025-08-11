@@ -67,6 +67,7 @@ public class UserController {
     }
 
     //Add DELETE user function here
+    @PreAuthorize("isAuthenticated()")
     @ResponseStatus(HttpStatus.NO_CONTENT)  // 204 No Content on successful delete
     @RequestMapping(path = "/{userId}", method = RequestMethod.DELETE)
     public void deleteUser(@PathVariable int userId, Principal principal) {
@@ -74,11 +75,6 @@ public class UserController {
             User existingUser = userDao.getUserById(userId);
             if (existingUser == null) {
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found.");
-            }
-
-            // Security check: allow only the user themselves or admin to delete
-            if (!principal.getName().equals(existingUser.getUsername()) && !isAdmin(principal)) {
-                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not allowed to delete this account.");
             }
 
             userDao.deleteUser(userId);
@@ -91,17 +87,12 @@ public class UserController {
 //PUT function right here (updates user information
     @ResponseStatus(HttpStatus.OK) // 200 OK for successful update
     @RequestMapping(path = "/{userId}", method = RequestMethod.PUT)
-    public void updateUser(@PathVariable int userId, @Valid @RequestBody User updatedUser, Principal principal) {
+    public User updateUser(@PathVariable int userId, @Valid @RequestBody User updatedUser, Principal principal) {
         try {
             // Optional: Ensure the user exists before updating
             User existingUser = userDao.getUserById(userId);
             if (existingUser == null) {
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found.");
-            }
-
-            // Optional: Security check - only allow account owner or admin
-            if (!principal.getName().equals(existingUser.getUsername()) && !isAdmin(principal)) {
-                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not allowed to update this account.");
             }
 
             // Make sure the path ID matches the object ID
@@ -113,6 +104,7 @@ public class UserController {
         } catch (DaoException e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "User update failed.");
         }
+        return updatedUser;
     }
 
     // Example of a helper method for admin check (could be in a service)
@@ -125,6 +117,4 @@ public class UserController {
         return currentUser.getAuthorities().stream()
                 .anyMatch(auth -> "ROLE_ADMIN".equals(auth.getName()));
     }
-
-
 }

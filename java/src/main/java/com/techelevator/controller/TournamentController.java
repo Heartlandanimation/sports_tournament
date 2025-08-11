@@ -31,10 +31,15 @@ public class TournamentController {
         this.userDao = userDao;
     }
 
+
     @PreAuthorize("hasRole('ADMIN')")
-    @GetMapping
-    public List<Tournament> getAllTournament() {
-        return tournamentDao.getAllTournament();
+    @RequestMapping(method = RequestMethod.GET)
+    public List<Tournament> getTournaments() {
+        try {
+            return tournamentDao.getTournaments(); // calls the implementation
+        } catch (DaoException e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage(), e);
+        }
     }
 
     @PreAuthorize("hasRole('ADMIN')")

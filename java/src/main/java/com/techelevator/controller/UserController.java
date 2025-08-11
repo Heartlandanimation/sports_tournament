@@ -52,6 +52,11 @@ public class UserController {
         return users;
     }
 
+
+
+
+
+
     @RequestMapping(path = "/{userId}", method = RequestMethod.GET)
     public User getById(@PathVariable int userId, Principal principal) {
         User user = null;

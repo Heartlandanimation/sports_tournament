@@ -10,7 +10,7 @@ public class Tournament {
     private LocalDate startDate;
     private LocalDate endDate;
     private int numberOfRounds;
-    //    private int organizerId;
+    private int organizerId;
     private int entryFee;
     private String prizeDescription;
     private String location;
@@ -110,5 +110,14 @@ public class Tournament {
 
     public void setLocation(String location) {
         this.location = location;
+    }
+
+
+    public int getOrganizerId() {
+        return organizerId;
+    }
+
+    public void setOrganizerId(int organizerId) {
+        this.organizerId = organizerId;
     }
 }

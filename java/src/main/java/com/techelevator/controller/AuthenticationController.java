@@ -1,5 +1,6 @@
 package com.techelevator.controller;
 
+import com.techelevator.dao.TournamentDao;
 import jakarta.validation.Valid;
 
 import com.techelevator.exception.DaoException;
@@ -26,6 +27,8 @@ public class AuthenticationController {
     private final TokenProvider tokenProvider;
     private final AuthenticationManagerBuilder authenticationManagerBuilder;
     private UserDao userDao;
+
+    private TournamentDao tournamentDao;
 
     public AuthenticationController(TokenProvider tokenProvider, AuthenticationManagerBuilder authenticationManagerBuilder, UserDao userDao) {
         this.tokenProvider = tokenProvider;

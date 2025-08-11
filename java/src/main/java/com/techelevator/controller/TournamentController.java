@@ -1,37 +1,53 @@
 package com.techelevator.controller;
 
 import com.techelevator.dao.TournamentDao;
+import com.techelevator.dao.UserDao;
+import com.techelevator.exception.DaoException;
 import com.techelevator.model.Tournament;
+import com.techelevator.model.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.security.Principal;
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 @CrossOrigin
-@PreAuthorize("isAuthenticated")
-@RequestMapping( path = "")
+@RequestMapping("/tournament")
+@PreAuthorize("isAuthenticated()")
 public class TournamentController {
 
-    @Autowired
-    private TournamentDao dao;
+    private final TournamentDao tournamentDao;
+    private final UserDao userDao;
 
-    @RequestMapping(path = "/tournament", method = RequestMethod.GET)
-    public List<Tournament> getAllTournament(){
-        return dao.getAllTournament();
+    @Autowired
+    public TournamentController(TournamentDao tournamentDao, UserDao userDao) {
+        this.tournamentDao = tournamentDao;
+        this.userDao = userDao;
     }
 
-    @PreAuthorize("isAuthenticated")
-    @RequestMapping(path = "/tournament", method = RequestMethod.POST)
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping
+    public List<Tournament> getAllTournament() {
+        return tournamentDao.getAllTournament();
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping
     public ResponseEntity<Tournament> createTournament(@RequestBody Tournament tournament, Principal principal) {
-        // Call the DAO to create the tournament and pass the Principal to get the organizerId
-        Tournament createdTournament = dao.createTournament(tournament, principal);
-        // Return the created tournament with status 201 (Created)
+        String username = principal.getName();
+        User user = userDao.getUserByUsername(username);
+        System.out.println("User fetched: " + user);
+        if (user == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not found.");
+        }
+
+        Tournament createdTournament = tournamentDao.createTournament(tournament, user.getId());
         return new ResponseEntity<>(createdTournament, HttpStatus.CREATED);
     }
-
 }

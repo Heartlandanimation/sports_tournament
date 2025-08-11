@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css">
+    <title>Vite + React</title>
+  </head>
+      <body>
+        <h1>Registration form</h1>
+            <div>
+                <label for="name">First Name:</label>
+                <input type="text" id="name" name="name" required />
+            </div>
+            <div>
+                <label for="name">Last Name:</label>
+                <input type="text" id="name" name="name" required />
+            </div>
+
+            <div>
+                  <label for="email">Email:</label>
+                  <input type="text" id="email" name="email" required />
+            </div>
+      <div>
+        <form> 
+            <label for="Nationality">Nationality: </label>
+            <select id="Nationality" name="Nationality" required>
+            <option value="Unselected">None Selected</option>
+            <option value="apple">White</option>
+            <option value="banana">Black</option>
+            <option value="cherry">Asian</option>
+            <option value="orange">Latino</option>
+          </select>
+        </form>
+      </div>
+
+        <div>
+            <label for="date-of-birth">Date of Birth:</label>
+            <input type="date" id="date-of-birth" name="date-of-birth" />
+        </div>
+        <div>
+            <label for="favorite-sport">Favorite Sport:</label>
+            <select id="Sport" name="sport" required>
+              <option value="Unselected">None Selected</option>
+              <option value="Soccer">Soccer</option>
+              <option value="PickleBall">PickleBall</option>
+              <option value="Volleyball">Volleyball</option>
+              <option value="Basketball">Basketball</option>
+            </select>
+        </div>
+        <div>
+            <label for="Gender">Gender:</label>
+            <select id="Gender" name="Gender" required>
+              <option value="Unselected">None Selected</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+        </div>
+        <div>
+            <label for="confirmation">I confirm the information is correct:</label>
+            <input id="confirmation" name="confirmation" type="checkbox" required />
+        </div>
+        <div>
+            <button type="submit">Submit</button>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

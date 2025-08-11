@@ -6,7 +6,7 @@ import java.security.Principal;
 import java.util.List;
 
 public interface TournamentDao {
-    List<Tournament> getAllTournament();
+    List<Tournament> getTournaments();
 
     Tournament createTournament(Tournament tournament, int organizerId);
 

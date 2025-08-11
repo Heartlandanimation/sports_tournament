@@ -28,7 +28,7 @@ public class JdbcTournamentDAO implements TournamentDao {
     }
 
     @Override
-    public List<Tournament> getAllTournament() {
+    public List<Tournament> getTournaments() {
         List<Tournament> tournaments = new ArrayList<>();
 
         String sql = "SELECT * FROM tournament;";
@@ -39,6 +39,8 @@ public class JdbcTournamentDAO implements TournamentDao {
 
         return tournaments;
     }
+
+
 
     @Override
     public Tournament createTournament(Tournament tournament, int organizerId) {
@@ -69,24 +71,6 @@ public class JdbcTournamentDAO implements TournamentDao {
         return tournament;
     }
 
-//    @Override
-//    public Tournament getTournamentById(int id) {
-//        return null;
-//    }
-//
-//
-//    @Override
-//    public Tournament updateTournament(int id, Tournament tournament) {
-//
-//        return tournament;
-//    }
-//
-//    @Override
-//    public Tournament deleteTournament(int tournamentId) {
-//
-//        return null;
-//    }
-
     private Tournament mapRowToTournament(SqlRowSet rs) {
         Tournament tournament = new Tournament();
 
@@ -106,3 +90,23 @@ public class JdbcTournamentDAO implements TournamentDao {
     }
 
 }
+
+
+
+//    @Override
+//    public Tournament getTournamentById(int id) {
+//        return null;
+//    }
+//
+//
+//    @Override
+//    public Tournament updateTournament(int id, Tournament tournament) {
+//
+//        return tournament;
+//    }
+//
+//    @Override
+//    public Tournament deleteTournament(int tournamentId) {
+//
+//        return null;
+//    }

@@ -31,7 +31,12 @@ public class JdbcTournamentDAO implements TournamentDao {
     public List<Tournament> getTournaments() {
         List<Tournament> tournaments = new ArrayList<>();
 
-        String sql = "SELECT * FROM tournament;";
+        String sql = "SELECT t.tournament_id, t.name, t.season, t.start_date, t.end_date, " +
+                "t.number_of_rounds, t.entry_fee, t.prize_description, t.location, " +
+                "t.sport_id, sp.sport_name, t.organizer_id " +
+                "FROM tournament t " +
+                "JOIN sport sp ON t.sport_id = sp.sport_id";
+
         SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
         while (results.next()) {
             tournaments.add(mapRowToTournament(results));
@@ -85,6 +90,7 @@ public class JdbcTournamentDAO implements TournamentDao {
         tournament.setPrizeDescription(rs.getString("prize_description"));
         tournament.setLocation(rs.getString("location"));
         tournament.setOrganizerId(rs.getInt("organizer_id"));  // <-- Add this line
+        tournament.setSportName(rs.getString("sport_name")); // new field
 
         return tournament;
     }

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import './CreateTournament.css';
+
 
 function CreateTournament() {
   const [formData, setFormData] = useState({
@@ -67,18 +69,54 @@ function CreateTournament() {
 
   return (
     <div>
-      {/* <h2>Create Tournament</h2> */}
+      <h2>Create Tournament</h2>
       <form onSubmit={handleSubmit}>
+
+        <div>
         <input name="sportId" placeholder="Sport ID" value={formData.sportId} onChange={handleChange} required />
-        <input name="name" placeholder="Name" value={formData.name} onChange={handleChange} required />
-        <input name="season" placeholder="Season" value={formData.season} onChange={handleChange} />
-        <input type="date" name="startDate" placeholder="Start Date" value={formData.startDate} onChange={handleChange} required />
+        </div>
+
+        <div>
+          <input name="name" placeholder="Name" value={formData.name} onChange={handleChange} required />
+        </div>
+
+        <div>
+          <input name="season" placeholder="Season" value={formData.season} onChange={handleChange} />
+        </div>
+
+        <div> 
+          <input type="date" name="startDate" placeholder="Start Date" value={formData.startDate} onChange={handleChange} required />
+        </div>
+
+        <div>
         <input type="date" name="endDate" placeholder="End Date" value={formData.endDate} onChange={handleChange} required />
+        </div>
+
+
+        <div>
         <input name="numberOfRounds" placeholder="Number of Rounds" value={formData.numberOfRounds} onChange={handleChange} />
-        <input name="entryFee" placeholder="Entry Fee" value={formData.entryFee} onChange={handleChange} />
-        <input name="prizeDescription" placeholder="Prize Description" value={formData.prizeDescription} onChange={handleChange} />
-        <input name="location" placeholder="Location" value={formData.location} onChange={handleChange} />
-        <button type="submit">Create</button>
+        </div>
+
+
+        <div>
+          <input name="entryFee" placeholder="Entry Fee" value={formData.entryFee} onChange={handleChange} />
+        </div>
+
+
+        <div>
+          <input name="prizeDescription" placeholder="Prize Description" value={formData.prizeDescription} onChange={handleChange} />
+        </div>
+  
+
+        <div>
+          <input name="location" placeholder="Location" value={formData.location} onChange={handleChange} />
+        </div>
+
+
+        <div>
+          <button type="submit">Create</button>
+        </div>
+
       </form>
       {message && <p>{message}</p>}
     </div>

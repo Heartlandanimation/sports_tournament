@@ -1,6 +1,6 @@
 /* Basic styling for the registration page */
 
-body {
+/* body {
     justify-content: center;
     background-color: #0655ff;
     padding-left: 10px;
@@ -118,10 +118,10 @@ button:hover {
     border-radius: 5px;
     outline: none;
     box-shadow: 0 4px 8px rgba(225, 225, 225, 0.7);
-    /*change the 0.7 to control the shadow on the box */
-}
 
-#menu-button:hover {
+} */
+
+/* #menu-button:hover {
  background-color: #d38866;
 }
 
@@ -176,4 +176,4 @@ button:hover {
 
 footer h4{
     font-size: large;
-}
+} */

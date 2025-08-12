@@ -1,37 +1,57 @@
 import logo from './logo.svg';
 import './App.css';
 import React from 'react';
-import CreateTournament from './CreateTournament';
 import Register from './RegisterMember';
 import Login from './LoginMember';
 import HomePage from './HomePage/HomePage';
-import SoccerPage from './CreateTournamentPage/SoccerPage';
 import RegisterUser from './RegisterUserPage/RegisterUser';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import LoginPage from './loginpage/LoginPage';
+import CreateTournament from './CreateTournamentPage/CreateTournament';
 
 function App() {
 
-
-
-
-
-
-
-
-
-
-
-
   return (
-    <div className="App">
-      <HomePage/>
-      <SoccerPage/>
-      <RegisterUser/>
-      {/* below this line is shit tom made */}
 
-      <Register/>
-      <Login/>
-      <CreateTournament />
-    </div>
+
+      <Router>
+        <Routes>
+
+
+
+          <Route path="/homepage" element={<HomePage />} />
+          <Route path="/CreateTournament" element={<CreateTournament />} />
+          <Route path='/registerUser' element={<RegisterUser/>} />
+          <Route path='/Login' element={<LoginPage/>} />
+
+
+
+
+
+
+
+        </Routes>
+      </Router>
+
+
+
+
+
+
+
+
+    
+// // Stuff that is old
+//     <div className="App">
+//       <HomePage/>
+//       <SoccerPage/>
+//       <RegisterUser/>
+//       {/* below this line is shit tom made */}
+
+      // <Register/>
+      // <Login/>
+      // <CreateTournament />
+    // </div>
   );
 }
 

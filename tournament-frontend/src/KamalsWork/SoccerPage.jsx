@@ -1,31 +1,75 @@
+import CreateTournament from '../CreateTournament/CreateTournament';
 import styles from './SoccerPage.module.css';
+import { useState } from "react";
 
+export default function CreateTournamentPage() {
 
-export default function SoccerPage() {
+        const [formData, setFormData] = useState({
+          sportId: '',
+          name: '',
+          season: '',
+          startDate: '',
+          endDate: '',
+          numberOfRounds: '',
+          entryFee: '',
+          prizeDescription: '',
+          location: ''
+        });
 
+  const [message, setMessage] = useState('');
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = async () => {
+    const dataToSend = {
+      sportId: Number(formData.sportId),
+      name: formData.name,
+      season: formData.season,
+      startDate: formData.startDate,
+      endDate: formData.endDate,
+      numberOfRounds: Number(formData.numberOfRounds),
+      entryFee: Number(formData.entryFee),
+      prizeDescription: formData.prizeDescription,
+      location: formData.location
+    };
+
+  try {
+    // ✅ Get token from localStorage
+    const token = localStorage.getItem('jwtToken');
+    if (!token) {
+      throw new Error('You must be logged in as an admin to create a tournament.');
+    }
+
+    const response = await fetch('http://localhost:9000/tournament', {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`  // ✅ Add token here
+      },
+      body: JSON.stringify(dataToSend)
+    });
+  
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`Failed to create tournament: ${response.status} ${errorText}`);
+    }
+  
+    const result = await response.json();
+    setMessage(`Tournament created with ID: ${result.tournamentId}`);
+  } catch (error) {
+    setMessage('Error: ' + error.message);
+  }
+}
 
     return (
-
-
-
         <>
-            {/* <header>
-                <div class="PageTop">
-                    <a href="https://playpass.com/sports-software/league-scheduler" className="topText">Home</a>
-                    <span>
-                        <a href="https://playpass.com/sports-software/league-scheduler" className="topText">Login</a>
-                        <a href="https://playpass.com/sports-software/league-scheduler" className="topText">SignUp</a>
-                    </span>
-                </div>
-            <div class="topic1">
-                <h1>Sports schedule maker</h1>
-                <p class="description">Save time with our free sports league scheduler</p>
-            </div>
-            </header> */}
-            <>
-
-
-                <header>
+ 
+                <main>
                     <div className={styles.headerContainer}>
                         <div className={styles.mainHeading}>
                             
@@ -42,7 +86,10 @@ export default function SoccerPage() {
                             <div className={styles.signUp}>Sign up</div>
                         </div>
                     </div>
-                </header>
+                </main>
+
+
+
                 <div class="topic1">
                     <h2>Sports schedule maker</h2>
                     <p class="description">Save time with our free sports league scheduler</p>
@@ -91,7 +138,6 @@ export default function SoccerPage() {
                     <option value="summer">Summer</option>
                     <option value="spring">Spring</option>
                     <option value="winter">Winter</option>
-
                 </select>
 
                 <p className={styles.scheduler}>Start date</p>
@@ -144,32 +190,40 @@ export default function SoccerPage() {
                     <option value="2">Cincinnati</option>
                     <option value="3">Cleveland</option>
                     <option value="4">Dayton</option>
-                    
                 </select>
-
-
             </header>
 
-        <div className={styles.middleBody}>
-            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Temporibus vitae minima ea tenetur qui recusandae laboriosam odio vero facere beatae in, voluptate deleniti suscipit culpa harum dolor saepe dignissimos quam!</p>
+            <div class="topic2">
+                    <p>Click this button to submit!</p>
+                    <button type="submit">Create</button>
+                </div>
+      
             
 
+        {/* <div className={styles.middleBody}>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Temporibus vitae minima ea tenetur qui recusandae laboriosam odio vero facere beatae in, voluptate deleniti suscipit culpa harum dolor saepe dignissimos quam!</p>
 
+        </div> */}
 
-
-
-
-        </div>
-
-        
-
-
+            
 
         </>
-            </>
+
             )
 
 }
 
-
+        //    {/* <header>
+        //         <div class="PageTop">
+        //             <a href="https://playpass.com/sports-software/league-scheduler" className="topText">Home</a>
+        //             <span>
+        //                 <a href="https://playpass.com/sports-software/league-scheduler" className="topText">Login</a>
+        //                 <a href="https://playpass.com/sports-software/league-scheduler" className="topText">SignUp</a>
+        //             </span>
+        //         </div>
+        //     <div class="topic1">
+        //         <h1>Sports schedule maker</h1>
+        //         <p class="description">Save time with our free sports league scheduler</p>
+        //     </div>
+        //     </header> */}
 

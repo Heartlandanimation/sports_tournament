@@ -1,4 +1,4 @@
-import CreateTournament from '../CreateTournament/CreateTournament';
+import CreateTournament from '../CreateTournamentPage/CreateTournament';
 import styles from './SoccerPage.module.css';
 import { useState } from "react";
 

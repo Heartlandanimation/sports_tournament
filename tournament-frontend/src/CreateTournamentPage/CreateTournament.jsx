@@ -68,7 +68,25 @@ function CreateTournament() {
   }
 
   return (
-    <div>
+<>
+    <header>
+    <div className="header-container">
+      <div id="main-heading">
+        <h1>Create Account</h1>
+      </div>
+      <nav id="main-nav">
+        <button id="menu-button" aria-label="Menu">
+          <span className="icon-placeholder">Menu</span>
+        </button>
+      </nav>
+      <div className="auth-wrapper">
+        <div id="log-in">Log In</div>
+        <div id="home-page">Home</div>
+      </div>
+    </div>
+  </header>
+
+    <div className="container">
       <h2>Create Tournament</h2>
       <form onSubmit={handleSubmit}>
 
@@ -81,8 +99,14 @@ function CreateTournament() {
         </div>
 
         <div>
-          <input name="season" placeholder="Season" value={formData.season} onChange={handleChange} />
-        </div>
+          <select name="season" value={formData.season} onChange={handleChange} required>
+            <option value="">Select Season</option>
+            <option value="spring">Spring</option>
+            <option value="summer">Summer</option>
+            <option value="autumn">Autumn</option>
+            <option value="winter">Winter</option>
+         </select>
+      </div>
 
         <div> 
           <input type="date" name="startDate" placeholder="Start Date" value={formData.startDate} onChange={handleChange} required />
@@ -94,22 +118,55 @@ function CreateTournament() {
 
 
         <div>
-        <input name="numberOfRounds" placeholder="Number of Rounds" value={formData.numberOfRounds} onChange={handleChange} />
-        </div>
+          <select name="numberOfRounds" value={formData.numberOfRounds} onChange={handleChange} required>
+            <option value="">Select Number of Rounds</option>
+            {[...Array(10)].map((_, i) => (
+              <option key={i + 1} value={i + 1}>{i + 1}</option>
+            ))}
+         </select>
+      </div>
 
 
-        <div>
-          <input name="entryFee" placeholder="Entry Fee" value={formData.entryFee} onChange={handleChange} />
-        </div>
+      <div>
+        <select name="entryFee" value={formData.entryFee} onChange={handleChange} required>
+          <option value="">Select amount....</option>
+          <option value="100">$100</option>
+          <option value="200">$200</option>
+          <option value="300">$300</option>
+          <option value="400">$400</option>
+          <option value="500">$500</option>
+          <option value="600">$600</option>
+          <option value="700">$700</option>
+          <option value="800">$800</option>
+          <option value="900">$900</option>
+          <option value="1000">$1000</option>
+        </select>
+      </div>
 
 
-        <div>
-          <input name="prizeDescription" placeholder="Prize Description" value={formData.prizeDescription} onChange={handleChange} />
-        </div>
+      <div>
+        <select 
+          name="prizeDescription" 
+          value={formData.prizeDescription} 
+          onChange={handleChange} 
+          required>
+            <option value="">Select winner's prize....</option>
+            <option value="Gold medal">Gold medal</option>
+            <option value="Silver medal">Silver medal</option>
+            <option value="Bronze medal">Bronze medal</option>
+            <option value="Cash prize">Cash prize</option>
+        </select>
+      </div>
   
 
         <div>
-          <input name="location" placeholder="Location" value={formData.location} onChange={handleChange} />
+          <select name="location" value={formData.location} onChange={handleChange} required>
+          <option value="select number" defaultValue>Select location...</option>
+                    <option value="1">Columbus</option>
+                    <option value="2">Cincinnati</option>
+                    <option value="3">Cleveland</option>
+                    <option value="4">Dayton</option>
+            </select>
         </div>
 
 
@@ -120,6 +177,36 @@ function CreateTournament() {
       </form>
       {message && <p>{message}</p>}
     </div>
+
+<footer>
+<div className="footer-container">
+  <div className="footer-about">
+    <h4>About</h4>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit aspernatur nihil quas veniam
+      laboriosam laudantium tempora optio placeat quos blanditiis, quia consequuntur perferendis corrupti
+      autem vel delectus, qui, ea excepturi.
+    </p>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam incidunt nemo accusantium nostrum enim
+      delectus ad atque explicabo quam consequuntur.
+    </p>
+  </div>
+  <div className="footer-links">
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="#">Find a Team</a></li>
+      <li><a href="#">Find a Tournament</a></li>
+      <li><a href="#">Host a Tournament</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+  </div>
+</div>
+<div className="footer-bottom">
+  <p>&copy; 2025 OurSiteName. All rights reserved.</p>
+</div>
+</footer>
+</>
   );
 }
 

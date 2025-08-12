@@ -8,6 +8,7 @@ import RegisterUser from './RegisterUserPage/RegisterUser';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import LoginPage from './loginpage/LoginPage';
 import CreateTournament from './CreateTournamentPage/CreateTournament';
+import BrowseTournamentsPage from './browseTournamentPage/BrowseTournamentsPage';
 
 function App() {
 
@@ -23,6 +24,7 @@ function App() {
           <Route path="/CreateTournament" element={<CreateTournament />} />
           <Route path='/registerUser' element={<RegisterUser/>} />
           <Route path='/Login' element={<LoginPage/>} />
+          <Route path='/BrowseTournamentsPage' element={<BrowseTournamentsPage/>}/>
 
 
 

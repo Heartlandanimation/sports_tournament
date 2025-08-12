@@ -1,7 +1,68 @@
-import React from 'react';
-import styles from './RegisterUser.css';
+import React, { useState } from 'react';
+import styles from './RegisterUser.css';  // Assuming you want CSS modules or just import CSS
 
 const CreateAccountPage = () => {
+  const [formData, setFormData] = useState({
+    username: '',
+    password: '',
+    confirmPassword: '',
+    firstName: '',
+    lastName: '',
+    email: '',
+    role: 'ROLE_ADMIN',  // Fixed role, same as your Register component
+    confirmation: false
+  });
+
+  const [message, setMessage] = useState('');
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (formData.password !== formData.confirmPassword) {
+      setMessage('Passwords do not match');
+      return;
+    }
+    if (!formData.confirmation) {
+      setMessage('You must confirm the information is correct');
+      return;
+    }
+
+    try {
+      const response = await fetch('http://localhost:9000/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: formData.username,
+          password: formData.password,
+          confirmPassword: formData.confirmPassword,
+          role: formData.role,
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          email: formData.email
+        })
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Registration failed');
+      }
+
+      setMessage('Registration successful! Please log in.');
+      // Optionally reset form here if you want:
+      // setFormData({ username: '', password: '', confirmPassword: '', firstName: '', lastName: '', email: '', role: 'ROLE_ADMIN', confirmation: false });
+    } catch (error) {
+      setMessage(`Error: ${error.message}`);
+    }
+  };
+
   return (
     <>
       <header>
@@ -23,92 +84,101 @@ const CreateAccountPage = () => {
 
       <main>
         <section className="container1">
-          <div>
-            <nav id="credentials-nav">
-              <h1>User Info</h1>
+          <nav id="credentials-nav">
+            <h1>User Info</h1>
 
-              {/* Example image commented out */}
-              {/* <div>
-                <img
-                  id="pickle-ball"
-                  src="src/assets/images/asphalt-tennis-court-5354328_1280.jpg"
-                  alt="Pickle Ball Court"
+            <form onSubmit={handleSubmit}>
+
+              <div>
+                <label htmlFor="username">Username:</label>
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  value={formData.username}
+                  onChange={handleChange}
+                  required
                 />
-              </div> */}
+              </div>
+
+              <div>
+                <label htmlFor="password">Password:</label>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+
+              <div>
+                <label htmlFor="confirm-password">Confirm Password:</label>
+                <input
+                  type="password"
+                  id="confirm-password"
+                  name="confirmPassword"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
 
               <div>
                 <label htmlFor="first-name">First Name:</label>
-                <input type="text" id="first-name" name="first-name" required />
+                <input
+                  type="text"
+                  id="first-name"
+                  name="firstName"
+                  value={formData.firstName}
+                  onChange={handleChange}
+                  required
+                />
               </div>
+
               <div>
                 <label htmlFor="last-name">Last Name:</label>
-                <input type="text" id="last-name" name="last-name" required />
+                <input
+                  type="text"
+                  id="last-name"
+                  name="lastName"
+                  value={formData.lastName}
+                  onChange={handleChange}
+                  required
+                />
               </div>
 
               <div>
                 <label htmlFor="email">Email:</label>
-                <input type="email" id="email" name="email" required />
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                />
               </div>
 
-              {/* Another example image commented out */}
-              {/* <div>
-                <img
-                  id="soccer-kick"
-                  src="src/assets/images/soccer-1678992_1280.jpg"
-                  alt="Soccer Kick"
+              <div>
+                <label htmlFor="confirmation">I confirm the information is correct:</label>
+                <input
+                  id="confirmation"
+                  name="confirmation"
+                  type="checkbox"
+                  checked={formData.confirmation}
+                  onChange={handleChange}
+                  required
                 />
-              </div> */}
-            </nav>
-          </div>
+              </div>
 
-          <nav id="personal-nav">
-            <div>
-              <form>
-                <label htmlFor="nationality">Nationality: </label>
-                <select id="nationality" name="nationality" required>
-                  <option value="Unselected">None Selected</option>
-                  <option value="white">White</option>
-                  <option value="black">Black</option>
-                  <option value="asian">Asian</option>
-                  <option value="latino">Latino</option>
-                </select>
-              </form>
-            </div>
+              <div>
+                <button type="submit">Submit</button>
+              </div>
 
-            <div>
-              <label htmlFor="date-of-birth">Date of Birth:</label>
-              <input type="date" id="date-of-birth" name="date-of-birth" />
-            </div>
-
-            <div>
-              <label htmlFor="favorite-sport">Favorite Sport:</label>
-              <select id="favorite-sport" name="favorite-sport" required>
-                <option value="Unselected">None Selected</option>
-                <option value="soccer">Soccer</option>
-                <option value="pickleball">PickleBall</option>
-                <option value="volleyball">Volleyball</option>
-                <option value="basketball">Basketball</option>
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="gender">Gender:</label>
-              <select id="gender" name="gender" required>
-                <option value="Unselected">None Selected</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="confirmation">I confirm the information is correct:</label>
-              <input id="confirmation" name="confirmation" type="checkbox" required />
-            </div>
-
-            <div>
-              <button type="submit">Submit</button>
-            </div>
+              {message && <p>{message}</p>}
+            </form>
           </nav>
         </section>
       </main>

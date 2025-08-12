@@ -8,3 +8,15 @@ export default function HomeView() {
     </div>
   );
 }
+
+//  do we need to add:
+// export default HomePage;
+// when putting the html in here?
+
+// change class="box" to className="box"
+
+// change <br> to <br />
+
+// self closing tags need a /... img becomes img />
+
+//import the css file... import './file path

@@ -94,3 +94,24 @@ COMMIT;
 
 -- If you want to undo all changes:
 ROLLBACK;
+
+--Join on sport table:
+SELECT
+    t.tournament_id,
+    s.sport_name,
+    t.name AS tournament_name,
+    t.season,
+    t.start_date,
+    t.end_date,
+    t.number_of_rounds,
+    t.organizer_id,
+    t.entry_fee,
+    t.prize_description,
+    t.location
+FROM tournament t
+JOIN sport s
+    ON t.sport_id = s.sport_id;
+
+    FROM tournament t
+    LEFT JOIN sport s
+        ON t.sport_id = s.sport_id;

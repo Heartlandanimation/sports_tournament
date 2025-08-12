@@ -14,6 +14,7 @@ public class Tournament {
     private int entryFee;
     private String prizeDescription;
     private String location;
+    private String sportName;
 
     public Tournament(int tournamentId, int sportId, String name, String season, LocalDate startDate, LocalDate endDate,
                       int numberOfRounds, int entryFee, String prizeDescription, String location) {
@@ -32,6 +33,11 @@ public class Tournament {
     public Tournament(){
 
     }
+
+    public String getSportName() {
+        return sportName;
+    }
+
     public int getTournamentId() {
         return tournamentId;
     }
@@ -119,5 +125,9 @@ public class Tournament {
 
     public void setOrganizerId(int organizerId) {
         this.organizerId = organizerId;
+    }
+
+    public void setSportName(String sportName) {
+        this.sportName = sportName;
     }
 }

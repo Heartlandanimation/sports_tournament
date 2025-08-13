@@ -14,6 +14,9 @@ export default function RegisterView() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [firstName, setFirstName]= useState('');
+  const [lastName, setLastName]= useState('');
+  const [email, setEmail]= useState('');
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -29,6 +32,9 @@ export default function RegisterView() {
         username,
         password,
         confirmPassword,
+        firstName,
+        lastName,
+        email,
         role: 'user',
       })
         .then(() => {
@@ -87,6 +93,49 @@ export default function RegisterView() {
             onChange={(event) => setConfirmPassword(event.target.value)}
           />
         </div>
+        <div className="form-control">
+          <label htmlFor="firstName">First Name:</label>
+          <input
+            type="text"
+            id="firstName"
+            value={firstName}
+            size="50"
+            required
+            onChange={(event) => setFirstName(event.target.value)}
+          />
+
+        </div>
+
+        <div className="form-control">
+          <label htmlFor="lastName">Last Name:</label>
+          <input
+            type="text"
+            id="lastName"
+            value={lastName}
+            size="50"
+            required
+            onChange={(event) => setLastName(event.target.value)}
+          />
+
+        </div>
+
+
+        <div className="form-control">
+          <label htmlFor="email">Email:</label>
+          <input
+            type="text"
+            id="email"
+            value={email}
+            size="50"
+            required
+            onChange={(event) => setEmail(event.target.value)}
+          />
+
+        </div>
+
+        
+
+        
 
         <button type="submit" className={`btn-primary ${styles.formButton}`}>
           Register

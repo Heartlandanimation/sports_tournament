@@ -40,17 +40,18 @@ const HomePage = () => {
           <section className="sports-grid">
             <div className="row">
               <div className="box">
-                {/* <img src="images/soccer.jpg" alt="Soccer Tournament" /> */}
+              <img src="/images/soccer.png" alt="Soccer" />
                 <h3>Soccer</h3>
               </div>
   
               <div className="box">
-                {/* <img src="images/pickleball.jpg" alt="Pickleball Tournament" /> */}
+              <img src="/images/paddles-pickleball-flat-by-Vexels.png" alt="Pickleball Paddles" />
                 <h3>Pickleball</h3>
               </div>
   
               <div className="box">
-                {/* <img src="images/marioKart.jpg" alt="Mario Kart Tournament" /> */}
+              <img src="/images/83403-toy-kart-mario-circuit-graphics-super.png" alt="Mario Kart" />
+
                 <h3>
                   Esport <br /> Mario Kart
                 </h3>
@@ -59,17 +60,19 @@ const HomePage = () => {
   
             <div className="row">
               <div className="box">
-                {/* <img src="images/baseball.jpg" alt="Baseball Tournament" /> */}
+              <img src="/images/pexels-rdne-7005692.jpg" alt="Some description" />
                 <h3>Baseball</h3>
               </div>
   
               <div className="box">
-                {/* <img src="images/chess.jpg" alt="Chess Tournament" /> */}
+              <img src="/images/checkmate-1511866_1280.jpg" alt="Chess board" />
+
                 <h3>Chess</h3>
               </div>
   
               <div className="box">
-                {/* <img src="images/pokemon.jpg" alt="Pokemon Unite Tournament" /> */}
+              <img src="/images/104562-detective-movie-pikachu-pokemon-free-transparent-image-hd.png" alt="Detective Pikachu" />
+
                 <h3>
                   Esport <br /> Pokemon Unite
                 </h3>

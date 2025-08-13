@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
 
-import Register from './RegisterMember';
+// import Register from './RegisterMember';
 import LoginPage from './loginpage/LoginPage';
 import HomePage from './HomePage/HomePage';
 import RegisterUser from './RegisterUserPage/RegisterUser';

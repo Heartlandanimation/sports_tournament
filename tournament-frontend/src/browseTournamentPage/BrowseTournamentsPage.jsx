@@ -1,4 +1,5 @@
 import React from 'react';
+import './browseTournamentPage.css'
 
 const BrowseTournamentsPage = () => {
     return (
@@ -22,11 +23,37 @@ const BrowseTournamentsPage = () => {
   </header> */}
 
 
-        <div>
-            <h1>Browse Tournaments</h1>
-            <p>Welcome to the tournament browsing page!</p>
-            {/* Add your tournament listing components here */}
-        </div>
+<section class="card">
+    <h1>TEsport</h1>
+    <hr class="divider" />
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>TEAM</th>
+            <th>W</th>
+            <th>L</th>
+            <th>WIN</th>
+            <th>GB</th>
+            <th>CONF</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+        
 
 
         <footer>

@@ -5,7 +5,7 @@ const LoginPage = () => {
     return (
         <>
 
-        <header>
+        {/* <header>
         <div className="header-container">
           <div id="main-heading">
             <h1>Create Account</h1>
@@ -20,7 +20,7 @@ const LoginPage = () => {
             <div id="home-page">Home</div>
           </div>
         </div>
-      </header>
+      </header> */}
 
 
 

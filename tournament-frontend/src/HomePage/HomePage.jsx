@@ -4,7 +4,7 @@ import './HomePageStyles.css';
 const HomePage = () => {
     return (
       <div>
-        <header>
+        {/* <header>
           <div className="header-container">
             <div id="main-heading">
               <h1>Main Headline</h1>
@@ -21,7 +21,7 @@ const HomePage = () => {
               <div id="sign-up">Sign Up</div>
             </div>
           </div>
-        </header>
+        </header> */}
   
         <main>
           <section className="tagline">

@@ -65,7 +65,7 @@ const CreateAccountPage = () => {
 
   return (
     <>
-      <header>
+      {/* <header>
         <div className="header-container">
           <div id="main-heading">
             <h1>Create Account</h1>
@@ -80,7 +80,7 @@ const CreateAccountPage = () => {
             <div id="home-page">Home</div>
           </div>
         </div>
-      </header>
+      </header> */}
 
       <main>
         <section className="container1">

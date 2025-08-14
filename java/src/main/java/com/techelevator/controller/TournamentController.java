@@ -5,6 +5,7 @@ import com.techelevator.dao.UserDao;
 import com.techelevator.exception.DaoException;
 import com.techelevator.model.Tournament;
 import com.techelevator.model.User;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,17 +23,17 @@ import java.util.List;
 @PreAuthorize("isAuthenticated()")
 public class TournamentController {
 
-    private final TournamentDao tournamentDao;
-    private final UserDao userDao;
+    private TournamentDao tournamentDao;
+    private UserDao userDao;
 
     @Autowired
-    public TournamentController(TournamentDao tournamentDao, UserDao userDao) {
+    public TournamentController(TournamentDao tournamentDao) {
         this.tournamentDao = tournamentDao;
-        this.userDao = userDao;
+//        this.userDao = userDao;
     }
 
 
-    @PreAuthorize("hasRole('ADMIN')")
+//    @PreAuthorize("hasRole('ADMIN')")
     @RequestMapping(method = RequestMethod.GET)
     public List<Tournament> getTournaments() {
         try {
@@ -43,6 +44,7 @@ public class TournamentController {
     }
 
 //    @PreAuthorize("hasRole('ADMIN')")
+//    @PreAuthorize("hasRole('CAPTAIN')")
     @PostMapping
     public ResponseEntity<Tournament> createTournament(@RequestBody Tournament tournament, Principal principal) {
         String username = principal.getName();
@@ -56,3 +58,24 @@ public class TournamentController {
         return new ResponseEntity<>(createdTournament, HttpStatus.CREATED);
     }
 }
+
+@ResponseStatus(HttpStatus.OK)
+@RequestMapping(path = "/{tournamentId}", method = RequestMethod.PUT)
+public Tournament updateTournament(@PathVariable int tournamentId,
+                                   @Valid @RequestBody Tournament updatedTournament,
+                                   Principal principal) {
+    try {
+        Tournament existingTournament = TournamentDao.getTournamentById(tournamentId);
+        if (existingTournament == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Tournament not found.");
+        }
+
+        updatedTournament.setTournamentId(tournamentId);
+        return tournamentDao.updateTournament(tournamentId, updatedTournament);
+
+    } catch (DaoException e) {
+        throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Tournament update failed.", e);
+    }
+}
+
+

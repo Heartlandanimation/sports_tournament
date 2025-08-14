@@ -2,6 +2,7 @@ package com.techelevator.dao;
 
 import com.techelevator.exception.DaoException;
 import com.techelevator.model.Tournament;
+import com.techelevator.model.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
@@ -82,6 +83,103 @@ public class JdbcTournamentDAO implements TournamentDao {
         return tournament;
     }
 
+    @Override
+    public Tournament updateTournament(int id, Tournament tournament) throws DaoException {
+        String sql = "UPDATE tournament " + // ✅ make sure it's the correct table name
+                "SET sport_id = ?, " +
+                "    name = ?, " +
+                "    season = ?, " +
+                "    start_date = ?, " +
+                "    end_date = ?, " +
+                "    number_of_rounds = ?, " +
+                "    entry_fee = ?, " +
+                "    prize_description = ?, " +
+                "    location = ? " +
+                "WHERE tournament_id = ?";
+
+        try {
+            int rowsAffected = jdbcTemplate.update(sql,
+                    tournament.getSportId(),
+                    tournament.getName(),
+                    tournament.getSeason(),
+                    tournament.getStartDate(),
+                    tournament.getEndDate(),
+                    tournament.getNumberOfRounds(),
+                    tournament.getEntryFee(),
+                    tournament.getPrizeDescription(),
+                    tournament.getLocation(),
+                    id
+            );
+
+            if (rowsAffected == 0) {
+                throw new DaoException("No tournament found with ID: " + id);
+            }
+
+            // Fetch the updated row from DB
+            return getTournamentById(id);
+
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (DataIntegrityViolationException e) {
+            throw new DaoException("Data integrity violation", e);
+        }
+    }
+
+    @Override
+    public int deleteTournament(int tournamentId) {
+        return 0;
+    }
+
+    @Override
+    public Tournament getTournamentById(int tournamentId) {
+        Tournament tournament = null;
+
+        String sql = "SELECT t.tournament_id, t.name, t.season, t.start_date, t.end_date, " +
+                "t.number_of_rounds, t.entry_fee, t.prize_description, t.location, " +
+                "t.sport_id, sp.sport_name, t.organizer_id " +
+                "FROM tournament t " +
+                "JOIN sport sp ON t.sport_id = sp.sport_id " +
+                "WHERE t.tournament_id = ?";
+
+        try {
+            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, tournamentId);
+            if (results.next()) {
+                tournament = mapRowToTournament(results);
+            }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+
+        return tournament;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     private Tournament mapRowToTournament(SqlRowSet rs) {
         Tournament tournament = new Tournament();
 
@@ -102,23 +200,3 @@ public class JdbcTournamentDAO implements TournamentDao {
     }
 
 }
-
-
-
-//    @Override
-//    public Tournament getTournamentById(int id) {
-//        return null;
-//    }
-//
-//
-//    @Override
-//    public Tournament updateTournament(int id, Tournament tournament) {
-//
-//        return tournament;
-//    }
-//
-//    @Override
-//    public Tournament deleteTournament(int tournamentId) {
-//
-//        return null;
-//    }

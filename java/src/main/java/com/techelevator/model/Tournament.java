@@ -130,4 +130,7 @@ public class Tournament {
     public void setSportName(String sportName) {
         this.sportName = sportName;
     }
+
+    public void setId(int tournamentId) {
+    }
 }

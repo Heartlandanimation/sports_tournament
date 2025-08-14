@@ -7,6 +7,7 @@ import UserProfileView from './views/UserProfileView/UserProfileView';
 import MainNav from './components/MainNav/MainNav';
 import ProtectedRoute from './components/ProtectedRoute';
 import CreateTournament from './components/CreateTournament';
+import ViewTournaments from './components/ViewTournaments';
 
 export default function App() {
 
@@ -28,7 +29,8 @@ export default function App() {
                   </ProtectedRoute>
                 }
               />
-              <Route path="/tournament" element={<CreateTournament/>}/>
+              <Route path="/createTournament" element={<CreateTournament/>}/>
+              <Route path="/viewTournament" element={<ViewTournaments/>} />
             </Routes>
 
           </main>

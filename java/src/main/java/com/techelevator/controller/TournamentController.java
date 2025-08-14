@@ -42,7 +42,7 @@ public class TournamentController {
         }
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+//    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<Tournament> createTournament(@RequestBody Tournament tournament, Principal principal) {
         String username = principal.getName();

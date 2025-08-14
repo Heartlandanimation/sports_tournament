@@ -13,7 +13,7 @@ export default function CreateTournament(){
 
     function submitForm(evt) {
         evt.preventDefault();
-        TournamentService.CreateTournament(tournament).then(
+        TournamentService.createTournament(tournament).then(
             (response) => {
                 if(response.status === 201){
                 alert('Tournament created successfully')

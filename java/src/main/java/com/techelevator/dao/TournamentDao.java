@@ -16,6 +16,5 @@ public interface TournamentDao {
 
     Tournament updateTournament(int id, Tournament tournament) throws DaoException;
 
-    int deleteTournament(int tournamentId);
-
+    int deleteTournamentById(int tournamentId);
 }

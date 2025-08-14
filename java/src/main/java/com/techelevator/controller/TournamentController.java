@@ -72,4 +72,11 @@ public class TournamentController {
         // Update the tournament via DAO
         return tournamentDao.updateTournament(tournamentId, updatedTournament);
     }
+
+    @ResponseStatus(HttpStatus.OK)
+    @RequestMapping(path = "/{tournamentId}", method = RequestMethod.DELETE)
+    public void deleteTournament(@PathVariable int tournamentId) {
+        this.tournamentDao.deleteTournamentById(tournamentId);
+    }
+
 }

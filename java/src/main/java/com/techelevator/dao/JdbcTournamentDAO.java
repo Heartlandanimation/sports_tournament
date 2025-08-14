@@ -2,7 +2,6 @@ package com.techelevator.dao;
 
 import com.techelevator.exception.DaoException;
 import com.techelevator.model.Tournament;
-import com.techelevator.model.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
@@ -11,7 +10,6 @@ import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.stereotype.Component;
 
 import javax.sql.DataSource;
-import java.security.Principal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,15 +45,14 @@ public class JdbcTournamentDAO implements TournamentDao {
     }
 
 
-
     @Override
     public Tournament createTournament(Tournament tournament, int organizerId) {
         String sql = """
-        INSERT INTO tournament (sport_id, name, season, start_date, end_date,
-        number_of_rounds, organizer_id, entry_fee, prize_description, location)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        RETURNING tournament_id
-    """;
+                    INSERT INTO tournament (sport_id, name, season, start_date, end_date,
+                    number_of_rounds, organizer_id, entry_fee, prize_description, location)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    RETURNING tournament_id
+                """;
 
         Integer tournamentId = jdbcTemplate.queryForObject(
                 sql,
@@ -125,10 +122,6 @@ public class JdbcTournamentDAO implements TournamentDao {
         }
     }
 
-    @Override
-    public int deleteTournament(int tournamentId) {
-        return 0;
-    }
 
     @Override
     public Tournament getTournamentById(int tournamentId) {
@@ -154,49 +147,42 @@ public class JdbcTournamentDAO implements TournamentDao {
     }
 
 
+    @Override
+    public int deleteTournamentById(int tournamentId) {
+        int tournament = 0;
+
+        String sql = "DELETE FROM tournament WHERE tournament_id = ?";
+
+        try {
+            tournament = jdbcTemplate.update(sql, tournamentId);
+        } catch(CannotGetJdbcConnectionException e){
+                throw new DaoException("Unable to connect to server or database", e);
+            } catch(DataIntegrityViolationException e){
+                throw new DaoException("Data integrity violation", e);
+            }
+            return tournament;
+        }
 
 
+        private Tournament mapRowToTournament (SqlRowSet rs){
+            Tournament tournament = new Tournament();
 
+            tournament.setTournamentId(rs.getInt("tournament_id"));
+            tournament.setSportId(rs.getInt("sport_id"));
+            tournament.setName(rs.getString("name"));
+            tournament.setSeason(rs.getString("season"));
+            tournament.setStartDate(LocalDate.parse(rs.getString("start_date")));
+            tournament.setEndDate(LocalDate.parse(rs.getString("end_date")));
+            tournament.setNumberOfRounds(rs.getInt("number_of_rounds"));
+            tournament.setEntryFee(rs.getInt("entry_fee"));
+            tournament.setPrizeDescription(rs.getString("prize_description"));
+            tournament.setLocation(rs.getString("location"));
+            tournament.setOrganizerId(rs.getInt("organizer_id"));  // <-- Add this line
+            tournament.setSportName(rs.getString("sport_name")); // new field
 
+            return tournament;
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    private Tournament mapRowToTournament(SqlRowSet rs) {
-        Tournament tournament = new Tournament();
-
-        tournament.setTournamentId(rs.getInt("tournament_id"));
-        tournament.setSportId(rs.getInt("sport_id"));
-        tournament.setName(rs.getString("name"));
-        tournament.setSeason(rs.getString("season"));
-        tournament.setStartDate(LocalDate.parse(rs.getString("start_date")));
-        tournament.setEndDate(LocalDate.parse(rs.getString("end_date")));
-        tournament.setNumberOfRounds(rs.getInt("number_of_rounds"));
-        tournament.setEntryFee(rs.getInt("entry_fee"));
-        tournament.setPrizeDescription(rs.getString("prize_description"));
-        tournament.setLocation(rs.getString("location"));
-        tournament.setOrganizerId(rs.getInt("organizer_id"));  // <-- Add this line
-        tournament.setSportName(rs.getString("sport_name")); // new field
-
-        return tournament;
     }
 
-}
+

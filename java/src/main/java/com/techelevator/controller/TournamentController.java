@@ -32,7 +32,7 @@ public class TournamentController {
     }
 
 
-    @PreAuthorize("hasRole('ADMIN')")
+//    @PreAuthorize("hasRole('ADMIN')")
     @RequestMapping(method = RequestMethod.GET)
     public List<Tournament> getTournaments() {
         try {

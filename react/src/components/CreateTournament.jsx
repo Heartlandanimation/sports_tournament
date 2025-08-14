@@ -13,7 +13,7 @@ export default function CreateTournament(){
 
     function submitForm(evt) {
         evt.preventDefault();
-        TournamentService.CreateTournament(tournament).then(
+        TournamentService.createTournament(tournament).then(
             (response) => {
                 if(response.status === 201){
                 alert('Tournament created successfully')
@@ -28,16 +28,19 @@ export default function CreateTournament(){
     return(
 
         <>
+        {JSON.stringify(tournament)}
         <form onSubmit={submitForm}>
-        sports id: <input type='number' onChange={(e) => setTournament({...tournament, sportId: e.target.value})}/><br/> 
+        sportId: <input type='number' onChange={(e) => setTournament({...tournament, sportId: e.target.value})}/><br/> 
         name: <input type='text' onChange={(e) => setTournament({...tournament, name: e.target.value})}/><br/> 
-        start: <input type='date' onChange={(e) => setTournament({...tournament, start: e.target.value})}/><br/> 
-        end: <input type='date' onChange={(e) => setTournament({...tournament, end: e.target.value})}/><br/>
-        rounds: <input type='number'onChange={(e) => setTournament({...tournament, round: e.target.value})}/><br/>
-        fee: <input type= 'number'onChange={(e) => setTournament({...tournament, fee: e.target.value})}/><br/>
-        prize: <input type='text' onChange={(e) => setTournament({...tournament, prize: e.target.value})}/><br/>
+        season: <input type='text' onChange={(e) => setTournament({...tournament, season: e.target.value})}/><br/> 
+        startDate: <input type='calender' onChange={(e) => setTournament({...tournament, startDate: e.target.value})}/><br/> 
+        endDate: <input type='calender' onChange={(e) => setTournament({...tournament, endDate: e.target.value})}/><br/>
+        numberOfRounds: <input type='number'onChange={(e) => setTournament({...tournament, numberOfRounds: e.target.value})}/><br/>
+        organizerId: <input type='number'onChange={(e) => setTournament({...tournament, organizerId: e.target.value})}/><br/>
+        entryFee: <input type= 'number'onChange={(e) => setTournament({...tournament, entryFee: e.target.value})}/><br/>
+        prizeDescription: <input type='text' onChange={(e) => setTournament({...tournament, prizeDescription: e.target.value})}/><br/>
         location: <input type='text' onChange={(e) => setTournament({...tournament, location: e.target.value})}/><br/>
-        sportsName: <input type='text' onChange={(e) => setTournament({...tournament, sportsName: e.target.value})}/><br/>
+        sportName: <input type='text' onChange={(e) => setTournament({...tournament, sportName: e.target.value})}/><br/>
         <input type='submit' value='Submit'/>
         </form>
         </>

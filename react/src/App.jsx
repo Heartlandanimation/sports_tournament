@@ -34,7 +34,7 @@ export default function App() {
               <Route path="/" element={<HomeView />} />
               <Route path="/login" element={<LoginView />} />
               <Route path="/logout" element={<LogoutView />} />
-              <Route path="/users" element={<BrowsePlayersView />} />
+              <Route path="/browseUsers" element={<BrowsePlayersView />} />
               
 
               <Route

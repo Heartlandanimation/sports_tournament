@@ -8,7 +8,7 @@ public class Team {
 
     private String teamName;
 
-    private int captainUserId;
+    private int UserId;
 
     private boolean acceptingMembers;
 
@@ -18,7 +18,7 @@ public class Team {
         this.teamId = teamId;
         this.sportId = sportId;
         this.teamName = teamName;
-        this.captainUserId = captainUserId;
+        this.UserId = captainUserId;
         this.acceptingMembers = acceptingMembers;
         this.numberOfMembers = numberOfMembers;
     }
@@ -47,12 +47,12 @@ public class Team {
         this.teamName = name;
     }
 
-    public int getCaptainUserId() {
-        return captainUserId;
+    public int getUserId() {
+        return UserId;
     }
 
-    public void setCaptainUserId(int captainUserId) {
-        this.captainUserId = captainUserId;
+    public void setUserId(int userId) {
+        this.UserId = userId;
     }
 
     public boolean isAcceptingMembers() {
@@ -78,7 +78,7 @@ public class Team {
                 "teamId=" + teamId +
                 ", sportId=" + sportId +
                 ", teamName='" + teamName + '\'' +
-                ", captainUserId=" + captainUserId +
+                ", captainUserId=" + UserId +
                 ", acceptingMembers=" + acceptingMembers +
                 ", numberOfMembers=" + numberOfMembers +
                 '}';

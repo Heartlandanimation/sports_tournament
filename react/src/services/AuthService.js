@@ -19,4 +19,8 @@ export default {
     return axios.get(`/users/${userId}`);
   },
 
-}
+  getUsers(params) {
+    return axios.get("/users", { params });
+  },
+
+};

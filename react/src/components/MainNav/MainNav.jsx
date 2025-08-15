@@ -32,6 +32,10 @@ export default function MainNav() {
       </div>
 
       <div className='nav-link'>
+        <NavLink to="browseUsers">Browse Players</NavLink>
+      </div>
+
+      <div className='nav-link'>
         <NavLink to="viewTeams">Browse Teams</NavLink>
       </div>
 

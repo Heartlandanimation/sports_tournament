@@ -19,6 +19,10 @@ export default {
     return axios.get(`/users/${userId}`);
   },
 
+  updateUserProfile(userId, data) {
+    return axios.put(`/users/${userId}`, data);
+  },
+
   getUsers(params) {
     return axios.get("/users", { params });
   },

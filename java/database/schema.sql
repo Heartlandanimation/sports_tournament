@@ -57,5 +57,18 @@ CREATE TABLE Match (
     team_2_score INT,
     winning_team_id INT REFERENCES Team(team_id) ON DELETE SET NULL
 );
+
+-- TEAMS
+CREATE TABLE Team (
+    team_id SERIAL PRIMARY KEY,
+    sport_id INT REFERENCES Sport(sport_id) ON DELETE SET NULL,
+    name VARCHAR(100) NOT NULL
+	captain_user_id INTEGER REFERENCES users(user_id)
+	accepting_members BOOLEAN DEFAULT TRUE
+	ADD CONSTRAINT unique_team_name_per_sport
+	UNIQUE (sport_id, name);
+	number_of_members INT;
+);
+
 --ROLLBACK;
 COMMIT TRANSACTION;

@@ -32,7 +32,7 @@ export default function MainNav() {
       </div>
 
       <div className='nav-link'>
-        <NavLink to="browsePlayers">Browse Players</NavLink>
+        <NavLink to="browseUsers">Browse Players</NavLink>
       </div>
 
       <div className='nav-link'>

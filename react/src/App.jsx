@@ -11,10 +11,12 @@ import TeamsView from './views/TeamsView/TeamsView.jsx';
 import JoinTeamView from './views/JoinTeamView/JoinTeamView.jsx';
 import JoinTournamentView from './views/JoinTournamentView/JoinTournamentView.jsx';
 import BrowseTournaments from './views/BrowseTournamentView/BrowseTournaments.jsx';
+import CreateTeamView from './views/CreateTeamView/CreateTeamView.jsx';
 
 export default function App() {
 
   return (
+    <>
     <BrowserRouter>
       <div id="app">
           <MainNav />
@@ -24,8 +26,7 @@ export default function App() {
               <Route path="/register" element={<RegisterView />} />
               <Route path="/createTournament" element={<CreateTournament/>}/>
               <Route path="/browseTournaments" element={<BrowseTournaments/>}/>
-
-
+              <Route path="/createTeam" element={<CreateTeamView/>}/>
               <Route path="/viewTeams" element={<TeamsView/>}/>
               <Route path="/joinTeam" element={<JoinTeamView/>}/>
               <Route path="/joinTournament" element={<JoinTournamentView/>}/>
@@ -48,5 +49,6 @@ export default function App() {
           </main>
       </div>
     </BrowserRouter>
+    </>
   );
 }

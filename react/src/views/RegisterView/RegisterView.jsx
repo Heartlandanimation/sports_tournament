@@ -14,9 +14,11 @@ export default function RegisterView() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [role, setRole] = useState('')
   const [firstName, setFirstName]= useState('');
   const [lastName, setLastName]= useState('');
   const [email, setEmail]= useState('');
+  // const [role, setRole] = useState(''); // Added state for role
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -32,10 +34,11 @@ export default function RegisterView() {
         username,
         password,
         confirmPassword,
+        role,
         firstName,
         lastName,
         email,
-        role: 'user',
+        // role: 'user',
       })
         .then(() => {
           setNotification({ type: 'success', message: 'Registration successful' });
@@ -93,6 +96,24 @@ export default function RegisterView() {
             onChange={(event) => setConfirmPassword(event.target.value)}
           />
         </div>
+
+        {/* Assign Role */}
+        <p>Assign your role here!</p>
+        <div className="form-control">
+          <label htmlFor="role">Role</label>
+          <select
+            id="role"
+            value={role}
+            onChange={(event) => setRole(event.target.value)}
+            required
+          >
+            <option value="">-- Select a role --</option>
+            <option value="ADMIN">Admin</option>
+            <option value="PLAYER">Player</option>
+            <option value="CAPTAIN">Captain</option>
+          </select>
+        </div>
+
         <div className="form-control">
           <label htmlFor="firstName">First Name:</label>
           <input
@@ -103,7 +124,6 @@ export default function RegisterView() {
             required
             onChange={(event) => setFirstName(event.target.value)}
           />
-
         </div>
 
         <div className="form-control">
@@ -116,9 +136,7 @@ export default function RegisterView() {
             required
             onChange={(event) => setLastName(event.target.value)}
           />
-
         </div>
-
 
         <div className="form-control">
           <label htmlFor="email">Email:</label>
@@ -130,12 +148,7 @@ export default function RegisterView() {
             required
             onChange={(event) => setEmail(event.target.value)}
           />
-
         </div>
-
-        
-
-        
 
         <button type="submit" className={`btn-primary ${styles.formButton}`}>
           Register

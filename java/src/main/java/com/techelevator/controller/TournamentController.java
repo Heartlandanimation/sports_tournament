@@ -79,4 +79,18 @@ public class TournamentController {
         this.tournamentDao.deleteTournamentById(tournamentId);
     }
 
+    @ResponseStatus(HttpStatus.OK)
+    @RequestMapping(path = "/{tournamentId}", method = RequestMethod.GET)
+    public Tournament getTournamentById(@PathVariable int tournamentId, Principal principal) {
+        Tournament tournament = null;
+
+        try {
+            tournament = tournamentDao.getTournamentById(tournamentId);
+        }
+        catch (DaoException e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+        }
+        return tournament;
+    }
+
 }

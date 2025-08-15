@@ -14,12 +14,14 @@ export default function MainNav() {
         <NavLink to="/"> Home </NavLink>
       </div>
 
-
-
-
       <div className="nav-link">
         <NavLink to="register"> Create an account </NavLink>
       </div>
+
+      <div className="nav-link">
+        <NavLink to="createTeam"> Create Team</NavLink>
+      </div>
+
 
       <div className='nav-link'>
         <NavLink to="createTournament"> Create Tournament</NavLink>

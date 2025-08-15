@@ -382,6 +382,176 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "register_Team",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0aG9tYXMiLCJhdXRoIjoiUk9MRV9BRE1JTiIsImV4cCI6MTc1NDk1MzgxMH0.ubmlEZoGoC6A89Aure4Qnf72jtVCdc8K13VKh91VvcIPHhrSGGAVi-Lfm996esMLDpA9f6x3wLzkwu6N_Zt-4g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"sportId\": \"1\",\r\n    \"teamName\": \"Ravens\",\r\n    \"userId\": \"3\",\r\n    \"acceptingMembers\": \"true\",\r\n    \"numberOfMembers\": \"12\"\r\n}"
+				},
+				"url": {
+					"raw": "localhost:9000/registerTeam",
+					"host": [
+						"localhost"
+					],
+					"port": "9000",
+					"path": [
+						"registerTeam"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_all_teams",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0aG9tYXMiLCJhdXRoIjoiUk9MRV9BRE1JTiIsImV4cCI6MTc1NDk1MzgxMH0.ubmlEZoGoC6A89Aure4Qnf72jtVCdc8K13VKh91VvcIPHhrSGGAVi-Lfm996esMLDpA9f6x3wLzkwu6N_Zt-4g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "localhost:9000/Team/1",
+					"host": [
+						"localhost"
+					],
+					"port": "9000",
+					"path": [
+						"Team",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get_team_by_Id",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0aG9tYXMiLCJhdXRoIjoiUk9MRV9BRE1JTiIsImV4cCI6MTc1NDk1MzgxMH0.ubmlEZoGoC6A89Aure4Qnf72jtVCdc8K13VKh91VvcIPHhrSGGAVi-Lfm996esMLDpA9f6x3wLzkwu6N_Zt-4g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "localhost:9000/Team/1",
+					"host": [
+						"localhost"
+					],
+					"port": "9000",
+					"path": [
+						"Team",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "modify_team_by_id",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0aG9tYXMiLCJhdXRoIjoiUk9MRV9BRE1JTiIsImV4cCI6MTc1NDk1MzgxMH0.ubmlEZoGoC6A89Aure4Qnf72jtVCdc8K13VKh91VvcIPHhrSGGAVi-Lfm996esMLDpA9f6x3wLzkwu6N_Zt-4g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"sportId\": \"1\",\r\n    \"teamName\": \"Ravens\",\r\n    \"userId\": \"3\",\r\n    \"acceptingMembers\": \"true\",\r\n    \"numberOfMembers\": \"12\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "localhost:9000/Team/1",
+					"host": [
+						"localhost"
+					],
+					"port": "9000",
+					"path": [
+						"Team",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete_team_by_id",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0aG9tYXMiLCJhdXRoIjoiUk9MRV9BRE1JTiIsImV4cCI6MTc1NDk1MzgxMH0.ubmlEZoGoC6A89Aure4Qnf72jtVCdc8K13VKh91VvcIPHhrSGGAVi-Lfm996esMLDpA9f6x3wLzkwu6N_Zt-4g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "localhost:9000/Team/1",
+					"host": [
+						"localhost"
+					],
+					"port": "9000",
+					"path": [
+						"Team",
+						"1"
+					]
+				}
+			},
+			"response": []
 		}
 	],
 	"event": [

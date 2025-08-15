@@ -34,47 +34,7 @@
 			"response": []
 		},
 		{
-			"name": "loginPlayer",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"let jsonData = pm.response.json();\r",
-							"pm.collectionVariables.set(\"token\", jsonData.token);"
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"username\" : \"Thomas\",\r\n    \"password\" : \"Jones\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:9000/login",
-					"host": [
-						"localhost"
-					],
-					"port": "9000",
-					"path": [
-						"login"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "loginOrganizer",
+			"name": "login",
 			"event": [
 				{
 					"listen": "test",
@@ -340,6 +300,84 @@
 					"port": "9000",
 					"path": [
 						"tournament"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get_Tournament_byId",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0aG9tYXMiLCJhdXRoIjoiUk9MRV9BRE1JTiIsImV4cCI6MTc1NDk1MzgxMH0.ubmlEZoGoC6A89Aure4Qnf72jtVCdc8K13VKh91VvcIPHhrSGGAVi-Lfm996esMLDpA9f6x3wLzkwu6N_Zt-4g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"sportId\": 1,\r\n  \"name\": \"Summer Cup 2025\",\r\n  \"season\": \"Summer 2025\",\r\n  \"startDate\": \"2025-06-01\",\r\n  \"endDate\": \"2025-06-30\",\r\n  \"numberOfRounds\": 3,\r\n  \"entryFee\": 50,\r\n  \"prizeDescription\": \"Gold Cup\",\r\n  \"location\": \"New York City\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:9000/tournament",
+					"host": [
+						"localhost"
+					],
+					"port": "9000",
+					"path": [
+						"tournament"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete_Tournament_byId",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0aG9tYXMiLCJhdXRoIjoiUk9MRV9BRE1JTiIsImV4cCI6MTc1NDk1MzgxMH0.ubmlEZoGoC6A89Aure4Qnf72jtVCdc8K13VKh91VvcIPHhrSGGAVi-Lfm996esMLDpA9f6x3wLzkwu6N_Zt-4g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:9000/tournament/1",
+					"host": [
+						"localhost"
+					],
+					"port": "9000",
+					"path": [
+						"tournament",
+						"1"
 					]
 				}
 			},

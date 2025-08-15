@@ -95,7 +95,7 @@ public class TeamController {
     // DELETE: delete team by ID
     @RequestMapping(path = "/{teamId}", method = RequestMethod.DELETE)
     @ResponseStatus(HttpStatus.OK)
-    public void deleteTeamById(@PathVariable int teamId, Principal principal) {
+    public ResponseEntity<String> deleteTeamById(@PathVariable int teamId, Principal principal) {
         Team existingTeam = teamDao.getTeamById(teamId);
         if (existingTeam == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Team not found.");
@@ -109,5 +109,7 @@ public class TeamController {
         // }
 
         teamDao.deleteTeamById(teamId);
+        String message = "The following team was deleted: " + existingTeam.getTeamName() + " (ID: " + existingTeam.getTeamId() + ")";
+        return new ResponseEntity<>(message, HttpStatus.OK);
     }
 }

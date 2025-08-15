@@ -39,13 +39,13 @@ CREATE TABLE tournament (
 );
 -- TEAMS
 CREATE TABLE team (
-    team_id            SERIAL PRIMARY KEY,
-    sport_id           INT REFERENCES sport(sport_id) ON DELETE SET NULL,
-    name               VARCHAR(100) NOT NULL,
-    captain_user_id    INT REFERENCES users(user_id) ON DELETE SET NULL,
-    accepting_members  BOOLEAN DEFAULT TRUE,
-    number_of_members  INT DEFAULT 0,
-    CONSTRAINT unique_team_name_per_sport UNIQUE (sport_id, name)
+    team_id           SERIAL PRIMARY KEY,
+    sport_id          INT REFERENCES sport(sport_id) ON DELETE SET NULL,
+    team_name         VARCHAR(100) NOT NULL,
+    user_id   INT REFERENCES users(user_id) ON DELETE SET NULL,
+    accepting_members BOOLEAN DEFAULT TRUE,
+    number_of_members INT DEFAULT 0,
+    CONSTRAINT unique_team_name_per_sport UNIQUE (sport_id, team_name)
 );
 -- TEAM MEMBERSHIP (many-to-many users<->teams)
 CREATE TABLE team_member (

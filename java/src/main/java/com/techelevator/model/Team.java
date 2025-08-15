@@ -3,22 +3,17 @@ package com.techelevator.model;
 public class Team {
 
     private int teamId;
-
     private int sportId;
-
     private String teamName;
-
-    private int UserId;
-
+    private int userId;
     private boolean acceptingMembers;
-
     private int numberOfMembers;
 
-    public Team(int teamId, int sportId, String teamName, int captainUserId, boolean acceptingMembers, int numberOfMembers) {
+    public Team(int teamId, int sportId, String teamName, int userId, boolean acceptingMembers, int numberOfMembers) {
         this.teamId = teamId;
         this.sportId = sportId;
         this.teamName = teamName;
-        this.UserId = captainUserId;
+        this.userId = userId;
         this.acceptingMembers = acceptingMembers;
         this.numberOfMembers = numberOfMembers;
     }
@@ -39,20 +34,20 @@ public class Team {
         this.sportId = sportId;
     }
 
-    public String getName() {
+    public String getTeamName() {
         return teamName;
     }
 
-    public void setName(String name) {
-        this.teamName = name;
+    public void setTeamName(String teamName) {
+        this.teamName = teamName;
     }
 
     public int getUserId() {
-        return UserId;
+        return userId;
     }
 
     public void setUserId(int userId) {
-        this.UserId = userId;
+        this.userId = userId;
     }
 
     public boolean isAcceptingMembers() {
@@ -71,18 +66,15 @@ public class Team {
         this.numberOfMembers = numberOfMembers;
     }
 
-// OPTIONAL OPTIONAL OPTIONAL
     @Override
     public String toString() {
         return "Team{" +
                 "teamId=" + teamId +
                 ", sportId=" + sportId +
                 ", teamName='" + teamName + '\'' +
-                ", captainUserId=" + UserId +
+                ", userId=" + userId +
                 ", acceptingMembers=" + acceptingMembers +
                 ", numberOfMembers=" + numberOfMembers +
                 '}';
     }
-
-
 }

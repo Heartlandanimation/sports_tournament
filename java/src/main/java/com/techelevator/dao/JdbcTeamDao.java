@@ -60,7 +60,7 @@ public class JdbcTeamDao implements TeamDAO {
         try {
             int newId = jdbcTemplate.queryForObject(sql, int.class,
                     team.getSportId(),
-                    team.getName(),
+                    team.getTeamName(),
                     userId, // comes from logged-in Principal
                     team.isAcceptingMembers(),
                     team.getNumberOfMembers());
@@ -79,7 +79,7 @@ public class JdbcTeamDao implements TeamDAO {
         try {
             int rowsAffected = jdbcTemplate.update(sql,
                     team.getSportId(),
-                    team.getName(),
+                    team.getTeamName(),
                     team.getUserId(),
                     team.isAcceptingMembers(),
                     team.getNumberOfMembers(),

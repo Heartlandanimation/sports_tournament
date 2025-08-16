@@ -68,4 +68,15 @@ CREATE TABLE match_games (
     winning_team_id INT REFERENCES team(team_id) ON DELETE SET NULL,
     CONSTRAINT chk_teams_distinct CHECK (team_1_id IS NULL OR team_2_id IS NULL OR team_1_id <> team_2_id)
 );
+
+CREATE TABLE team_join_request (
+    request_id   SERIAL PRIMARY KEY,
+    team_id      INT REFERENCES team(team_id) ON DELETE CASCADE,
+    user_id      INT REFERENCES users(user_id) ON DELETE CASCADE,
+    status       VARCHAR(20) DEFAULT 'PENDING', -- PENDING, APPROVED, REJECTED
+    request_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (team_id, user_id) -- prevents duplicate requests
+);
+
+
 COMMIT;

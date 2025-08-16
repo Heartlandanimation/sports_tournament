@@ -34,6 +34,33 @@
 			"response": []
 		},
 		{
+			"name": "Register John",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"Thomas\",\r\n    \"password\": \"Jones\",\r\n    \"confirmPassword\": \"Jones\",\r\n    \"role\": \"ADMIN\",\r\n    \"firstName\": \"Thomas\",\r\n    \"lastName\": \"Jones\",\r\n    \"email\": \"ThomasJones@gmail.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:9000/register",
+					"host": [
+						"localhost"
+					],
+					"port": "9000",
+					"path": [
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "login",
 			"event": [
 				{
@@ -188,6 +215,14 @@
 				"url": {
 					"raw": ""
 				}
+			},
+			"response": []
+		},
+		{
+			"name": "__________________",
+			"request": {
+				"method": "GET",
+				"header": []
 			},
 			"response": []
 		},
@@ -384,6 +419,14 @@
 			"response": []
 		},
 		{
+			"name": "__________________",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
 			"name": "register_Team",
 			"request": {
 				"auth": {
@@ -547,6 +590,89 @@
 					"port": "9000",
 					"path": [
 						"Team",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "__________________",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "request to join team",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\" : \"Thomas\",\r\n    \"password\" : \"Jones\"\r\n}"
+				},
+				"url": {
+					"raw": "localhost:9000/teams/1/join-request",
+					"host": [
+						"localhost"
+					],
+					"port": "9000",
+					"path": [
+						"teams",
+						"1",
+						"join-request"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Requests to join my team",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\" : \"Thomas\",\r\n    \"password\" : \"Jones\"\r\n}"
+				},
+				"url": {
+					"raw": "localhost:9000/teams/1/join-requests",
+					"host": [
+						"localhost"
+					],
+					"port": "9000",
+					"path": [
+						"teams",
+						"1",
+						"join-requests"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Requests to join my team Copy",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"message\": \"Player John Doe added to Team Ravens.\",\r\n    \"status\": \"APPROVED\"\r\n}"
+				},
+				"url": {
+					"raw": "localhost:9000/teams/join-request/1",
+					"host": [
+						"localhost"
+					],
+					"port": "9000",
+					"path": [
+						"teams",
+						"join-request",
 						"1"
 					]
 				}

@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+.main {
+  background-color: #E1E1E1;
+  font-family: 'Roboto','Helvetica Neue',Arial,sans-serif;
+  min-height: 100dvh;
+  margin: 0;
+}
+
+.tagline {
+  color: #E73725;
+  font-weight: 700;
+  font-size: 22px;
+  padding: 20px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.sportsGrid {
+  max-width: 1200px;
+  margin: 20px auto 60px;
+  padding: 0 20px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.box {
+  flex: 1;
+  position: relative;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ddd center/cover no-repeat;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  transition: transform .24s ease, box-shadow .24s ease;
+  cursor: pointer;
+}
+
+.box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.28);
+}
+
+.title {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0 16px;
+  width: 100%;
+  text-align: center;
+
+  color: #FFFFFF;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: .5px;
+  text-shadow: 3px 3px 6px rgba(0,0,0,.9);
+  pointer-events: none; /* let clicks go to the card */
+}
+
+/* Mobile */
+@media (max-width: 700px){
+  .row {
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .box { height: 160px; }
+  .title { font-size: 22px; bottom: 14px; }
+}

@@ -82,7 +82,7 @@ public class JdbcTournamentDAO implements TournamentDao {
 
     @Override
     public Tournament updateTournament(int id, Tournament tournament) throws DaoException {
-        String sql = "UPDATE tournament " + // ✅ make sure it's the correct table name
+        String sql = "UPDATE tournament " +
                 "SET sport_id = ?, " +
                 "    name = ?, " +
                 "    season = ?, " +

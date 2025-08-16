@@ -57,7 +57,7 @@ CREATE TABLE team_member (
 CREATE TABLE match_games (
     match_id        SERIAL PRIMARY KEY,
     tournament_id   INT REFERENCES tournament(tournament_id) ON DELETE CASCADE,
-    match_name      VARCHAR(100),
+    match_name      VARCHAR(100) NOT NULL,
     match_date      DATE,
     match_time      TIME,
     location        VARCHAR(100),
@@ -66,6 +66,18 @@ CREATE TABLE match_games (
     team_1_score    INT,
     team_2_score    INT,
     winning_team_id INT REFERENCES team(team_id) ON DELETE SET NULL,
+    round_number INT NOT NULL DEFAULT 1,  -- Track which round this match belongs to
     CONSTRAINT chk_teams_distinct CHECK (team_1_id IS NULL OR team_2_id IS NULL OR team_1_id <> team_2_id)
 );
+
+CREATE TABLE team_join_request (
+    request_id   SERIAL PRIMARY KEY,
+    team_id      INT REFERENCES team(team_id) ON DELETE CASCADE,
+    user_id      INT REFERENCES users(user_id) ON DELETE CASCADE,
+    status       VARCHAR(20) DEFAULT 'PENDING', -- PENDING, APPROVED, REJECTED
+    request_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (team_id, user_id) -- prevents duplicate requests
+);
+
+
 COMMIT;

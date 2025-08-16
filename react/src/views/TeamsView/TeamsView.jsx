@@ -1,5 +1,5 @@
-import React from 'react';
-import styles from './TeamsView.module.css'
+// import React from 'react';
+// import styles from './TeamsView.module.css'
 
 const TeamsView = () => {
     return (

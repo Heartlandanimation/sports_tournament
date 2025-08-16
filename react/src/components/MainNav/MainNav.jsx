@@ -2,7 +2,8 @@ import { useContext } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { UserContext } from '../../context/UserContext';
 // import CreateTournament from '../CreateTournament';
-import logo from "../../assets/RenderedImage.jpg"; 
+import logo from "../../assets/greenTElogo.jpg"; 
+import styles from '../../components/MainNav/MainNav.module.css';
 
 
 export default function MainNav() {
@@ -11,7 +12,7 @@ export default function MainNav() {
   return (
 
 
-    <nav id="main-nav" className="nav-list">
+    <nav id="main-nav" className="nav-link">
     {/* Logo */}
     <div className="logo-container">
       <NavLink to="/">

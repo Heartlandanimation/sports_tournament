@@ -22,6 +22,7 @@ export default function HomeView() {
   const bg = { backgroundImage: `url(${soccerBall})` };
 
   return (
+ 
     <main className={styles.main}>
       <p className={styles.tagline}>
         Browse upcoming events or start your own tournament today. Click on the

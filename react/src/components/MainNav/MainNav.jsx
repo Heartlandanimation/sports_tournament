@@ -25,36 +25,36 @@ export default function MainNav() {
         <NavLink to="/"> Home </NavLink>
       </div>
 
-      <div className="nav-link">
+      <div className={styles.navLink}>
         <NavLink to="register"> Create an account </NavLink>
       </div>
 
-      <div className="nav-link">
+      <div className={styles.navLink}>
         <NavLink to="createTeam"> Create Team</NavLink>
       </div>
 
 
-      <div className='nav-link'>
+      <div className={styles.navLink}>
         <NavLink to="createTournament"> Create Tournament</NavLink>
       </div>
 
-      <div className='nav-link'>
+      <div className={styles.navLink}>
         <NavLink to="browseTournaments">Browse Tournaments</NavLink>
       </div>
 
-      <div className='nav-link'>
+      <div className={styles.navLink}>
         <NavLink to="browseUsers">Browse Players</NavLink>
       </div>
 
-      <div className='nav-link'>
+      <div className={styles.navLink}>
         <NavLink to="viewTeams">Browse Teams</NavLink>
       </div>
 
-      <div className='nav-link'>
+      <div className={styles.navLink}>
         <NavLink to="joinTeam">Join Teams</NavLink>
       </div>
 
-      <div className='nav-link'>
+      <div className={styles.navLink}>
         <NavLink to="joinTournament">Join Tournament</NavLink>
       </div>
 

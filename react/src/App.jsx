@@ -12,8 +12,12 @@ import JoinTeamView from './views/JoinTeamView/JoinTeamView.jsx';
 import JoinTournamentView from './views/JoinTournamentView/JoinTournamentView.jsx';
 import BrowseTournaments from './views/BrowseTournamentView/BrowseTournaments.jsx';
 import CreateTeamView from './views/CreateTeamView/CreateTeamView.jsx';
+<<<<<<< HEAD
 import BrowsePlayersView from './views/BrowsePlayersView/BrowsePlayersView.jsx'
 
+=======
+import BrowsePlayersView from './views/BrowsePlayersView/BrowsePlayersView.jsx';
+>>>>>>> 324ddb7e65c6472b0596ba423b5f7bae040e1e7b
 export default function App() {
 
   return (

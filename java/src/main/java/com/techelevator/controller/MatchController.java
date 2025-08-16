@@ -39,7 +39,7 @@ public class MatchController {
         }
     }
 
-    @RequestMapping(path = "/{matchId}", method = RequestMethod.POST)
+    @RequestMapping(path = "/{matchId}", method = RequestMethod.GET)
     public Match getMatchById(@PathVariable int matchId) {
         Match match = matchDao.getMatchById(matchId);
         if (match == null) {

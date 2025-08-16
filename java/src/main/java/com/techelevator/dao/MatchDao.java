@@ -6,14 +6,14 @@ import java.util.List;
 public interface MatchDao {
     Match getMatchById(int matchId);
 
-    Match createMatch(Match match);
+    Match createMatch(Match match, int id);
 
     List<Match> getMatches();
 
-    void updateMatch(Match match);
+    Match updateMatch(int matchId, Match match);
 
-    void deleteMatch(int matchId);
 
+    int deleteMatchById(int matchId);
 }
 
 

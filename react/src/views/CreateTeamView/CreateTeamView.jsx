@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import TeamService from '../services/TeamService'; 
+import TeamService from "../../services/TeamService";
 import styles from './CreateTeam.module.css'; 
 
 

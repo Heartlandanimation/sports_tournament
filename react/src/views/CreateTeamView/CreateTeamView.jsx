@@ -59,7 +59,6 @@ export default function CreateTeam() {
     <>
       <div className={styles.headerContainer}>
         <div className={styles.mainHeading}>
-          <img className={styles.logo} src="src/greenTElogo.jpg" alt="TE Logo" />
         </div>
       </div>
 

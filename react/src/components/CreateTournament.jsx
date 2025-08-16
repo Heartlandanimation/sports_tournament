@@ -162,7 +162,7 @@ export default function CreateTournament() {
       <div className={styles.headerContainer}>
         <div className={styles.mainHeading}>
 
-          <img className={styles.logo} src="src/greenTElogo.jpg" />
+          {/* <img className={styles.logo} src="src/greenTElogo.jpg" /> */}
 
         </div>
         </div>

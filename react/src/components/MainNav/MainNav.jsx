@@ -2,12 +2,25 @@ import { useContext } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { UserContext } from '../../context/UserContext';
 // import CreateTournament from '../CreateTournament';
+import logo from "../../assets/RenderedImage.jpg"; 
+
 
 export default function MainNav() {
   const { user } = useContext(UserContext);
 
   return (
+
+
     <nav id="main-nav" className="nav-list">
+    {/* Logo */}
+    <div className="logo-container">
+      <NavLink to="/">
+        <img src={logo} alt="TESport Logo" className="logo" />
+      </NavLink>
+    </div>
+
+
+    {/* <nav id="main-nav" className="nav-list"> */}
       {/* Home */}
 
       <div className="nav-link">

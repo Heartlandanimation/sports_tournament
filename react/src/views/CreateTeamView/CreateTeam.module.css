@@ -156,12 +156,21 @@ body {
 }
 
 .topic1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   background-image: url(src/assets/soccer/SoccerPics/pexels-jonathanborba-18026365.jpg);
   background-position: center;
   background-size: cover;
   padding: 35px 18%;
+  margin-right: 200px;
   overflow: hidden;
 }
+
+.createTeamHeader {
+  display: flex;
+}
+
 
 .signUp {
   width: 150px;

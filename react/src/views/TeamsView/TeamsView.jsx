@@ -252,9 +252,9 @@ const TeamsView = () => {
       </div>
 
       <div className={styles.buttonRow}>
-      <Link to="/page1" className={styles.roundedBtn}>Button 1</Link>
-      <Link to="/page2" className={styles.roundedBtn}>Button 2</Link>
-      <Link to="/page3" className={styles.roundedBtn}>Button 3</Link>
+      <Link to="/page1" className={styles.roundedBtn}>Sort by Team</Link>
+      <Link to="/page2" className={styles.roundedBtn}>Sort by Sport</Link>
+      <Link to="/page3" className={styles.roundedBtn}>Sort by Number of Players</Link>
 </div>
 
 

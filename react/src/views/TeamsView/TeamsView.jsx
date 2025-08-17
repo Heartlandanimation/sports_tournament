@@ -178,7 +178,7 @@ const TeamsView = () => {
                     borderBottom: '1px solid #ddd',
                     fontWeight: '500',
                     borderRight: '1px solid #ddd'
-                  }}>{team.name}</td>
+                  }}>{team.teamName}</td>
                   <td style={{
                     padding: '12px 8px',
                     borderBottom: '1px solid #ddd',
@@ -195,7 +195,7 @@ const TeamsView = () => {
                     borderBottom: '1px solid #ddd',
                     textAlign: 'center',
                     borderRight: '1px solid #ddd'
-                  }}>{team.memberCount}</td>
+                  }}>{team.numberOfMembers}</td>
                   <td style={{
                     padding: '12px 8px',
                     borderBottom: '1px solid #ddd',

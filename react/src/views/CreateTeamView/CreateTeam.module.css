@@ -31,7 +31,7 @@
 }
 
 body {
-  background-color: white;
+  background-color: rgb(255, 255, 255);
 }
 
 .scheduler {
@@ -82,31 +82,35 @@ body {
 
 }
 
-.topic1 {
-  margin-bottom: 25px;
-
-}
-
 .dateTag {
   position: relative;
   left: 50px;
 
 }
 
+.mainHeading img{
+  display: inline;
+  justify-content: center;
+  height: 65px;
+  image-rendering: crisp-edges;
+
+  
+}
+
 .headerContainer {
   display: block;
-  justify-content: space-between;
-  background-image: url(src/assets/greenTElogobackground.png);
+  justify-content:baseline;
+  background-image: url(src/assets/RenderedImageBlackTE.jpg);
   background-position: left;
-  background-size: 60px;
+  background-size: 55px;
   overflow: hidden;
   background-color: #010000;
-  padding: 20px;
+  padding: 15px;
   align-items: center;
   background-color: white;
-  height: 50px;
-  width: auto;
+  
 }
+.header
 
 .mainHeading {
   font-size: 20px;

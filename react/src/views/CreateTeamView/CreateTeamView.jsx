@@ -59,6 +59,7 @@ export default function CreateTeam() {
     <>
       <div className={styles.headerContainer}>
         <div className={styles.mainHeading}>
+          <img id="backgroundMiniLogo" src='src/assets/greenTElogobackground.png'/>
         </div>
       </div>
 

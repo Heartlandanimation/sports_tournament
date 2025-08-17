@@ -1,42 +1,43 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TeamService from "../../services/TeamService";
-import styles from './CreateTeam.module.css';
+import styles from './CreateTeam.module.css'
+import logo from 'src/assets/greenTElogobackground.png';
+
+
 export default function CreateTeam() {
   const [team, setTeam] = useState({
-    teamId: '',
     teamName: '',
-    userId: '',
+    sportName: '',
     acceptingMembers: false,
     numberOfMembers: '',
   });
-  const navigate = useNavigate();
   const handleChange = (e) => {
-    const { name, value, type } = e.target;
+    const { name, value } = e.target;
     setTeam((prev) => ({
       ...prev,
-      [name]: type === 'number' ? value : value,
+      [name]: value,
     }));
   };
+  
   const handleCheckbox = (e) => {
     const { name, checked } = e.target;
     setTeam((prev) => ({ ...prev, [name]: checked }));
   };
   async function submitForm(e) {
     e.preventDefault();
-    const payload = {
-      ...team,
-      ...(team.teamId !== '' ? { teamId: Number(team.teamId) } : {}),
-      sportId: Number(team.sportId),
-      userId: Number(team.userId),
-      numberOfMembers: Number(team.numberOfMembers),
-      acceptingMembers: Boolean(team.acceptingMembers),
-    };
+      const payload = {
+        teamName: team.teamName,
+        sportName: team.sportName,
+        numberOfMembers: Number(team.numberOfMembers),
+        acceptingMembers: Boolean(team.acceptingMembers),
+      };
+    ;
     try {
       const res = await TeamService.createTeam(payload);
       if (res.status === 201) {
         alert('Team created successfully');
-        navigate('/'); // or navigate('/teams')
+        useNavigate('/teams')
       }
     } catch (err) {
       console.error(err);
@@ -47,7 +48,7 @@ export default function CreateTeam() {
     <>
       <div className={styles.headerContainer}>
         <div className={styles.mainHeading}>
-          <img id="backgroundMiniLogo" src='src/assets/greenTElogobackground.png'/>
+        <img id="backgroundMiniLogo" src={logo} alt="Team Logo" />
         </div>
       </div>
       <div className={styles.topic1}>
@@ -126,36 +127,3 @@ export default function CreateTeam() {
     </>
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-// import React from 'react';
-
-// const CreateTeamView = () => {
-//     return (
-//         <div>
-//             <h1>Create Team</h1>
-//             <form>
-//                 <div>
-//                     <label htmlFor="teamName">Team Name:</label>
-//                     <input type="text" id="teamName" name="teamName" required />
-//                 </div>
-//                 <div>
-//                     <label htmlFor="teamMembers">Team Members:</label>
-//                     <input type="text" id="teamMembers" name="teamMembers" required />
-//                 </div>
-//                 <button type="submit">Create Team</button>
-//             </form>
-//         </div>
-//     );
-// };
-
-// export default CreateTeamView;

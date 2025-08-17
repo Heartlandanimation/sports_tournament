@@ -20,7 +20,7 @@ export default function MainNav() {
       </NavLink>
     </div>
 
-
+    
       <div className={styles.navLink}>
         <NavLink to="/"> Home </NavLink>
       </div>

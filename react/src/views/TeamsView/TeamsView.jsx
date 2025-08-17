@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import TeamService from '../../services/TeamService';
 import styles from "./TeamView.module.css";
+import { Link } from 'react-router-dom';
 
 
 const TeamsView = () => {
@@ -22,7 +23,8 @@ const TeamsView = () => {
   }, []);
 
   return (
-    <section className="card">
+    <section className={styles.pageContainer}>
+      
       <h1>TEsport</h1>
       <hr className="divider" />
 
@@ -232,16 +234,9 @@ const TeamsView = () => {
                         Team Full
                       </span>
                     ) : (
-                      <button style={{
-                        padding: '6px 12px',
-                        borderRadius: '4px',
-                        fontSize: '12px',
-                        fontWeight: 'bold',
-                        backgroundColor: '#2196F3',
-                        color: 'white'
-                      }}>
-                        Join Team
-                      </button>
+                      <button className={styles.joinBtn}>
+                      Join Team
+                    </button>
                     )}
                   </td>
                 </tr>
@@ -257,45 +252,40 @@ const TeamsView = () => {
       </div>
 
       <div className={styles.buttonRow}>
-        <button className={styles.roundedBtn}>Button 1</button>
-        <button className={styles.roundedBtn}>Button 2</button>
-        <button className={styles.roundedBtn}>Button 3</button>
-      </div>
+      <Link to="/page1" className={styles.roundedBtn}>Button 1</Link>
+      <Link to="/page2" className={styles.roundedBtn}>Button 2</Link>
+      <Link to="/page3" className={styles.roundedBtn}>Button 3</Link>
+</div>
 
-      <div style={{ textAlign: 'center', margin: '0 auto', width: '100%' }}>
-        <h1 style={{
-          color: '#41B6E6',
-          textAlign: 'center',
-          fontSize: '2.5rem',
-          marginBottom: '10px',
-          marginTop: '40px'
-        }}>Upcoming Events</h1>
-      </div>
 
-      <div className="table-wrap">
-        <div style={{
-          backgroundColor: 'white',
-          borderRadius: '16px',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-          padding: '30px',
-          minHeight: '200px',
-          border: '1px solid rgba(65, 182, 230, 0.2)',
-          marginTop: '20px'
-        }}>
-          <div style={{
-            color: '#333',
-            fontWeight: '600',
-            textAlign: 'center',
-            padding: '40px',
-            fontSize: '1.2rem',
-            textTransform: 'uppercase',
-            letterSpacing: '1px'
-          }}>
-            Events will be displayed here...
-          </div>
-        </div>
-      </div>
-
+<div style={{ textAlign: 'center', margin: '0 auto', width: '100%' }}>
+  <Link to="/events" style={{
+    background: 'linear-gradient(135deg, #41B6E6, #2A9BD1)',
+    color: 'white',
+    padding: '15px 30px',
+    borderRadius: '15px',
+    fontSize: '2.2rem',
+    fontWeight: 'bold',
+    textDecoration: 'none',
+    display: 'inline-block',
+    marginTop: '40px',
+    boxShadow: '0 10px 30px rgba(65, 182, 230, 0.4)',
+    textTransform: 'uppercase',
+    letterSpacing: '2px',
+    transition: 'all 0.3s ease'
+  }} 
+  onMouseEnter={(e) => {
+    e.target.style.transform = 'translateY(-5px)';
+    e.target.style.boxShadow = '0 15px 40px rgba(65, 182, 230, 0.6)';
+  }}
+  onMouseLeave={(e) => {
+    e.target.style.transform = 'translateY(0)';
+    e.target.style.boxShadow = '0 10px px rgba(65, 182, 230, 0.4)';
+  }}>
+    Upcoming Events
+  </Link>
+</div>
+    
     </section>
   );
 };

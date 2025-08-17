@@ -1,0 +1,82 @@
+body {
+    background: url("../../assets/soccer/football-6660810_1920.jpg");
+    background-size: cover;
+    margin: 0;
+    font-family: sans-serif;
+  }
+  
+
+.profileContainer {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 16px;
+    background: #ffffff;
+  
+    /* Drop shadow */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  
+    /* Subtle animation when hovering */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .profileContainer:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  }
+  
+  .profileHeader {
+    font-size: 28px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: auto;
+    text-align: left;
+    ;
+  }
+
+  
+  .profileDetails p {
+    font-size: 18px;
+    margin: 8px 0;
+    color: #333;
+    margin-bottom: 100px;
+  }
+  
+  .formControl {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+  }
+  
+  .formControl label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #444;
+  }
+  
+  .formControl input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+  }
+  
+  button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  
+  button[type="submit"] {
+    background-color: #0077cc;
+    color: white;
+  }
+  
+  button[type="button"] {
+    background-color: #ddd;
+  }
+  

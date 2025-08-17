@@ -9,10 +9,9 @@
   border-bottom-left-radius: 18px;
   background-color: #010000b7;
   background-position: auto;
-  left: 200px;
+  
   padding-left: 10px;
   justify-items: top;
-
 }
 
 .topic1 p{
@@ -92,9 +91,7 @@ body {
   display: inline;
   justify-content: center;
   height: 65px;
-  image-rendering: crisp-edges;
-
-  
+  image-rendering: crisp-edges; 
 }
 
 .headerContainer {
@@ -110,7 +107,6 @@ body {
   background-color: white;
   
 }
-.header
 
 .mainHeading {
   font-size: 20px;

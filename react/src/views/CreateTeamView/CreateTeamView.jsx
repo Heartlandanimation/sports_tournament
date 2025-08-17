@@ -2,6 +2,17 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TeamService from "../../services/TeamService";
 import styles from './CreateTeam.module.css';
+<<<<<<< HEAD
+export default function CreateTeam() {
+  const [team, setTeam] = useState({
+    teamId: '',
+    teamName: '',
+    userId: '',
+    acceptingMembers: false,
+    numberOfMembers: '',
+  });
+  const navigate = useNavigate();
+=======
 
 
 
@@ -32,6 +43,7 @@ export default function CreateTournament() {
   });
   const navigate = useNavigate();
   // Compute sportId whenever sportName changes
+>>>>>>> c5a25c66efa1a56b6eb42bb93e9ddb153c922f23
   const handleChange = (e) => {
     const { name, value } = e.target;
     setTournament(prev => {
@@ -42,6 +54,13 @@ export default function CreateTournament() {
       return next;
     });
   };
+<<<<<<< HEAD
+  const handleCheckbox = (e) => {
+    const { name, checked } = e.target;
+    setTeam((prev) => ({ ...prev, [name]: checked }));
+  };
+=======
+>>>>>>> c5a25c66efa1a56b6eb42bb93e9ddb153c922f23
   async function submitForm(e) {
     e.preventDefault();
     const payload = {
@@ -68,8 +87,82 @@ export default function CreateTournament() {
         <div className={styles.mainHeading}></div>
       </div>
       <div className={styles.topic1}>
+<<<<<<< HEAD
+        <h2>Create a Team</h2>
+        <p className="description">Set up your team details below and start recruiting.</p>
+      </div>
+      <br />
+      <br />
+      <div className={styles.createTeamForm}>
+  <form onSubmit={submitForm} className={styles.formWrap}>
+    <div className={styles.field}>
+      <p className={styles.label}>Sport</p>
+      <select
+        className={styles.input}
+        type="text"
+        name="sportName"
+        value={team.sportName}
+        onChange={handleChange}
+        required
+      >
+      <option value="" disabled>Select your sport…</option>
+      <option value="Soccer">Soccer</option>
+      <option value="VolleyBall">Volley Ball</option>
+      <option value="Basketball">Basketball</option>
+      <option value="PickleBall">Pickle Ball</option>
+      <option value="Chess">Chess</option>
+      <option value="MarioKart">Mario Kart</option>
+    </select>
+
+    </div>
+    <div className={styles.field}>
+      <p className={styles.label}>Team Name</p>
+      <input
+        className={styles.input}
+        type="text"
+        name="teamName"
+        value={team.teamName}
+        onChange={handleChange}
+        required
+      />
+    </div>
+  
+    <div className={styles.field}>
+      <p className={styles.label}>Accepting New Members?</p>
+      <label className={styles.checkboxRow}>
+        <input
+          type="checkbox"
+          name="acceptingMembers"
+          checked={team.acceptingMembers}
+          onChange={handleCheckbox}
+        />
+        <span>Yes, we are recruiting</span>
+      </label>
+    </div>
+    <div className={styles.field}>
+      <p className={styles.label}>Number of Members</p>
+      <select
+        className={styles.input}
+        name="numberOfMembers"
+        value={team.numberOfMembers}
+        onChange={handleChange}
+        required
+      
+      >
+        <option value="" disabled>Select team size…</option>
+        {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
+          <option key={n} value={n}>{n}</option>
+        ))}
+      </select>
+    </div>
+    <div className={styles.actions}>
+      <button type="submit" className={styles.signUp}>Create Team</button>
+    </div>
+        </form>
+=======
         <h2>Sports schedule maker</h2>
         <p className="description">Save time with our free sports league scheduler</p>
+>>>>>>> c5a25c66efa1a56b6eb42bb93e9ddb153c922f23
       </div>
       <form onSubmit={submitForm}>
         {/* Tournament Name: free text */}

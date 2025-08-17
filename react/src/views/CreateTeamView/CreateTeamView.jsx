@@ -70,12 +70,12 @@ export default function CreateTeam() {
 
       <br />
       <br />
-      <br />
-      <br />
+
+
       <div className={styles.createTeamForm}>
         <form onSubmit={submitForm}>
           {/* Team ID (optional) */}
-          <p className={styles.scheduler}>Team Id (optional)</p>
+          {/* <p className={styles.scheduler}>Team Id (optional)</p>
           <input
             className={styles.dropDownScheduler}
             type="number"
@@ -83,7 +83,7 @@ export default function CreateTeam() {
             value={team.teamId}
             onChange={handleChange}
             placeholder="Leave blank to auto-generate"
-          />
+          /> */}
 
           {/* Sport Id */}
           <p className={styles.scheduler}>Sport Id</p>

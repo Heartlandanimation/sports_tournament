@@ -1,28 +1,28 @@
 .topic1 h2 {
+  display: inline-block;
   color: rgb(212, 212, 212);
-  margin-top: 100px;
-  font-size: 50px;
+  font-size: 75px;
   font-style: italic;
   font-style: bold;
   position: relative;
-  border-top-left-radius: 18px;
-  border-bottom-left-radius: 18px;
-  background-color: #010000b7;
-  background-position: auto;
-  
+  border-radius: 18px;
+  background-color: #010000bb;
+  background-size: cover;
   padding-left: 10px;
-  justify-items: top;
+  padding-right: 15px;
 }
 
 .topic1 p{
+  display: inline-block;
   position: relative;
-  left: 185px;
   background-color: #010000bd;
-  background-position: auto;
-  border-top-left-radius: 8px;
-  border-bottom-left-radius: 8px;
+  background-size: cover;
+  
+  border-radius: 8px;
+  font-size: 25px;
   padding: 5px;
   padding-left: 10px;
+  padding-right: 10px;
   margin-top: 0;
   margin-bottom: 0;
   font-style: italic;
@@ -196,11 +196,9 @@ body {
 }
 
 .createTeamForm {
-  display: block;
-  justify-items: left;
-  background-color: #ffd3413b;
-  background-size: auto;
-  padding-left: 50px;
+  display:flexbox;
+  justify-items: baseline;
+  background-color: #ffd3413b; 
 }
 
 .topic2 p{

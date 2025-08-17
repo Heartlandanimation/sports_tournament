@@ -12,12 +12,12 @@
   padding-right: 15px;
 }
 
-.topic1 p{
+.topic1 p {
   display: inline-block;
   position: relative;
   background-color: #010000bd;
   background-size: cover;
-  
+
   border-radius: 8px;
   font-size: 25px;
   padding: 5px;
@@ -75,28 +75,30 @@ body {
   margin-top: -270px;
   text-align: center;
 }
+.container{
+  display: flexbox;
+  justify-content: center;
+}
 
 body {
   background-color: #f6f7fa;
-
 }
 
 .dateTag {
   position: relative;
   left: 50px;
-
 }
 
-.mainHeading img{
+.mainHeading img {
   display: inline;
   justify-content: center;
   height: 65px;
-  image-rendering: crisp-edges; 
+  image-rendering: crisp-edges;
 }
 
 .headerContainer {
   display: block;
-  justify-content:baseline;
+  justify-content: baseline;
   background-image: url(src/assets/RenderedImageBlackTE.jpg);
   background-position: left;
   background-size: 55px;
@@ -105,7 +107,6 @@ body {
   padding: 15px;
   align-items: center;
   background-color: white;
-  
 }
 
 .mainHeading {
@@ -115,20 +116,6 @@ body {
   margin-left: 25px;
   position: relative;
   left: 20px;
-
-}
-
-.menu-button {
-  font-size: 28px;
-  color: #FFFFFF;
-  background-color: #E73725;
-  font-weight: 500;
-  border: 2px solid #FFFFFF;
-  border-radius: 5px;
-  outline: none;
-  box-shadow: 0 4px 8px rgba(225, 225, 225, 0.7);
-
-
 }
 
 .authWrapper {
@@ -148,10 +135,9 @@ body {
 .signUp {
   height: 40px;
   width: 80px;
-  font-size: 15px;
+  font-size: 13px;
   color: white;
   font-weight: 400;
-  margin-right: 0px;
   background-color: #1DB954;
   border-radius: 5px;
   font-weight: bold;
@@ -170,12 +156,21 @@ body {
 }
 
 .topic1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   background-image: url(src/assets/soccer/SoccerPics/pexels-jonathanborba-18026365.jpg);
   background-position: center;
   background-size: cover;
   padding: 35px 18%;
+  margin-right: 200px;
   overflow: hidden;
 }
+
+.createTeamHeader {
+  display: flex;
+}
+
 
 .signUp {
   width: 150px;
@@ -187,7 +182,6 @@ body {
   font-size: 14px;
   border-radius: 100px;
   transition: 150ms ease;
-  
 }
 
 .signUp:hover {
@@ -196,12 +190,76 @@ body {
 }
 
 .createTeamForm {
-  display:flexbox;
-  justify-items: baseline;
-  background-color: #ffd3413b; 
+  display: flexbox;
+  align-items: center;
+  justify-items: center;
+  background-color: #ffd3413b;
 }
 
-.topic2 p{
+.topic2 p {
   justify-self: center;
   margin-bottom: 10px;
+}
+
+.createTeamForm {
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+}
+/* Fixed, centered column; adjust max-width as you like */
+.formWrap {
+  width: 100%;
+  max-width: 640px;     /* this centers the fields visually */
+  margin: 0 auto;       /* centered */
+  background: #FFF8D9;  /* optional: matches your light yellow */
+  border-radius: 12px;
+  padding: 24px;
+}
+/* Field block spacing */
+.field {
+  margin-bottom: 18px;
+}
+/* Label look */
+.label {
+  margin: 0 0 8px 0;
+  font-weight: 600;
+  color: #333;
+}
+/* Inputs/selects share the same look */
+.input {
+  width: 100%;
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid #D8C8C8;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+}
+/* Checkbox row aligned nicely */
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #444;
+}
+/* Center the button */
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+/* Your existing button class, keep if you already have styles */
+.signUp {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+/* (Optional) Title area */
+.topic1 {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
 }

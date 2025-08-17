@@ -22,8 +22,11 @@ public class JdbcTeamDao implements TeamDAO {
     @Override
     public Team getTeamById(int teamId) {
         Team team = null;
-        String sql = "SELECT team_id, sport_id, team_name, user_id, accepting_members, number_of_members " +
-                "FROM team WHERE team_id = ?;";
+        String sql = "SELECT t.team_id, t.sport_id, t.team_name, t.user_id, t.accepting_members, " +
+                "t.number_of_members, s.sport_name " +
+                "FROM team t " +
+                "JOIN sport s ON t.sport_id = s.sport_id " +
+                "WHERE t.team_id = ?;";
 
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql, teamId);
@@ -39,7 +42,10 @@ public class JdbcTeamDao implements TeamDAO {
     @Override
     public List<Team> getTeams() {
         List<Team> teams = new ArrayList<>();
-        String sql = "SELECT team_id, sport_id, team_name, user_id, accepting_members, number_of_members FROM team;";
+        String sql = "SELECT t.team_id, t.sport_id, t.team_name, t.user_id, t.accepting_members, " +
+                "t.number_of_members, s.sport_name " +
+                "FROM team t " +
+                "JOIN sport s ON t.sport_id = s.sport_id;";
 
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
@@ -61,7 +67,7 @@ public class JdbcTeamDao implements TeamDAO {
             int newId = jdbcTemplate.queryForObject(sql, int.class,
                     team.getSportId(),
                     team.getTeamName(),
-                    userId, // comes from logged-in Principal
+                    userId,
                     team.isAcceptingMembers(),
                     team.getNumberOfMembers());
 
@@ -106,7 +112,7 @@ public class JdbcTeamDao implements TeamDAO {
     }
 
     private Team mapRowToTeam(SqlRowSet rs) {
-        return new Team(
+        Team team = new Team(
                 rs.getInt("team_id"),
                 rs.getInt("sport_id"),
                 rs.getString("team_name"),
@@ -114,5 +120,8 @@ public class JdbcTeamDao implements TeamDAO {
                 rs.getBoolean("accepting_members"),
                 rs.getInt("number_of_members")
         );
+        // Add sportName from join
+        team.setSportName(rs.getString("sport_name"));
+        return team;
     }
 }

@@ -8,7 +8,9 @@ public class Team {
     private int userId;
     private boolean acceptingMembers;
     private int numberOfMembers;
+    private String sportName; // new field
 
+    // Constructor without sportName (existing usage)
     public Team(int teamId, int sportId, String teamName, int userId, boolean acceptingMembers, int numberOfMembers) {
         this.teamId = teamId;
         this.sportId = sportId;
@@ -18,53 +20,32 @@ public class Team {
         this.numberOfMembers = numberOfMembers;
     }
 
-    public int getTeamId() {
-        return teamId;
+    // Optional: Constructor with sportName
+    public Team(int teamId, int sportId, String teamName, int userId, boolean acceptingMembers, int numberOfMembers, String sportName) {
+        this(teamId, sportId, teamName, userId, acceptingMembers, numberOfMembers);
+        this.sportName = sportName;
     }
 
-    public void setTeamId(int teamId) {
-        this.teamId = teamId;
-    }
+    public int getTeamId() { return teamId; }
+    public void setTeamId(int teamId) { this.teamId = teamId; }
 
-    public int getSportId() {
-        return sportId;
-    }
+    public int getSportId() { return sportId; }
+    public void setSportId(int sportId) { this.sportId = sportId; }
 
-    public void setSportId(int sportId) {
-        this.sportId = sportId;
-    }
+    public String getTeamName() { return teamName; }
+    public void setTeamName(String teamName) { this.teamName = teamName; }
 
-    public String getTeamName() {
-        return teamName;
-    }
+    public int getUserId() { return userId; }
+    public void setUserId(int userId) { this.userId = userId; }
 
-    public void setTeamName(String teamName) {
-        this.teamName = teamName;
-    }
+    public boolean isAcceptingMembers() { return acceptingMembers; }
+    public void setAcceptingMembers(boolean acceptingMembers) { this.acceptingMembers = acceptingMembers; }
 
-    public int getUserId() {
-        return userId;
-    }
+    public int getNumberOfMembers() { return numberOfMembers; }
+    public void setNumberOfMembers(int numberOfMembers) { this.numberOfMembers = numberOfMembers; }
 
-    public void setUserId(int userId) {
-        this.userId = userId;
-    }
-
-    public boolean isAcceptingMembers() {
-        return acceptingMembers;
-    }
-
-    public void setAcceptingMembers(boolean acceptingMembers) {
-        this.acceptingMembers = acceptingMembers;
-    }
-
-    public int getNumberOfMembers() {
-        return numberOfMembers;
-    }
-
-    public void setNumberOfMembers(int numberOfMembers) {
-        this.numberOfMembers = numberOfMembers;
-    }
+    public String getSportName() { return sportName; }
+    public void setSportName(String sportName) { this.sportName = sportName; }
 
     @Override
     public String toString() {
@@ -75,6 +56,7 @@ public class Team {
                 ", userId=" + userId +
                 ", acceptingMembers=" + acceptingMembers +
                 ", numberOfMembers=" + numberOfMembers +
+                ", sportName='" + sportName + '\'' +
                 '}';
     }
 }

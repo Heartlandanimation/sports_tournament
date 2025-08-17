@@ -1,9 +1,8 @@
-
+/* 
 
 h2{
-    color: black;
+    color: rgb(32, 180, 32);
     margin-top: 100px;
-    font-size: 50px;
     font-style:italic;
     font-style: bold;
     position:relative;
@@ -15,7 +14,7 @@ h2{
   } 
 
   body{
-    background-color: white;
+    background-color:rgb(223, 229, 232);
   }
   
   .scheduler{
@@ -24,13 +23,13 @@ h2{
     position:relative;
     left: 200px;
     margin-bottom: 8px;
-    color: #444;
-   
-  
+    color: #020202;
+    font-weight: 50px;
   
   }
   
   .description{
+    font-size: 20px;
   
   }
   
@@ -52,6 +51,17 @@ h2{
   
   
   }
+
+  .tournamentInput {
+    height: 43px;
+    width: 415px;
+    border: 2px white;
+    border-radius: 2px;
+    background-color: white;
+    position:relative;
+    left: 200px;
+    border: 1px solid rgb(216, 200, 200);
+  }
   .topText{
     color: grey;
   }
@@ -71,11 +81,6 @@ h2{
   
   }
   
-  body{
-    background-color: #f6f7fa;
-  
-   } 
-  
   
   p{
     position:relative;
@@ -84,6 +89,8 @@ h2{
   
   .topic1{
     margin-bottom: 100px;
+    font-size: 150px;
+    color: #1DB954;
     
   }
   
@@ -99,16 +106,6 @@ h2{
   }
 
 
-.headerContainer {
-    display: flex;
-    justify-content: space-between;
-    background-color: #010000;
-    padding: 20px;
-    align-items: center;
-    background-color: white;
-    height: 50px;
-    width: 1865px;
-}
 
 .mainHeading{
     font-size: 20px;
@@ -164,8 +161,168 @@ h2{
 .middleBody{
     background-color:rgb(223, 229, 232);
     height: 200px;
+    background-image: url("..sports-tools.jpg");
 }
 
 .logo{
     width: 250px;
+}
+
+.createFont {
+
+  margin-left: 200px;
+}
+
+.inputBox{
+  margin-left: 250px;
+  width: 500px;
+  background-image: url("sports-tools.jpg");
+} */
+
+
+
+body {
+  background: url("/mnt/data/sports-tools (2).jpg") no-repeat center center fixed;
+  background-size: cover;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Semi-transparent form container */
+.inputBox {
+  margin: 80px auto;
+  padding: 2rem 2.5rem;
+  width: 650px;
+  background: rgba(255, 255, 255, 0.85); /* keeps readability */
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  animation: fadeUp 0.8s ease;
+  backdrop-filter: blur(6px);
+}
+
+/* Heading */
+.topic1 h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #1DB954;
+  margin-bottom: 0.5rem;
+  position: relative;
+  margin-right: 300px;
+}
+
+.topic1 h2::after {
+  content: "";
+  display: block;
+  margin: 0.4rem auto 0;
+  width: 60px;
+  height: 3px;
+  background: #1DB954;
+  border-radius: 2px;
+  animation: underlinePulse 2s infinite;
+}
+
+@keyframes underlinePulse {
+  0%, 100% { width: 60px; opacity: 0.6; }
+  50% { width: 100px; opacity: 1; }
+}
+
+.description {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+  margin-right: 300px;
+}
+
+/* Labels */
+.scheduler {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #222;
+  margin: 1rem 0 0.4rem;
+  position: relative;
+  left: 16%;
+  text-align: left;
+}
+
+/* Inputs & dropdowns */
+.dropDownScheduler {
+  width: 70%;
+  height: 46px;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.tournamentInput:focus,
+.dropDownScheduler:focus {
+  border-color: #1DB954;
+  box-shadow: 0 0 8px rgba(29, 185, 84, 0.3);
+}
+
+/* Button */
+.signUp {
+  margin-top: 1.5rem;
+  height: 48px;
+  width: 160px;
+  font-size: 1rem;
+  color: white;
+  font-weight: 600;
+  background: #1DB954;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(29, 185, 84, 0.3);
+}
+
+.signUp:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: #15803d;
+  box-shadow: 0 6px 16px rgba(29, 185, 84, 0.4);
+}
+
+/* Fade-in effect */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+.tournamentInput{
+  width: 65%;
+  height: 25px;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+
+}
+
+.dropDownSchedulerDate{
+  width: 65%;
+  height: 25px;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+
+
+}
+
+.submitDesign{
+
+  position: relative;
+  left: 0;
 }

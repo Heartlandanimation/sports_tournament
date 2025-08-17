@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import AuthService from '../../services/AuthService';
 import Notification from '../../components/Notification/Notification';
+import sportsBackground from '../../assets/chess/chess-3791454_1280.jpg';
 
 import styles from './RegisterView.module.css';
 
@@ -15,14 +16,12 @@ export default function RegisterView() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [role, setRole] = useState('')
-  const [firstName, setFirstName]= useState('');
-  const [lastName, setLastName]= useState('');
-  const [email, setEmail]= useState('');
-  // const [role, setRole] = useState(''); // Added state for role
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
 
   function handleSubmit(event) {
     event.preventDefault();
-
 
     // Validate the form data
     if (password !== confirmPassword) {
@@ -38,7 +37,6 @@ export default function RegisterView() {
         firstName,
         lastName,
         email,
-        // role: 'user',
       })
         .then(() => {
           setNotification({ type: 'success', message: 'Registration successful' });
@@ -53,108 +51,122 @@ export default function RegisterView() {
   }
 
   return (
-    <div id="view-register">
-      <h2>Register</h2>
+    <div className={styles.pageContainer}>
 
-      <Notification notification={notification} clearNotification={() => setNotification(null)} />
+      {/* Main content area with background */}
+      <div
+        className={styles.mainContent}
+        style={{ backgroundImage: `url(${sportsBackground})` }}
+      >
+        <div className={styles.formContainer}>
+        <div className={styles.title}>Create Account</div>
 
-      <form onSubmit={handleSubmit}>
-        <div className="form-control">
-          <label htmlFor="username">Username:</label>
-          <input
-            type="text"
-            id="username"
-            value={username}
-            size="50"
-            required
-            autoFocus
-            autoComplete="username"
-            onChange={(event) => setUsername(event.target.value)}
+          <Notification
+            notification={notification}
+            clearNotification={() => setNotification(null)}
           />
-        </div>
 
-        <div className="form-control">
-          <label htmlFor="password">Password:</label>
-          <input
-            type="password"
-            id="password"
-            value={password}
-            size="50"
-            required
-            onChange={(event) => setPassword(event.target.value)}
-          />
-        </div>
+          <form onSubmit={handleSubmit} className={styles.form}>
+            <div className={styles.formControl}>
+              <label htmlFor="username">Username:</label>
+              <input
+                type="text"
+                id="username"
+                value={username}
+                className={styles.input}
+                required
+                autoFocus
+                autoComplete="username"
+                onChange={(event) => setUsername(event.target.value)}
+              />
+            </div>
 
-        <div className="form-control">
-          <label htmlFor="confirmPassword">Confirm Password:</label>
-          <input
-            type="password"
-            id="confirmPassword"
-            value={confirmPassword}
-            size="50"
-            required
-            onChange={(event) => setConfirmPassword(event.target.value)}
-          />
-        </div>
+            <div className={styles.formControl}>
+              <label htmlFor="password">Password:</label>
+              <input
+                type="password"
+                id="password"
+                value={password}
+                className={styles.input}
+                required
+                onChange={(event) => setPassword(event.target.value)}
+              />
+            </div>
 
-        {/* Assign Role */}
-        <p>Assign your role here!</p>
-        <div className="form-control">
-          <label htmlFor="role">Role</label>
-          <select
-            id="role"
-            value={role}
-            onChange={(event) => setRole(event.target.value)}
-            required
-          >
-            <option value="">-- Select a role --</option>
-            <option value="ADMIN">Admin</option>
-            <option value="PLAYER">Player</option>
-            <option value="CAPTAIN">Captain</option>
-          </select>
-        </div>
+            <div className={styles.formControl}>
+              <label htmlFor="confirmPassword">Confirm Password:</label>
+              <input
+                type="password"
+                id="confirmPassword"
+                value={confirmPassword}
+                className={styles.input}
+                required
+                onChange={(event) => setConfirmPassword(event.target.value)}
+              />
+            </div>
 
-        <div className="form-control">
-          <label htmlFor="firstName">First Name:</label>
-          <input
-            type="text"
-            id="firstName"
-            value={firstName}
-            size="50"
-            required
-            onChange={(event) => setFirstName(event.target.value)}
-          />
-        </div>
+            <div className={styles.formControl}>
+              <label htmlFor="role">Role:</label>
+              <select
+                id="role"
+                value={role}
+                className={styles.select}
+                onChange={(event) => setRole(event.target.value)}
+                required
+              >
+                <option value="">-- Select a role --</option>
+                <option value="ADMIN">Admin</option>
+                <option value="PLAYER">Player</option>
+                <option value="CAPTAIN">Captain</option>
+              </select>
+            </div>
 
-        <div className="form-control">
-          <label htmlFor="lastName">Last Name:</label>
-          <input
-            type="text"
-            id="lastName"
-            value={lastName}
-            size="50"
-            required
-            onChange={(event) => setLastName(event.target.value)}
-          />
-        </div>
+            <div className={styles.formControl}>
+              <label htmlFor="firstName">First Name:</label>
+              <input
+                type="text"
+                id="firstName"
+                value={firstName}
+                className={styles.input}
+                required
+                onChange={(event) => setFirstName(event.target.value)}
+              />
+            </div>
 
-        <div className="form-control">
-          <label htmlFor="email">Email:</label>
-          <input
-            type="text"
-            id="email"
-            value={email}
-            size="50"
-            required
-            onChange={(event) => setEmail(event.target.value)}
-          />
-        </div>
+            <div className={styles.formControl}>
+              <label htmlFor="lastName">Last Name:</label>
+              <input
+                type="text"
+                id="lastName"
+                value={lastName}
+                className={styles.input}
+                required
+                onChange={(event) => setLastName(event.target.value)}
+              />
+            </div>
 
-        <button type="submit" className={`btn-primary ${styles.formButton}`}>
-          Register
-        </button>
-        <Link to="/login">Have an account? Log-in</Link>
-      </form>
+            <div className={styles.formControl}>
+              <label htmlFor="email">Email:</label>
+              <input
+                type="email"
+                id="email"
+                value={email}
+                className={styles.input}
+                required
+                onChange={(event) => setEmail(event.target.value)}
+              />
+            </div>
+
+            <button type="submit" className={styles.submitButton}>
+              Register
+            </button>
+
+            <Link to="/login" className={styles.loginLink}>
+              Have an account? Log-in
+            </Link>
+          </form>
+        </div>
+      </div>
     </div>
   );
 }

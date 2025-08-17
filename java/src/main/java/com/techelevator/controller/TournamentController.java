@@ -42,12 +42,22 @@ public class TournamentController {
     }
 
     // POST: create a new tournament
+// POST: create a new tournament
     @PostMapping
     public ResponseEntity<Tournament> createTournament(@RequestBody Tournament tournament, Principal principal) {
         String username = principal.getName();
         User user = userDao.getUserByUsername(username);
+
         if (user == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not found.");
+        }
+
+        // Check if user has the ADMIN role
+        boolean isAdmin = user.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_ADMIN".equalsIgnoreCase(a.getName()));
+
+        if (!isAdmin) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You must be an admin to create a tournament.");
         }
 
         Tournament createdTournament = tournamentDao.createTournament(tournament, user.getId());

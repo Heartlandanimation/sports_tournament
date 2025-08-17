@@ -29,6 +29,7 @@ export default function CreateTournament() {
   });
   const navigate = useNavigate();
 
+<<<<<<< HEAD
   // const handleChange = (e) =>
 
   //   setTournament((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -39,20 +40,19 @@ export default function CreateTournament() {
   //   const sportId = SPORT_ID_BY_NAME[tournament.sportName] ?? null;
 
 
+=======
+>>>>>>> 52158f66498c1915ac9f6678809b4a7a9ffb827b
   const handleChange = (e) => {
     const { name, value } = e.target;
     setTournament(prev => {
       const next = { ...prev, [name]: value };
-      if (name === 'sportName') {
-        next.sportId = SPORT_ID_BY_NAME[value] ?? '';
-      }
+      if (name === 'sportName') next.sportId = SPORT_ID_BY_NAME[value] ?? '';
       return next;
     });
   };
 
   async function submitForm(e) {
     e.preventDefault();
-
     const payload = {
       ...tournament,
       sportId: tournament.sportId ? Number(tournament.sportId) : null,
@@ -68,7 +68,11 @@ export default function CreateTournament() {
       }
     } catch (err) {
       console.error(err);
-      alert('Failed to create tournament');
+      if (err.response && err.response.status === 403) {
+        alert('You must be an admin to create a tournament.');
+      } else {
+        alert('Failed to create tournament');
+      }
     }
   }
 
@@ -77,6 +81,7 @@ export default function CreateTournament() {
 
       <div className={styles.headerContainer}>
         <div className={styles.mainHeading}></div>
+<<<<<<< HEAD
         </div>
 
 
@@ -91,6 +96,20 @@ export default function CreateTournament() {
           <p className={styles.scheduler}>Tournament Name</p>
           <input
             className={styles.dropDownScheduler}
+=======
+      </div>
+
+      <div className={styles.inputBox}>
+        <div className={styles.topic1}>
+          <h2>Create Tournament</h2>
+          <p className={styles.description}>Save time with our free sports league scheduler</p>
+        </div>
+
+        <form onSubmit={submitForm}>
+          <p className={styles.scheduler}>Tournament Name</p>
+          <input
+            className={styles.tournamentInput}
+>>>>>>> 52158f66498c1915ac9f6678809b4a7a9ffb827b
             type="text"
             name="name"
             value={tournament.name}
@@ -98,23 +117,53 @@ export default function CreateTournament() {
             required
           />
 
+<<<<<<< HEAD
+=======
+          <p className={styles.scheduler}>Sport</p>
+          <select
+            className={styles.dropDownScheduler}
+            name="sportName"
+            value={tournament.sportName}
+            onChange={handleChange}
+            required
+          >
+            <option value="" disabled>Select your sport…</option>
+            {Object.keys(SPORT_ID_BY_NAME).map(sport => (
+              <option key={sport} value={sport}>{sport}</option>
+            ))}
+          </select>
+
+>>>>>>> 52158f66498c1915ac9f6678809b4a7a9ffb827b
           <p className={styles.scheduler}>Season</p>
           <select
             className={styles.dropDownScheduler}
             name="season"
             value={tournament.season}
             onChange={handleChange}
+<<<<<<< HEAD
             required>
             <option value="" disabled>Select season....</option>
             <option value="Fall">Fall</option>
             <option value="Winter">Winter</option>
             <option value="Spring">Spring</option>       
+=======
+            required
+          >
+            <option value="" disabled>Select season…</option>
+            <option value="Fall">Fall</option>
+            <option value="Winter">Winter</option>
+            <option value="Spring">Spring</option>
+>>>>>>> 52158f66498c1915ac9f6678809b4a7a9ffb827b
             <option value="Summer">Summer</option>
           </select>
 
           <p className={styles.scheduler}>Start date</p>
           <input
+<<<<<<< HEAD
             className={styles.dropDownScheduler}
+=======
+            className={styles.dropDownSchedulerDate}
+>>>>>>> 52158f66498c1915ac9f6678809b4a7a9ffb827b
             type="date"
             name="startDate"
             value={tournament.startDate}
@@ -124,7 +173,11 @@ export default function CreateTournament() {
 
           <p className={styles.scheduler}>End date</p>
           <input
+<<<<<<< HEAD
             className={styles.dropDownScheduler}
+=======
+            className={styles.dropDownSchedulerDate}
+>>>>>>> 52158f66498c1915ac9f6678809b4a7a9ffb827b
             type="date"
             name="endDate"
             value={tournament.endDate}
@@ -135,12 +188,16 @@ export default function CreateTournament() {
           <p className={styles.scheduler}>Rounds</p>
           <select
             className={styles.dropDownScheduler}
+<<<<<<< HEAD
             type="number"
+=======
+>>>>>>> 52158f66498c1915ac9f6678809b4a7a9ffb827b
             name="numberOfRounds"
             value={tournament.numberOfRounds}
             onChange={handleChange}
             required
           >
+<<<<<<< HEAD
             <option value="select number" defaultValue>Select number of rounds....</option>
             <option value="1">1</option>
             <option value="2">2</option>
@@ -176,10 +233,33 @@ export default function CreateTournament() {
           <p className={styles.scheduler}>Prize description</p>
           <select
             className={styles.dropDownScheduler}
+=======
+            <option value="" disabled>Select number of rounds…</option>
+            {[1,2,3,4,5,6].map(n => <option key={n} value={n}>{n}</option>)}
+          </select>
+
+          <p className={styles.scheduler}>Entry Fee (USD)</p>
+          <input
+            className={styles.dropDownSchedulerDate}
+            type="number"
+            name="entryFee"
+            min="0"
+            step="1"
+            placeholder="e.g., 100"
+            value={tournament.entryFee}
+            onChange={handleChange}
+            required
+          />
+
+          <p className={styles.scheduler}>Prize description</p>
+          <input
+            className={styles.dropDownSchedulerDate}
+>>>>>>> 52158f66498c1915ac9f6678809b4a7a9ffb827b
             type="text"
             name="prizeDescription"
             value={tournament.prizeDescription}
             onChange={handleChange}
+<<<<<<< HEAD
           >
             <option value="select number" defaultValue>Select winners price....</option>
             <option value="1">Gold medal</option>
@@ -188,6 +268,10 @@ export default function CreateTournament() {
             <option value="4">Cash price</option>
           </select>
 
+=======
+            placeholder="Gold medal, cash prize, trophies…"
+          />
+>>>>>>> 52158f66498c1915ac9f6678809b4a7a9ffb827b
 
           <p className={styles.scheduler}>Location</p>
           <select
@@ -196,7 +280,11 @@ export default function CreateTournament() {
             value={tournament.location}
             onChange={handleChange}
           >
+<<<<<<< HEAD
             <option value="" disabled>Select location...</option>
+=======
+            <option value="" disabled>Select location…</option>
+>>>>>>> 52158f66498c1915ac9f6678809b4a7a9ffb827b
             <option value="Columbus">Columbus</option>
             <option value="Cincinnati">Cincinnati</option>
             <option value="Cleveland">Cleveland</option>
@@ -206,6 +294,7 @@ export default function CreateTournament() {
             <option value="Aurora">Aurora</option>
             <option value="Rockford">Rockford</option>
             <option value="New York">New York</option>
+<<<<<<< HEAD
 
 
           </select>
@@ -239,6 +328,16 @@ export default function CreateTournament() {
       </>
       );
       
+=======
+          </select>
+
+          <p className={styles.submitDesign}>Click this button to submit!</p>
+          <button type="submit" className={styles.signUp}>Create</button>
+        </form>
+      </div>
+    </>
+  );
+>>>>>>> 52158f66498c1915ac9f6678809b4a7a9ffb827b
 }
 
 

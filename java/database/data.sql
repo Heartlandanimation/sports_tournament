@@ -57,10 +57,15 @@ INSERT INTO tournament (
 -- TEAMS (Chicago-themed, smaller set, using existing users only)
 INSERT INTO team (sport_id, team_name, user_id, accepting_members, number_of_members)
 VALUES
-(1, 'Lincoln Park Strikers', 3, TRUE, 7),   -- Thomas as captain
-(1, 'Hyde Park United',      4, FALSE, 20), -- Kamal as captain
-(2, 'Wicker Park Sluggers',  3, TRUE, 4),  -- Thomas as captain again for baseball
-(3, 'Bucktown Pickle Pros',  5, TRUE, 6);  -- Clara as captain
+(1, 'Lincoln Park Strikers', 3, TRUE, 7),      -- Thomas as captain
+(1, 'Hyde Park United', 4, FALSE, 20),         -- Kamal as captain
+(1, 'River North Rovers', 5, TRUE, 8),         -- Clara as captain
+(2, 'Wicker Park Sluggers', 3, TRUE, 4),       -- Thomas as captain
+(2, 'South Loop Swingers', 4, TRUE, 5),        -- Kamal as captain
+(3, 'Bucktown Pickle Pros', 5, TRUE, 6),       -- Clara as captain
+(3, 'Logan Square Aces', 3, FALSE, 10),        -- Thomas as captain
+(4, 'Gold Coast Chessmasters', 4, TRUE, 2),    -- Kamal as captain
+(5, 'Lincoln Square Racers', 5, TRUE, 4);      -- Clara as captain
 
 
 

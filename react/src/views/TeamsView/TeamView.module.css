@@ -1,0 +1,116 @@
+.center-text {
+  text-align: center !important;
+}
+
+.teamSubtitle {
+  text-align: center !important;
+  color: #333 !important;
+  font-size: 1.3rem !important;
+  margin-bottom: 25px !important;
+  font-weight: 500 !important;
+  font-family: 'Arial', 'Helvetica', sans-serif !important;
+  letter-spacing: 0.5px !important;
+  margin-top: 5px !important;
+}
+
+.teams-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.table-header {
+  background-color: #41B6E6;
+  color: white;
+}
+
+.table-cell {
+  padding: 12px 8px;
+  border-bottom: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+}
+
+.table-wrap {
+  width: 100%;
+}
+
+.teams-table tbody tr:nth-child(even) td {
+  background-color: rgba(65, 182, 230, 0.03) !important;
+}
+
+
+.pageContainer {
+  min-height: 100vh;
+  background-image: url('../../assets/Football/pexels-jean-daniel-2570139.jpg');
+  background-repeat: repeat;
+  background-size: 200px 200px; /* adjust size as needed */
+  background-attachment: fixed;
+}
+
+/* Add a semi-transparent overlay to tone it down */
+.pageContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8); /* white overlay with transparency */
+  z-index: -1;
+}
+
+
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.rounded-btn {
+  padding: 10px 20px;
+  border-radius: 50px;
+  background-color: #41B6E6;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.rounded-btn:hover {
+  background-color: #2E8BB8;
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+  .button-row {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .button-row {
+    gap: 10px;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.event-placeholder {
+  color: #333;
+  font-weight: 600;
+  text-align: center;
+  padding: 40px;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}

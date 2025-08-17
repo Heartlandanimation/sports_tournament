@@ -18,8 +18,7 @@ export default function BrowseTournaments() {
           .finally(() => setLoading(false));
       }, []);
 
-
-    
+   
 
       return (
         <section className="card">

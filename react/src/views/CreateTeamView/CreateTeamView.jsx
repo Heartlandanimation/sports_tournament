@@ -126,7 +126,7 @@ export default function CreateTeam() {
               checked={team.acceptingMembers}
               onChange={handleCheckbox}
             />
-            Yes, we’re recruiting
+            Yes, we are recruiting
           </label>
 
           {/* Number of Members */}

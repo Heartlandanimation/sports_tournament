@@ -17,7 +17,7 @@
 
 .topic1 p{
   position: relative;
-  left: 175px;
+  left: 185px;
   background-color: #010000bd;
   background-position: auto;
   border-top-left-radius: 8px;
@@ -37,10 +37,12 @@ body {
 .scheduler {
   font-size: 20px;
   text-align: left;
+  font-style: italic;
+  font-style: bold;
   position: relative;
   left: 200px;
   margin-bottom: 8px;
-  color: #444;
+  color: #000000;
 }
 
 .dropDownScheduler {
@@ -50,6 +52,7 @@ body {
   border-radius: 8px;
   background-color: white;
   position: relative;
+  margin-bottom: 10px;
   left: 200px;
   border: 1px solid rgb(216, 200, 200);
 
@@ -175,13 +178,12 @@ body {
 }
 
 .signUp {
-  justify-content: center;
-  width: 100px;
+  width: 150px;
   border: none;
   font-family: Poppins;
   cursor: pointer;
   color: #f6f7fa;
-  background-image: linear-gradient(45deg, #008122, #5bb44f);
+  background-image: linear-gradient(45deg, #008122, #6fb965);
   font-size: 14px;
   border-radius: 100px;
   transition: 150ms ease;
@@ -190,7 +192,7 @@ body {
 
 .signUp:hover {
   background-color: #5bb44f81;
-  scale: 1.25;
+  scale: 1.15;
 }
 
 .createTeamForm {
@@ -199,4 +201,9 @@ body {
   background-color: #ffd3413b;
   background-size: auto;
   padding-left: 50px;
+}
+
+.topic2 p{
+  justify-self: center;
+  margin-bottom: 10px;
 }

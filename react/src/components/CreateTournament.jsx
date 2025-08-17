@@ -2,7 +2,6 @@ import { useState } from 'react';
 import TournamentService from '../services/TournamentService';
 import { useNavigate } from 'react-router-dom';
 import styles from './CreateTournament.module.css';
-// import styles from "../../assets/sports-tools.jpg"; 
 
 const SPORT_ID_BY_NAME = {
   Soccer: 1,
@@ -15,7 +14,7 @@ const SPORT_ID_BY_NAME = {
 
 export default function CreateTournament() {
   const [tournament, setTournament] = useState({
-    sportId: '',          // kept in state but never rendered
+    sportId: '',
     name: '',
     season: '',
     startDate: '',
@@ -29,24 +28,19 @@ export default function CreateTournament() {
 
   const navigate = useNavigate();
 
-  // Compute sportId whenever sportName changes
   const handleChange = (e) => {
     const { name, value } = e.target;
     setTournament(prev => {
       const next = { ...prev, [name]: value };
-      if (name === 'sportName') {
-        next.sportId = SPORT_ID_BY_NAME[value] ?? '';
-      }
+      if (name === 'sportName') next.sportId = SPORT_ID_BY_NAME[value] ?? '';
       return next;
     });
   };
 
   async function submitForm(e) {
     e.preventDefault();
-
     const payload = {
       ...tournament,
-      // ensure number types
       sportId: tournament.sportId ? Number(tournament.sportId) : null,
       numberOfRounds: tournament.numberOfRounds ? Number(tournament.numberOfRounds) : null,
       entryFee: tournament.entryFee ? Number(tournament.entryFee) : null,
@@ -60,7 +54,6 @@ export default function CreateTournament() {
       }
     } catch (err) {
       console.error(err);
-  
       if (err.response && err.response.status === 403) {
         alert('You must be an admin to create a tournament.');
       } else {
@@ -74,177 +67,130 @@ export default function CreateTournament() {
       <div className={styles.headerContainer}>
         <div className={styles.mainHeading}></div>
       </div>
-    <div className={styles.inputBox}>
-      <div className={styles.topic1}>
-        <h2>Create Tournament</h2>
-        <p className={styles.description}>Save time with our free sports league scheduler</p>
-      </div>
 
-      <br>
-      </br>
-      
-     
-
-      <form onSubmit={submitForm}>
-        {/* Tournament Name: free text */}
-        <p className={styles.scheduler}>Tournament Name</p>
-        <input
-          className={styles.tournamentInput}
-          type="text"
-          name="name"
-          value={tournament.name}
-          onChange={handleChange}
-          required
-        />
-        <br>
-        </br>
-   
-
-        {/* Sport Name: select -> auto-sets sportId */}
-        <p className={styles.scheduler}>Sport</p>
-        <select
-          className={styles.dropDownScheduler}
-          name="sportName"
-          value={tournament.sportName}
-          onChange={handleChange}
-          required
-        >
-          <option value="" disabled>Select your sport…</option>
-          <option value="Soccer">Soccer</option>
-          <option value="VolleyBall">Volley Ball</option>
-          <option value="Basketball">Basketball</option>
-          <option value="PickleBall">Pickle Ball</option>
-          <option value="Chess">Chess</option>
-          <option value="MarioKart">Mario Kart</option>
-        </select>
-        <br>
-        </br>
-     
-        {/* ...the rest of your fields unchanged... */}
-        {/* Season */}
-        <p className={styles.scheduler}>Season</p>
-        <select
-          className={styles.dropDownScheduler}
-          name="season"
-          value={tournament.season}
-          onChange={handleChange}
-          required
-        >
-          <option value="" disabled>Select season…</option>
-          <option value="Fall">Fall</option>
-          <option value="Winter">Winter</option>
-          <option value="Spring">Spring</option>
-          <option value="Summer">Summer</option>
-        </select>
-        <br>
-        </br>
-     
-        {/* Dates */}
-        <p className={styles.scheduler}>Start date</p>
-        <input
-          className={styles.dropDownSchedulerDate}
-          type="date"
-          name="startDate"
-          value={tournament.startDate}
-          onChange={handleChange}
-          required
-        />
-        <br>
-        </br>
-       
-        <p className={styles.scheduler}>End date</p>
-        <input
-          className={styles.dropDownSchedulerDate}
-          type="date"
-          name="endDate"
-          value={tournament.endDate}
-          onChange={handleChange}
-          required
-        />
-        <br>
-        </br>
-     
-
-        {/* Rounds */}
-        <p className={styles.scheduler}>Rounds</p>
-        <select
-          className={styles.dropDownScheduler}
-          name="numberOfRounds"
-          value={tournament.numberOfRounds}
-          onChange={handleChange}
-          required
-        >
-          <option value="" disabled>Select number of rounds…</option>
-          {[1,2,3,4,5,6].map(n => <option key={n} value={n}>{n}</option>)}
-        </select>
-        <br>
-        </br>
-      
-        {/* Entry Fee (numeric input is simpler) */}
-        <p className={styles.scheduler}>Entry Fee (USD)</p>
-        <input
-          className={styles.dropDownSchedulerDate}
-          type="number"
-          name="entryFee"
-          min="0"
-          step="1"
-          placeholder="e.g., 100"
-          value={tournament.entryFee}
-          onChange={handleChange}
-          required
-        />
-        <br>
-        </br>
-      
-        {/* Prize description */}
-        <p className={styles.scheduler}>Prize description</p>
-        <input
-          className={styles.dropDownSchedulerDate}
-          type="text"
-          name="prizeDescription"
-          value={tournament.prizeDescription}
-          onChange={handleChange}
-          placeholder="Gold medal, cash prize, trophies…"
-        />
-
-      <br>
-      </br>
-
-        {/* Location */}
-        <p className={styles.scheduler}>Location</p>
-        <select
-          className={styles.dropDownScheduler}
-          name="location"
-          value={tournament.location}
-          onChange={handleChange}
-        >
-          <option value="" disabled>Select location…</option>
-          <option value="Columbus">Columbus</option>
-          <option value="Cincinnati">Cincinnati</option>
-          <option value="Cleveland">Cleveland</option>
-          <option value="Dayton">Dayton</option>
-          <option value="Chicago">Chicago</option>
-          <option value="Bellwood">Bellwood</option>
-          <option value="Aurora">Aurora</option>
-          <option value="Rockford">Rockford</option>
-          <option value="New York">New York</option>
-        </select>
-
-        <br>
-        </br>
-        <br>
-        </br>
-   
-      
-      <p className={styles.submitDesign}>Click this button to submit!</p>
-
-      <br>
-      </br>
-      
-        <div className={styles.createFont}>
-          <button type="submit" className={styles.signUp}>Create</button>
+      <div className={styles.inputBox}>
+        <div className={styles.topic1}>
+          <h2>Create Tournament</h2>
+          <p className={styles.description}>Save time with our free sports league scheduler</p>
         </div>
-      </form>
+
+        <form onSubmit={submitForm}>
+          <p className={styles.scheduler}>Tournament Name</p>
+          <input
+            className={styles.tournamentInput}
+            type="text"
+            name="name"
+            value={tournament.name}
+            onChange={handleChange}
+            required
+          />
+
+          <p className={styles.scheduler}>Sport</p>
+          <select
+            className={styles.dropDownScheduler}
+            name="sportName"
+            value={tournament.sportName}
+            onChange={handleChange}
+            required
+          >
+            <option value="" disabled>Select your sport…</option>
+            {Object.keys(SPORT_ID_BY_NAME).map(sport => (
+              <option key={sport} value={sport}>{sport}</option>
+            ))}
+          </select>
+
+          <p className={styles.scheduler}>Season</p>
+          <select
+            className={styles.dropDownScheduler}
+            name="season"
+            value={tournament.season}
+            onChange={handleChange}
+            required
+          >
+            <option value="" disabled>Select season…</option>
+            <option value="Fall">Fall</option>
+            <option value="Winter">Winter</option>
+            <option value="Spring">Spring</option>
+            <option value="Summer">Summer</option>
+          </select>
+
+          <p className={styles.scheduler}>Start date</p>
+          <input
+            className={styles.dropDownSchedulerDate}
+            type="date"
+            name="startDate"
+            value={tournament.startDate}
+            onChange={handleChange}
+            required
+          />
+
+          <p className={styles.scheduler}>End date</p>
+          <input
+            className={styles.dropDownSchedulerDate}
+            type="date"
+            name="endDate"
+            value={tournament.endDate}
+            onChange={handleChange}
+            required
+          />
+
+          <p className={styles.scheduler}>Rounds</p>
+          <select
+            className={styles.dropDownScheduler}
+            name="numberOfRounds"
+            value={tournament.numberOfRounds}
+            onChange={handleChange}
+            required
+          >
+            <option value="" disabled>Select number of rounds…</option>
+            {[1,2,3,4,5,6].map(n => <option key={n} value={n}>{n}</option>)}
+          </select>
+
+          <p className={styles.scheduler}>Entry Fee (USD)</p>
+          <input
+            className={styles.dropDownSchedulerDate}
+            type="number"
+            name="entryFee"
+            min="0"
+            step="1"
+            placeholder="e.g., 100"
+            value={tournament.entryFee}
+            onChange={handleChange}
+            required
+          />
+
+          <p className={styles.scheduler}>Prize description</p>
+          <input
+            className={styles.dropDownSchedulerDate}
+            type="text"
+            name="prizeDescription"
+            value={tournament.prizeDescription}
+            onChange={handleChange}
+            placeholder="Gold medal, cash prize, trophies…"
+          />
+
+          <p className={styles.scheduler}>Location</p>
+          <select
+            className={styles.dropDownScheduler}
+            name="location"
+            value={tournament.location}
+            onChange={handleChange}
+          >
+            <option value="" disabled>Select location…</option>
+            <option value="Columbus">Columbus</option>
+            <option value="Cincinnati">Cincinnati</option>
+            <option value="Cleveland">Cleveland</option>
+            <option value="Dayton">Dayton</option>
+            <option value="Chicago">Chicago</option>
+            <option value="Bellwood">Bellwood</option>
+            <option value="Aurora">Aurora</option>
+            <option value="Rockford">Rockford</option>
+            <option value="New York">New York</option>
+          </select>
+
+          <p className={styles.submitDesign}>Click this button to submit!</p>
+          <button type="submit" className={styles.signUp}>Create</button>
+        </form>
       </div>
     </>
   );

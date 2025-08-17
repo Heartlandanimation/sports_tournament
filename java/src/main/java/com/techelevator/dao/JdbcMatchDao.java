@@ -2,6 +2,7 @@ package com.techelevator.dao;
 
 import com.techelevator.exception.DaoException;
 import com.techelevator.model.Match;
+import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -33,7 +34,7 @@ public class JdbcMatchDao implements MatchDao {
     }
 
     @Override
-    public Match createMatch(Match match) {
+    public Match createMatch(Match match, int id) {
         String sql = "INSERT INTO match_games (tournament_id, match_name, match_date, match_time, " +
                 "location, team_1_id, team_2_id, team_1_score, team_2_score, winning_team_id, round_number) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING match_id;";
@@ -68,7 +69,7 @@ public class JdbcMatchDao implements MatchDao {
     }
 
     @Override
-    public void updateMatch(Match match) {
+    public Match updateMatch(int matchId, Match match) {
         String sql = "UPDATE match_games SET tournament_id = ?, match_name = ?, match_date = ?, match_time = ?, " +
                 "location = ?, team_1_id = ?, team_2_id = ?, team_1_score = ?, team_2_score = ?, " +
                 "winning_team_id = ?, round_number = ? WHERE match_id = ?;";
@@ -98,12 +99,20 @@ public class JdbcMatchDao implements MatchDao {
         } catch (DataIntegrityViolationException e) {
             throw new DaoException("Data integrity violation", e);
         }
+        return match;
     }
 
+
+
     @Override
-    public void deleteMatch(int matchId) {
+    public int deleteMatchById(int matchId) {
         String sql = "DELETE FROM match_games WHERE match_id = ?;";
-        jdbcTemplate.update(sql, matchId);
+        try {
+            return jdbcTemplate.update(sql, matchId);
+        } catch (DataAccessException e) {
+            throw new DaoException("Error deleting team with ID " + matchId, e);
+        }
+
     }
 
     private Match mapRowToMatch(SqlRowSet rs) {

@@ -1,8 +1,13 @@
+<<<<<<< HEAD
 import React, { useState, useEffect } from 'react';
 import TeamService from '../../services/TeamService';
 import styles from "./TeamView.module.css"; 
 
 
+=======
+// import React from 'react';
+// import styles from './TeamsView.module.css'
+>>>>>>> 302379b463a475602d699e42c8bb09ed55bfb71f
 
 const TeamsView = () => {
   const [teams, setTeams] = useState([]);

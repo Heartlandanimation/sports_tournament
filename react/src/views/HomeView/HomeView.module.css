@@ -4,11 +4,11 @@
   background-color: #E1E1E1;
   font-family: 'Roboto','Helvetica Neue',Arial,sans-serif;
   min-height: 100dvh;
-  margin: 0;
+  margin: 95px;
 }
 
 .tagline {
-  color: #E73725;
+  color: #198605;
   font-weight: 700;
   font-size: 22px;
   padding: 20px;

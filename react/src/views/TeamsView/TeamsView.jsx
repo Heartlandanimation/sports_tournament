@@ -4,9 +4,29 @@ import styles from "./TeamView.module.css";
 import { Link } from 'react-router-dom';
 
 
+
+
 const TeamsView = () => {
   const [teams, setTeams] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [sortOrder, setSortOrder] = useState({
+    column: null,
+    ascending: true
+  });
+
+  const sortTeams = (column) => {
+    const ascending = sortOrder.column === column ? !sortOrder.ascending : true;
+  
+    const sortedTeams = [...teams].sort((a, b) => {
+      if (a[column] < b[column]) return ascending ? -1 : 1;
+      if (a[column] > b[column]) return ascending ? 1 : -1;
+      return 0;
+    });
+  
+    setTeams(sortedTeams);
+    setSortOrder({ column, ascending });
+  };
+
 
   useEffect(() => {
     TeamService.getTeams()
@@ -21,6 +41,13 @@ const TeamsView = () => {
         setLoading(false);
       });
   }, []);
+
+
+
+
+
+
+
 
   return (
     <section className={styles.pageContainer}>
@@ -251,15 +278,21 @@ const TeamsView = () => {
         </table>
       </div>
 
-      <div className={styles.buttonRow}>
-      <Link to="/page1" className={styles.roundedBtn}>Sort by Team</Link>
-      <Link to="/page2" className={styles.roundedBtn}>Sort by Sport</Link>
-      <Link to="/page3" className={styles.roundedBtn}>Sort by Number of Players</Link>
+<div className={styles.buttonRow}>
+  <button onClick={() => sortTeams('teamId')} className={styles.roundedBtn}>
+    Sort by Team {sortOrder.column === 'teamId' ? (sortOrder.ascending ? '↑' : '↓') : ''}
+  </button>
+  <button onClick={() => sortTeams('sportName')} className={styles.roundedBtn}>
+    Sort by Sport {sortOrder.column === 'sportName' ? (sortOrder.ascending ? '↑' : '↓') : ''}
+  </button>
+  <button onClick={() => sortTeams('numberOfMembers')} className={styles.roundedBtn}>
+    Sort by Number of Players {sortOrder.column === 'numberOfMembers' ? (sortOrder.ascending ? '↑' : '↓') : ''}
+  </button>
 </div>
 
 
 <div style={{ textAlign: 'center', margin: '0 auto', width: '100%' }}>
-  <Link to="/events" style={{
+  <Link to="/browseTournaments" style={{
     background: 'linear-gradient(135deg, #41B6E6, #2A9BD1)',
     color: 'white',
     padding: '15px 30px',

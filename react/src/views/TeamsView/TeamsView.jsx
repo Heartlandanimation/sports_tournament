@@ -1,13 +1,7 @@
-<<<<<<< HEAD
 import React, { useState, useEffect } from 'react';
 import TeamService from '../../services/TeamService';
-import styles from "./TeamView.module.css"; 
+import styles from "./TeamView.module.css";
 
-
-=======
-// import React from 'react';
-// import styles from './TeamsView.module.css'
->>>>>>> 302379b463a475602d699e42c8bb09ed55bfb71f
 
 const TeamsView = () => {
   const [teams, setTeams] = useState([]);
@@ -31,7 +25,7 @@ const TeamsView = () => {
     <section className="card">
       <h1>TEsport</h1>
       <hr className="divider" />
-  
+
       <div style={{ textAlign: 'center', margin: '0 auto' }}>
         <h1 style={{
           color: '#41B6E6',
@@ -39,10 +33,10 @@ const TeamsView = () => {
           fontSize: '2.5rem',
           marginBottom: '10px'
         }}>Our Teams</h1>
-  
-      <div className={styles.teamSubtitle}>Ready to play?  Find a team to join here!</div>
+
+        <div className={styles.teamSubtitle}>Ready to play?  Find a team to join here!</div>
       </div>
-  
+
       <div className="table-wrap">
         <table className={styles.teamsTable}>
           <thead>
@@ -245,20 +239,20 @@ const TeamsView = () => {
                         fontWeight: 'bold',
                         backgroundColor: '#2196F3',
                         color: 'white'
-                         }}>
-                      Join Team
-                    </button>
-                  )}
-                </td>
-              </tr>
-            ))}
+                      }}>
+                        Join Team
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              ))}
           </tbody>
         </table>
       </div>
 
       <div className="table-wrap">
         <table className={styles.teamsTable}>
-          
+
         </table>
       </div>
 

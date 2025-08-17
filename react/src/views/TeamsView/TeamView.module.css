@@ -24,6 +24,10 @@
   border: 1px solid #ddd;
 }
 
+.teams-table tbody tr:nth-child(even) td {
+  background-color: rgba(65, 182, 230, 0.03) !important;
+}
+
 .table-header {
   background-color: #41B6E6;
   color: white;
@@ -42,9 +46,7 @@
   background: white;
 }
 
-.teams-table tbody tr:nth-child(even) td {
-  background-color: rgba(65, 182, 230, 0.03) !important;
-}
+
 
 
 .joinBtn {

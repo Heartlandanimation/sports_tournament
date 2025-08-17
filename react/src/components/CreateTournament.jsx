@@ -59,7 +59,12 @@ export default function CreateTournament() {
       }
     } catch (err) {
       console.error(err);
-      alert('Failed to create tournament');
+  
+      if (err.response && err.response.status === 403) {
+        alert('You must be an admin to create a tournament.');
+      } else {
+        alert('Failed to create tournament');
+      }
     }
   }
 

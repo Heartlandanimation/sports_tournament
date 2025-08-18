@@ -1,16 +1,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
 
+
+body {
+  background: url('/your-image-name.jpg') center/cover no-repeat fixed;
+  margin: 0;
+  padding: 0;
+}
+
+
 .main {
   background: linear-gradient(135deg, #a4eb93 0%, #8ed478 100%);
   font-family: 'Roboto','Helvetica Neue',Arial,sans-serif;
-  min-height: 100dvh;
-  margin: 20px;
+  min-height: auto;
+  margin: 95px;
   border-radius: 24px;
   box-shadow: 0 8px 32px rgba(0,0,0,0.12);
-  padding: 40px 20px;
   position: relative;
   overflow: hidden;
-}
+  box-shadow: 
+  0 20px 60px rgba(0,0,0,0.25),
+  0 5px 15px rgba(0,0,0,0.15),
+  inset 0 1px 0 rgba(255,255,255,0.4);
+  
+  }
+
 
 /* Add a subtle overlay pattern for extra visual interest */
 .main::before {
@@ -62,11 +75,10 @@
 
 .sportsGrid {
   max-width: 1200px;
-  margin: 20px auto 0;
-  padding: 0 20px 20px;
+  margin: 20px auto 60px;
+  padding: 0 20px;
   position: relative;
   z-index: 2;
-  /* Auto-expanding grid - no fixed height needed */
 }
 
 .row {
@@ -85,24 +97,22 @@
   flex: 1;
   position: relative;
   height: 220px;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
   background: #ddd center/cover no-repeat;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   transform: translateY(0);
-  border: 2px solid rgba(255,255,255,0.2);
 }
 
 .box:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-  border-color: rgba(255,255,255,0.4);
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 32px rgba(0,0,0,.25);
 }
 
 .box:active {
-  transform: translateY(-4px) scale(1.01);
+  transform: translateY(-2px) scale(1.01);
   transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -131,9 +141,7 @@
 /* Mobile */
 @media (max-width: 700px) {
   .main {
-    margin: 10px;
     border-radius: 20px;
-    padding: 30px 15px;
   }
   
   .row {
@@ -141,15 +149,9 @@
     gap: 18px;
     margin-bottom: 18px;
   }
-
-  .box { height: 160px; }
-  .title { font-size: 22px; bottom: 14px; }
-}
-
   
   .box { 
     height: 160px; 
-    border-radius: 12px;
   }
   
   .title { 
@@ -158,12 +160,4 @@
     padding: 6px 12px;
     border-radius: 8px;
   }
-  
-  .headline {
-    font-size: 28px;
-  }
-  
-  .tagline {
-    font-size: 18px;
-  }
-
+}

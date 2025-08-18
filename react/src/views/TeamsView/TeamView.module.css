@@ -65,10 +65,9 @@
 .pageContainer {
   min-height: 100vh;
   background-image: 
-
-  url('/pexels-jean-daniel-2570139.jpg');
-  background-size: cover;
-  background-position: center top 200px;
+  url('trophy-3459651_1920.jpg');
+  background-size: 85%;
+  background-position: center top 500px;
   background-repeat: no-repeat;
   background-attachment: fixed;
   position: relative;

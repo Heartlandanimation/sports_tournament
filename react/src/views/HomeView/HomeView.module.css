@@ -1,19 +1,38 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
 
 .main {
-  background-color: #E1E1E1;
+  background-color: #a4eb93;
   font-family: 'Roboto','Helvetica Neue',Arial,sans-serif;
   min-height: 100dvh;
   margin: 95px;
 }
 
+.headline {
+  color: #508347;
+  font-weight: 700;
+  font-size: 32px;
+  text-align: center;
+  margin: 0 auto 10px auto;
+  padding: 20px 20px 0 20px;
+}
+
 .tagline {
-  color: #198605;
+  color: rgb(61, 51, 51);
   font-weight: 700;
   font-size: 22px;
   padding: 20px;
-  text-align: center;
-  margin: 0 auto;
+  text-align: center !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+.tagline div {
+  margin-bottom: 8px;
+}
+
+.tagline div:last-child {
+  margin-bottom: 0;
 }
 
 .sportsGrid {
@@ -37,13 +56,19 @@
   overflow: hidden;
   background: #ddd center/cover no-repeat;
   box-shadow: 0 6px 18px rgba(0,0,0,.18);
-  transition: transform .24s ease, box-shadow .24s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
+  transform: translateY(0);
 }
 
 .box:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(0,0,0,.28);
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 32px rgba(0,0,0,.25);
+}
+
+.box:active {
+  transform: translateY(-2px) scale(1.01);
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .title {

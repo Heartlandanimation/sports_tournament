@@ -10,6 +10,10 @@ public class Team {
     private int numberOfMembers;
     private String sportName; // new field
 
+    // **Default constructor required by Jackson**
+    public Team() {
+    }
+
     // Constructor without sportName (existing usage)
     public Team(int teamId, int sportId, String teamName, int userId, boolean acceptingMembers, int numberOfMembers) {
         this.teamId = teamId;
@@ -26,6 +30,7 @@ public class Team {
         this.sportName = sportName;
     }
 
+    // Getters & Setters
     public int getTeamId() { return teamId; }
     public void setTeamId(int teamId) { this.teamId = teamId; }
 

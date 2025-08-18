@@ -2,10 +2,11 @@ import { useEffect, useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import AuthService from "../../services/AuthService";
 import { UserContext } from "../../context/UserContext";
+import styles from "./UserProfileView.module.css";
 
 export default function UserProfileView() {
   const navigate = useNavigate();
-  const { user: authUser } = useContext(UserContext); // expects at least { id }
+  const { user: authUser } = useContext(UserContext);
 
   const [loading, setLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
@@ -62,28 +63,14 @@ export default function UserProfileView() {
     }
   }
 
-  async function handleDelete() {
-    if (!window.confirm("This will permanently delete your account. Continue?")) return;
-    try {
-      await AuthService.deleteUser(authUser.id);
-      alert("Account deleted.");
-      // If you store tokens locally, clear them here:
-      // localStorage.removeItem("token");
-      navigate("/login");
-    } catch (err) {
-      alert(err.response?.data?.message || "Failed to delete account.");
-      if (err.response?.status === 401) navigate("/login");
-    }
-  }
-
   if (loading) return <p>Loading…</p>;
 
   return (
-    <div id="view-profile">
-      <h2>Your Profile</h2>
+    <div className={styles.profileContainer}>
+      <h2 className={styles.profileHeader}>Your Profile</h2>
 
       {!isEditing ? (
-        <>
+        <div className={styles.profileDetails}>
           <p><strong>Username:</strong> {profile.username}</p>
           <p><strong>First Name:</strong> {profile.firstName}</p>
           <p><strong>Last Name:</strong> {profile.lastName}</p>
@@ -91,12 +78,11 @@ export default function UserProfileView() {
 
           <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
             <button onClick={() => setIsEditing(true)}>Edit</button>
-            <button onClick={handleDelete}>Delete Account</button>
           </div>
-        </>
+        </div>
       ) : (
         <form onSubmit={handleSave}>
-          <div className="form-control">
+          <div className={styles.formControl}>
             <label>Username</label>
             <input
               name="username"
@@ -106,7 +92,7 @@ export default function UserProfileView() {
             />
           </div>
 
-          <div className="form-control">
+          <div className={styles.formControl}>
             <label>First Name</label>
             <input
               name="firstName"
@@ -116,7 +102,7 @@ export default function UserProfileView() {
             />
           </div>
 
-          <div className="form-control">
+          <div className={styles.formControl}>
             <label>Last Name</label>
             <input
               name="lastName"
@@ -126,7 +112,7 @@ export default function UserProfileView() {
             />
           </div>
 
-          <div className="form-control">
+          <div className={styles.formControl}>
             <label>Email</label>
             <input
               type="email"
@@ -148,76 +134,3 @@ export default function UserProfileView() {
     </div>
   );
 }
-
-
-// import { useState } from 'react';
-
-
-
-// export default function UserProfileView() {
-
-//   const [user, setUser] = useState({ name: 'John', email: 'john@test.com' });
-//   const [formData, setFormData] = useState({ ...user });
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
-//     setUser({ ...formData });
-//   };
-
-//   return(
-//     <form onSubmit={handleSubmit}>
-//       <input
-//         name="name"
-//         value={formData.name}
-//         onChange={(e) => setFormData({...formData, name: e.target.value})}
-//       />
-//       <input
-//         name="email"
-//         value={formData.email}
-//         onChange={(e) => setFormData({...formData, email: e.target.value})}
-//       />
-//       <button type="submit">Update User</button>
-//     </form>
-//   );
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//   const { user } = useContext(UserContext);
-
-//   useEffect(() => 
-//   AuthService.getUser().then(
-
-//   )
-
-// )
-
-
-//   return (
-//     <div>
-//       <h1>User Profile</h1>
-//       <br />
-//       <p>Hello, {user.username}!</p>
-//     </div>
-//   );
-// }

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import TournamentService from '../services/TournamentService';
 import { useNavigate } from 'react-router-dom';
 import styles from './CreateTournament.module.css';
-// import styles from "../../assets/sports-tools.jpg"; 
+// import sportsBackground from '../../assets/chess/sports-tools.jpg';
 
 const SPORT_ID_BY_NAME = {
   Soccer: 1,
@@ -71,6 +71,7 @@ export default function CreateTournament() {
 
   return (
     <>
+    
       <div className={styles.headerContainer}>
         <div className={styles.mainHeading}></div>
       </div>

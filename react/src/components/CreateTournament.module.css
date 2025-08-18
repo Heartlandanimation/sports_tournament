@@ -182,7 +182,7 @@ h2{
 
 
 body {
-  background: url("/mnt/data/sports-tools (2).jpg") no-repeat center center fixed;
+  background: url("..src/assets/sports-tools.jpg") no-repeat center center fixed;
   background-size: cover;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   margin: 0;
@@ -194,7 +194,7 @@ body {
   margin: 80px auto;
   padding: 2rem 2.5rem;
   width: 650px;
-  background: rgba(255, 255, 255, 0.85); /* keeps readability */
+  background: rgba(255, 255, 255, 0.85); 
   border-radius: 16px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
   text-align: center;
@@ -212,6 +212,8 @@ body {
   margin-right: 300px;
 }
 
+
+
 .topic1 h2::after {
   content: "";
   display: block;
@@ -221,6 +223,7 @@ body {
   background: #1DB954;
   border-radius: 2px;
   animation: underlinePulse 2s infinite;
+  margin-right: 20%;
 }
 
 @keyframes underlinePulse {
@@ -233,6 +236,7 @@ body {
   color: #333;
   margin-bottom: 1.5rem;
   margin-right: 300px;
+  width: 80%;
 }
 
 /* Labels */
@@ -325,4 +329,5 @@ body {
 
   position: relative;
   left: 0;
+  color: rgb(54, 54, 223);
 }

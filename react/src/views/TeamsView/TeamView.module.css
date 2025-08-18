@@ -1,51 +1,72 @@
-.center-text {
-  text-align: center !important;
+.pageContainer {
+  min-height: 100vh;
 }
 
-.teamSubtitle {
-  text-align: center !important;
-  color: #333 !important;
-  font-size: 1.3rem !important;
-  margin-bottom: 25px !important;
-  font-weight: 500 !important;
-  font-family: 'Arial', 'Helvetica', sans-serif !important;
-  letter-spacing: 0.5px !important;
-  margin-top: 5px !important;
+.mainContent {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  position: relative;
+
+  
 }
 
-.teams-table {
+.mainContent {
+  min-height: calc(100vh - 60px); /* adjust based on header/footer */
+  padding: 20px;
+}
+
+.formContainer {
+  background-color: #fff;  /* white popup container */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  width: 100%;
+  max-width: 1200px;
+  overflow-x: auto;
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #41B6E6;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.teamsTable {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 20px;
   background-color: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
   overflow: hidden;
-  border: 1px solid #ddd;
+  margin-bottom: 20px;
 }
 
-.teams-table tbody tr:nth-child(even) td {
-  background-color: rgba(65, 182, 230, 0.03) !important;
-}
-
-.table-header {
+.tableHeader {
   background-color: #41B6E6;
   color: white;
 }
 
-.table-cell {
-  padding: 12px 8px;
-  border-bottom: 1px solid #ddd;
-  border-right: 1px solid #ddd;
+.teamsTable tbody tr:nth-child(even) {
+  background-color: rgba(65,182,230,0.03);
 }
 
-.table-wrap {
-  width: 100%;
-  position: relative;
-  z-index: 1;
-  background: white;
-}
+.evenRow { transition: background-color 0.2s; }
+.oddRow { transition: background-color 0.2s; }
 
+.evenRow:hover, .oddRow:hover { background-color: #e8f5e8; }
 
 .joinBtn {
   padding: 6px 12px;
@@ -58,69 +79,63 @@
   cursor: pointer;
 }
 
-.joinBtn:hover {
-  background-color: #f44336;
+.joinBtn:hover { background-color: #f44336; }
+
+.disabledBtn {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  background-color: #757575;
+  color: white;
 }
 
-.pageContainer {
-  min-height: 100vh;
-  background-image: 
-  url('trophy-3459651_1920.jpg');
-  background-size: 85%;
-  background-position: center top 500px;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  position: relative;
- }
+.requestedBtn {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  background-color: orange;
+  color: black;
+}
 
+.activeStatus {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  background-color: #4CAF50;
+  color: white;
+}
 
-.button-row {
+.inactiveStatus {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  background-color: #f44336;
+  color: white;
+}
+
+.buttonRow {
   display: flex;
   justify-content: center;
-  gap: 30px;
-  margin-top: 20px;
-  margin-bottom: 20px;
+  gap: 15px;
   flex-wrap: wrap;
+  margin-bottom: 20px;
 }
 
-.rounded-btn {
-  padding: 15px 30px;
+.roundedBtn {
+  padding: 12px 25px;
   border-radius: 50px;
   background-color: #41B6E6;
   color: white;
   border: none;
   font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.3s;
-  text-decoration: none;
+  transition: all 0.3s ease;
 }
 
-.rounded-btn:hover {
+.roundedBtn:hover {
   background-color: #2E8BB8;
-}
-
-/* Responsive spacing */
-@media (max-width: 768px) {
-  .button-row {
-    gap: 15px;
-  }
-}
-
-@media (max-width: 480px) {
-  .button-row {
-    gap: 10px;
-    flex-direction: column;
-    align-items: center;
-  }
-}
-
-.event-placeholder {
-  color: #333;
-  font-weight: 600;
-  text-align: center;
-  padding: 40px;
-  font-size: 1.2rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 18px;
 }

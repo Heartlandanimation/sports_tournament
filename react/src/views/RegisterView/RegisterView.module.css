@@ -18,6 +18,10 @@
     padding: 20px;
     position: relative;
   }
+  .mainContent {
+    min-height: calc(100vh - 60px); /* adjust based on header/footer */
+    padding: 20px;
+  }
   
   .formContainer {
     background-color: #eacfa3;  /* your cream color */

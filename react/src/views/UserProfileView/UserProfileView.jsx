@@ -16,6 +16,7 @@ export default function UserProfileView() {
     firstName: "",
     lastName: "",
     email: "",
+  
   });
 
   useEffect(() => {
@@ -66,82 +67,67 @@ export default function UserProfileView() {
 
   if (loading) return <p>Loading…</p>;
 
+
   return (
-
     <div
-    className="profile-page"
-    style={{
-      background: `url(${allSports}) no-repeat center center fixed`,
-      backgroundSize: "cover",
-      minHeight: "100vh",
-    }}
-  >
-    <div className={styles.profileContainer}>
-      <h2 className={styles.profileHeader}>Your Profile</h2> <br/><br/><br/>
-
-      {!isEditing ? (
-        <div className={styles.profileDetails}>
-          <p><strong>Username:</strong> {profile.username}</p>
-          <p><strong>First Name:</strong> {profile.firstName}</p>
-          <p><strong>Last Name:</strong> {profile.lastName}</p>
-          <p><strong>Email:</strong> {profile.email}</p>
-
-          <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
-            <button onClick={() => setIsEditing(true)}>Edit</button>
-          </div>
+      className={styles.profilePage}
+      style={{
+        background: `url(${allSports}) no-repeat center center fixed`,
+        backgroundSize: "cover",
+        minHeight: "100vh",
+      }}
+    >
+      {/* NEW: centering wrapper just like your Create page layout */}
+      <div className={styles.pageInner}>
+        <div className={styles.profileContainer}>
+          <h2 className={styles.profileHeader}>Your Profile</h2>
+  
+          {!isEditing ? (
+            <div className={styles.profileDetails}>
+              <p><strong>Username:</strong> {profile.username}</p>
+              <p><strong>First Name:</strong> {profile.firstName}</p>
+              <p><strong>Last Name:</strong> {profile.lastName}</p>
+              <p><strong>Email:</strong> {profile.email}</p>
+  
+              <div className={styles.actions}>
+                {/* use the blue button */}
+                <button className={styles.editBtn} onClick={() => setIsEditing(true)}>
+                  Edit
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSave}>
+              <div className={styles.formControl}>
+                <label>Username</label>
+                <input name="username" value={profile.username} onChange={handleChange} required />
+              </div>
+  
+              <div className={styles.formControl}>
+                <label>First Name</label>
+                <input name="firstName" value={profile.firstName} onChange={handleChange} required />
+              </div>
+  
+              <div className={styles.formControl}>
+                <label>Last Name</label>
+                <input name="lastName" value={profile.lastName} onChange={handleChange} required />
+              </div>
+  
+              <div className={styles.formControl}>
+                <label>Email</label>
+                <input type="email" name="email" value={profile.email} onChange={handleChange} required />
+              </div>
+  
+              <div className={styles.actions}>
+                <button type="submit" className={styles.primaryBtn}>Save</button>
+                <button type="button" className={styles.secondaryBtn} onClick={() => setIsEditing(false)}>
+                  Cancel
+                </button>
+              </div>
+            </form>
+          )}
         </div>
-      ) : (
-        <form onSubmit={handleSave}>
-          <div className={styles.formControl}>
-            <label>Username</label>
-            <input
-              name="username"
-              value={profile.username}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className={styles.formControl}>
-            <label>First Name</label>
-            <input
-              name="firstName"
-              value={profile.firstName}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className={styles.formControl}>
-            <label>Last Name</label>
-            <input
-              name="lastName"
-              value={profile.lastName}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className={styles.formControl}>
-            <label>Email</label>
-            <input
-              type="email"
-              name="email"
-              value={profile.email}
-              onChange={handleChange}
-              required
-            />
-          </div><br/><br/>
-
-          <div style={{ display: "flex", gap: 12, marginTop: 12 }}>
-            <button type="submit">Save</button>
-            <button type="button" onClick={() => setIsEditing(false)}>
-              Cancel
-            </button>
-          </div>
-        </form>
-      )}
-    </div>
+      </div>
     </div>
   );
 }

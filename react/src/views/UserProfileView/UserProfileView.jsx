@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import AuthService from "../../services/AuthService";
 import { UserContext } from "../../context/UserContext";
 import styles from "./UserProfileView.module.css";
+import allSports from "../../assets/basketball/BasketballPics/pexels-chris-wade-ntezicimpa-564856410-31756788.jpg";
 
 export default function UserProfileView() {
   const navigate = useNavigate();
@@ -66,8 +67,17 @@ export default function UserProfileView() {
   if (loading) return <p>Loading…</p>;
 
   return (
+
+    <div
+    className="profile-page"
+    style={{
+      background: `url(${allSports}) no-repeat center center fixed`,
+      backgroundSize: "cover",
+      minHeight: "100vh",
+    }}
+  >
     <div className={styles.profileContainer}>
-      <h2 className={styles.profileHeader}>Your Profile</h2>
+      <h2 className={styles.profileHeader}>Your Profile</h2> <br/><br/><br/>
 
       {!isEditing ? (
         <div className={styles.profileDetails}>
@@ -121,7 +131,7 @@ export default function UserProfileView() {
               onChange={handleChange}
               required
             />
-          </div>
+          </div><br/><br/>
 
           <div style={{ display: "flex", gap: 12, marginTop: 12 }}>
             <button type="submit">Save</button>
@@ -131,6 +141,7 @@ export default function UserProfileView() {
           </div>
         </form>
       )}
+    </div>
     </div>
   );
 }

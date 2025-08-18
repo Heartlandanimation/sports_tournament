@@ -181,153 +181,135 @@ h2{
 
 
 
-body {
-  background: url("..src/sports-tools.jpg") no-repeat center center fixed;
-  background-size: cover;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  margin: 0;
-  padding: 0;
+
+.form-button {
+  margin-left: 165px;
+  margin-right: 15px;
 }
 
-/* Semi-transparent form container */
-.inputBox {
-  margin: 80px auto;
-  padding: 2rem 2.5rem;
-  width: 650px;
-  background: rgba(255, 255, 255, 0.85); 
-  border-radius: 16px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-  text-align: center;
-  animation: fadeUp 0.8s ease;
-  backdrop-filter: blur(6px);
+.pageContainer {
+ min-height: 100vh;
 }
 
-/* Heading */
-.topic1 h2 {
-  font-size: 2.4rem;
-  font-weight: 700;
-  color: #1DB954;
-  margin-bottom: 0.5rem;
-  position: relative;
-  margin-right: 300px;
+.mainContent {
+flex: 1;
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+position: relative;
 }
 
-
-
-.topic1 h2::after {
-  content: "";
-  display: block;
-  margin: 0.4rem auto 0;
-  width: 60px;
-  height: 3px;
-  background: #1DB954;
-  border-radius: 2px;
-  animation: underlinePulse 2s infinite;
-  margin-right: 20%;
+.formContainer {
+background-color: #eacfa3;  /* cream color */
+padding: 40px;
+border-radius: 12px;
+box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+width: 450px;
+max-width: 90%;
+max-height: 90vh;
+overflow-y: auto;
+position: relative;
+overflow-x: hidden;  /* Hide horizontal scrollbar */
+box-sizing: border-box;  /* Include padding in width calculations */  
+animation: slideUp 0.6s ease-out;
 }
 
-@keyframes underlinePulse {
-  0%, 100% { width: 60px; opacity: 0.6; }
-  50% { width: 100px; opacity: 1; }
+.title {
+text-align: center !important;
+margin: 0 0 30px 0 !important;
+padding: 0 !important;
+color: #28a745;
+font-size: 28px;
+font-weight: bold;
+width: 100% !important;
+display: block !important;
+position: relative;
 }
 
-.description {
-  font-size: 1.5rem;
-  color: #333;
-  margin-bottom: 1.5rem;
-  margin-right: 300px;
-  width: 80%;
+.form {
+display: flex;
+flex-direction: column;
+gap: 20px;
+text-align: left;  /* Override centering */
 }
 
-/* Labels */
-.scheduler {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #222;
-  margin: 1rem 0 0.4rem;
-  position: relative;
-  left: 16%;
-  text-align: left;
+.formControl {
+display: flex;
+flex-direction: column;
+gap: 5px;
+margin: 0;
+padding: 0;
 }
 
-/* Inputs & dropdowns */
-.dropDownScheduler {
-  width: 70%;
-  height: 46px;
-  padding: 0.6rem 1rem;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  background: #fff;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  outline: none;
+.formControl label {
+font-weight: 600;
+color: #333;
+font-size: 14px;
+margin: 0;
+padding: 0;
+text-align: left;
 }
 
-.tournamentInput:focus,
-.dropDownScheduler:focus {
-  border-color: #1DB954;
-  box-shadow: 0 0 8px rgba(29, 185, 84, 0.3);
+.input, .select {
+padding: 12px;
+border: 1px solid #ddd;
+border-radius: 6px;
+font-size: 16px;
+background-color: white;
+transition: border-color 0.3s ease;
 }
 
-/* Button */
-.signUp {
-  margin-top: 1.5rem;
-  height: 48px;
-  width: 160px;
-  font-size: 1rem;
-  color: white;
-  font-weight: 600;
-  background: #1DB954;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(29, 185, 84, 0.3);
+.input:focus, .select:focus {
+outline: none;
+border-color: #28a745;
+box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.2);
 }
 
-.signUp:hover {
-  transform: translateY(-2px) scale(1.03);
-  background: #15803d;
-  box-shadow: 0 6px 16px rgba(29, 185, 84, 0.4);
+.submitButton {
+background-color: #28a745;
+color: white;
+padding: 14px;
+border: none;
+border-radius: 6px;
+font-size: 16px;
+font-weight: 600;
+cursor: pointer;
+transition: background-color 0.3s ease;
+margin-top: 10px;
 }
 
-/* Fade-in effect */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: translateY(0); }
+.submitButton:hover {
+background-color: #218838;
 }
 
-
-.tournamentInput{
-  width: 65%;
-  height: 25px;
-  padding: 0.6rem 1rem;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  background: #fff;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  outline: none;
-
+/* Responsive design */
+@media (max-width: 768px) {
+.pageContainer {
+  flex-direction: column;
 }
 
-.dropDownSchedulerDate{
-  width: 65%;
-  height: 25px;
-  padding: 0.6rem 1rem;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  background: #fff;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  outline: none;
-
-
+.sidebar {
+  width: 100%;
+  height: auto;
 }
 
-.submitDesign{
+.formContainer {
+  width: 95%;
+  padding: 30px 20px;
+}
+}
 
-  position: relative;
-  left: 0;
-  color: rgb(54, 223, 85);
+@keyframes slideUp {
+from {
+  opacity: 0;
+  transform: translateY(30px);
+}
+to {
+  opacity: 1;
+  transform: translateY(0);
+}
 }

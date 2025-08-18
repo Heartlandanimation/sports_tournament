@@ -1,4 +1,4 @@
-.topic1 h2 {
+/* .topic1 h2 {
   display: inline-block;
   color: rgb(212, 212, 212);
   font-size: 75px;
@@ -206,26 +206,26 @@ body {
   justify-content: center;
   padding: 24px 16px;
 }
-/* Fixed, centered column; adjust max-width as you like */
+
 .formWrap {
   width: 100%;
-  max-width: 640px;     /* this centers the fields visually */
-  margin: 0 auto;       /* centered */
-  background: #FFF8D9;  /* optional: matches your light yellow */
+  max-width: 640px;   
+  margin: 0 auto;       
+  background: #FFF8D9;  
   border-radius: 12px;
   padding: 24px;
 }
-/* Field block spacing */
+
 .field {
   margin-bottom: 18px;
 }
-/* Label look */
+
 .label {
   margin: 0 0 8px 0;
   font-weight: 600;
   color: #333;
 }
-/* Inputs/selects share the same look */
+
 .input {
   width: 100%;
   display: block;
@@ -235,7 +235,7 @@ body {
   font-size: 16px;
   outline: none;
 }
-/* Checkbox row aligned nicely */
+
 .checkboxRow {
   display: flex;
   align-items: center;
@@ -243,13 +243,13 @@ body {
   font-size: 16px;
   color: #444;
 }
-/* Center the button */
+
 .actions {
   display: flex;
   justify-content: center;
   margin-top: 12px;
 }
-/* Your existing button class, keep if you already have styles */
+
 .signUp {
   padding: 10px 18px;
   border-radius: 100px;
@@ -257,10 +257,143 @@ body {
   cursor: pointer;
   font-weight: 600;
 }
-/* (Optional) Title area */
+
 .topic1 {
   max-width: 960px;
   margin: 0 auto;
   text-align: center;
+} */
+
+
+
+
+/* 
+CLARA CSS */
+/*  */
+
+
+.pageContainer {
+  min-height: 100vh;
 }
 
+/* .mainContent {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+} */
+
+.formContainer {
+  background-color: #eacfa3;  /* cream color from RegisterView */
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  width: 450px;
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  overflow-x: hidden;  /* Hide horizontal scrollbar */
+  box-sizing: border-box;  /* Include padding in width calculations */
+}
+
+.title {
+  text-align: center !important;
+  margin: 0 0 30px 0 !important;
+  padding: 0 !important;
+  color: #28a745;
+  font-size: 28px;
+  font-weight: bold;
+  width: 100% !important;
+  display: block !important;
+  position: relative;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;  /* Add this to override the container centering */
+}
+
+.formControl {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+}
+
+.formControl label {
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.input, .select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  background-color: white;
+  transition: border-color 0.3s ease;
+}
+
+.input:focus, .select:focus {
+  outline: none;
+  border-color: #28a745;
+  box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.2);
+}
+
+.submitButton {
+  background-color: #28a745;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+}
+
+.submitButton:hover {
+  background-color: #218838;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .pageContainer {
+    flex-direction: column;
+  }
+  
+  .formContainer {
+    width: 95%;
+    padding: 30px 20px;
+  }
+}
+
+.formContainer {
+  /* your existing styles */
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

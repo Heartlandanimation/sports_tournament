@@ -1,76 +1,112 @@
+/* Center the content area like your Create page */
+.pageInner {
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+}
 
+/* Card: same tan, rounded, constrained like Create page */
 .profileContainer {
-    max-width: 600px;
-    margin: 40px auto;
-    padding: 30px;
-    border-radius: 16px;
-    background: #ffffff;
-  
-    /* Drop shadow */
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  
-  .profileContainer:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
-  }
-  
-  .profileHeader {
-    font-size: 28px;
-    font-weight: 700;
-    color: #222;
-    margin-bottom: auto;
-    text-align: left;
-    ;
-  }
+  width: 100%;
+  max-width: 640px;              /* key: stops the card from stretching */
+  background: #FFF8D9;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 0 28px rgba(0,0,0,0.18);  /* centered glow */
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
 
-  
-  .profileDetails p {
-    font-size: 18px;
-    font-style: bold;
-    font-weight: 1000;
-    margin: 8px 0;
-    color: #282727;
-    margin-bottom: 10px;
-    
-  }
-  
-  .formControl {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 15px;
-  }
-  
-  .formControl label {
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 5px;
-    color: #444;
-  }
-  
-  .formControl input {
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #ddd;
-    font-size: 16px;
-  }
-  
-  button {
-    padding: 10px 18px;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-    font-weight: 600;
-  }
-  
-  button[type="submit"] {
-    background-color: #0077cc;
-    color: white;
-  }
-  
-  button[type="button"] {
-    background-color: #ddd;
-  }
-  
+.profileContainer:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(0,0,0,0.22);
+}
+
+.profileHeader {
+  font-size: 36px;
+  display: flex;
+  font-weight: 700;
+  color: #1DB954;
+  text-align: center;
+  margin: 8px 0 20px;
+}
+
+/* Keep content aligned left and comfortably narrow */
+.profileDetails {
+  max-width: 520px;
+  margin: 0 auto;
+}
+.profileDetails p {
+  font-size: 16px;
+  margin: 10px 0;
+  color: #444;
+  font-weight: 600;
+}
+
+.formControl {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+.formControl label {
+  margin: 0 0 8px 0;
+  font-weight: 600;
+  color: #333;
+  font-size: 16px;
+}
+.formControl input {
+  width: 100%;
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid #D8C8C8;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Blue Edit button */
+.editBtn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #f6f7fa;
+  background-image: linear-gradient(45deg, #0077cc, #3399ff);
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+.editBtn:hover { transform: scale(1.05); opacity: .95; }
+
+/* Save = green, Cancel = neutral (same as Create) */
+.primaryBtn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #f6f7fa;
+  background-image: linear-gradient(45deg, #008122, #6fb965);
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+.primaryBtn:hover { transform: scale(1.05); opacity: .95; }
+
+.secondaryBtn {
+  padding: 10px 18px;
+  border: 1px solid #D8C8C8;
+  border-radius: 100px;
+  cursor: pointer;
+  font-weight: 600;
+  background: #fff;
+  color: #444;
+  transition: transform 150ms ease, background 150ms ease;
+}
+.secondaryBtn:hover { transform: scale(1.03); background: #f4f4f4; }

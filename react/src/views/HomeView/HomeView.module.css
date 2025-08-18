@@ -141,6 +141,11 @@
     gap: 18px;
     margin-bottom: 18px;
   }
+
+  .box { height: 160px; }
+  .title { font-size: 22px; bottom: 14px; }
+}
+
   
   .box { 
     height: 160px; 
@@ -161,4 +166,4 @@
   .tagline {
     font-size: 18px;
   }
-}
+

@@ -182,7 +182,7 @@ h2{
 
 
 body {
-  background: url("..src/assets/sports-tools.jpg") no-repeat center center fixed;
+  background: url("..src/sports-tools.jpg") no-repeat center center fixed;
   background-size: cover;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   margin: 0;
@@ -329,5 +329,5 @@ body {
 
   position: relative;
   left: 0;
-  color: rgb(54, 54, 223);
+  color: rgb(54, 223, 85);
 }

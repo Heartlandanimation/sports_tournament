@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import TeamService from "../../services/TeamService";
 import styles from './CreateTeam.module.css';
 
-// Map sport names to IDs (match your DB)
 const SPORT_MAP = {
   Soccer: "1",
   "Volley Ball": "2",
@@ -55,7 +54,7 @@ export default function CreateTeam() {
   };
 
   return (
-    <>
+    <body className={styles.teamBody}>
       <div className={styles.pageInner}>
   <form onSubmit={submitForm} className={styles.formWrap}>
     <h2 className={styles.cardTitle}>Create Team</h2>
@@ -97,12 +96,12 @@ export default function CreateTeam() {
       </select>
     </div>
 
-    <div className={styles.actions}>
+    <div className={styles.actionsButton}>
       <button type="submit" className={styles.primaryBtn}>Create Team</button>
     </div>
   </form>
 </div>
 
-    </>
+    </body>
   );
 }

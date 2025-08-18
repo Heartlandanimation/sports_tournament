@@ -1,231 +1,42 @@
-.topic1 h2 {
-  display: inline-block;
-  color: rgb(212, 212, 212);
-  font-size: 75px;
-  font-style: italic;
-  font-style: bold;
-  position: relative;
-  border-radius: 18px;
-  background-color: #010000bb;
-  background-size: cover;
-  padding-left: 10px;
-  padding-right: 15px;
-}
-
-.topic1 p {
-  display: inline-block;
-  position: relative;
-  background-color: #010000bd;
-  background-size: cover;
-
-  border-radius: 8px;
-  font-size: 25px;
-  padding: 5px;
-  padding-left: 10px;
-  padding-right: 10px;
-  margin-top: 0;
-  margin-bottom: 0;
-  font-style: italic;
-  color: #f6f7fa;
-}
-
-body {
-  background-color: rgb(255, 255, 255);
-}
-
-.scheduler {
-  font-size: 20px;
-  text-align: left;
-  font-style: italic;
-  font-style: bold;
-  position: relative;
-  left: 200px;
-  margin-bottom: 8px;
-  color: #000000;
-}
-
-.dropDownScheduler {
-  height: 50px;
-  width: 420px;
-  border: 2px white;
-  border-radius: 8px;
-  background-color: white;
-  position: relative;
-  margin-bottom: 10px;
-  left: 200px;
-  border: 1px solid rgb(216, 200, 200);
-
-  .s {
-    border-color: #0077cc;
-  }
-
-}
-
-.topText {
-  color: grey;
-}
-
-.PageTop {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background-color: white;
-  font-size: x-large;
-  padding: 20px;
-  gap: 860px;
-  margin-top: -270px;
-  text-align: center;
-}
-.container{
-  display: flexbox;
-  justify-content: center;
-}
-
-body {
-  background-color: #f6f7fa;
-}
-
-.dateTag {
-  position: relative;
-  left: 50px;
-}
-
-.mainHeading img {
-  display: inline;
-  justify-content: center;
-  height: 65px;
-  image-rendering: crisp-edges;
-}
-
-.headerContainer {
-  display: block;
-  justify-content: baseline;
-  background-image: url(src/assets/RenderedImageBlackTE.jpg);
-  background-position: left;
-  background-size: 55px;
-  overflow: hidden;
-  background-color: #010000;
-  padding: 15px;
-  align-items: center;
-  background-color: white;
-}
-
-.mainHeading {
-  font-size: 20px;
-  color: green;
-  font-weight: 800;
-  margin-left: 25px;
-  position: relative;
-  left: 20px;
-}
-
-.authWrapper {
-  display: flex;
-  gap: 50px;
-  align-items: center;
-  background-color: white;
-}
-
-.logIn {
-  font-size: 26px;
-  color: grey;
-  font-weight: 400;
-  margin-right: 0px;
-}
-
-.signUp {
-  height: 40px;
-  width: 80px;
-  font-size: 13px;
-  color: white;
-  font-weight: 400;
-  background-color: #1DB954;
-  border-radius: 5px;
-  font-weight: bold;
-  font-style: arial;
-  text-align: center;
-  justify-content: center;
-}
-
-.middleBody {
-  background-color: rgb(223, 229, 232);
-  height: 200px;
-}
-
-.logo {
-  width: 250px;
-}
-
-.topic1 {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  background-image: url(src/assets/soccer/SoccerPics/pexels-jonathanborba-18026365.jpg);
-  background-position: center;
-  background-size: cover;
-  padding: 35px 18%;
-  margin-right: 200px;
-  overflow: hidden;
-}
-
-.createTeamHeader {
-  display: flex;
-}
-
-
-.signUp {
-  width: 150px;
-  border: none;
-  font-family: Poppins;
-  cursor: pointer;
-  color: #f6f7fa;
-  background-image: linear-gradient(45deg, #008122, #6fb965);
-  font-size: 14px;
-  border-radius: 100px;
-  transition: 150ms ease;
-}
-
-.signUp:hover {
-  background-color: #5bb44f81;
-  scale: 1.15;
-}
-
-.createTeamForm {
-  display: flexbox;
-  align-items: center;
-  justify-items: center;
-  background-color: #ffd3413b;
-}
-
-.topic2 p {
-  justify-self: center;
-  margin-bottom: 10px;
-}
-
-.createTeamForm {
+/* Centers the card like Create Account */
+.pageInner {
   display: flex;
   justify-content: center;
   padding: 24px 16px;
 }
-/* Fixed, centered column; adjust max-width as you like */
+
+/* The tan card; same look/feel as Create Account */
 .formWrap {
   width: 100%;
-  max-width: 640px;     /* this centers the fields visually */
-  margin: 0 auto;       /* centered */
-  background: #FFF8D9;  /* optional: matches your light yellow */
-  border-radius: 12px;
+  max-width: 640px;
+  margin: 0 auto;
+  background: #FFF8D9;
+  border-radius: 16px;
   padding: 24px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 0 28px rgba(0,0,0,0.18);   /* centered glow */
+  max-height: calc(100vh - 120px);         /* inner scroll when tall */
+  overflow-y: auto;
+  transition: transform .2s ease, box-shadow .2s ease;
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 }
-/* Field block spacing */
-.field {
-  margin-bottom: 18px;
+.formWrap:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(0,0,0,0.22);
 }
-/* Label look */
-.label {
-  margin: 0 0 8px 0;
-  font-weight: 600;
-  color: #333;
+
+/* Title inside the card, same as Create Account */
+.cardTitle {
+  font-size: 36px;
+  font-weight: 700;
+  color: #1DB954;
+  text-align: center;
+  margin: 8px 0 20px;
 }
-/* Inputs/selects share the same look */
+
+/* Fields identical to the other screens */
+.field { margin-bottom: 18px; }
+.label { margin: 0 0 8px; font-weight: 600; color: #333; font-size: 16px; }
 .input {
   width: 100%;
   display: block;
@@ -235,32 +46,20 @@ body {
   font-size: 16px;
   outline: none;
 }
-/* Checkbox row aligned nicely */
-.checkboxRow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 16px;
-  color: #444;
-}
-/* Center the button */
-.actions {
-  display: flex;
-  justify-content: center;
-  margin-top: 12px;
-}
-/* Your existing button class, keep if you already have styles */
-.signUp {
+.checkboxRow { display: flex; align-items: center; gap: 8px; color: #444; }
+
+/* Button row */
+.actions { display: flex; justify-content: center; margin-top: 12px; }
+
+/* Green gradient button like Create Account */
+.primaryBtn {
   padding: 10px 18px;
-  border-radius: 100px;
   border: none;
+  border-radius: 100px;
   cursor: pointer;
   font-weight: 600;
+  color: #f6f7fa;
+  background-image: linear-gradient(45deg, #008122, #6fb965);
+  transition: transform 150ms ease, opacity 150ms ease;
 }
-/* (Optional) Title area */
-.topic1 {
-  max-width: 960px;
-  margin: 0 auto;
-  text-align: center;
-}
-
+.primaryBtn:hover { transform: scale(1.05); opacity: .95; }

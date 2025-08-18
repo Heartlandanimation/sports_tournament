@@ -1,10 +1,3 @@
-body {
-    background: url("../../assets/soccer/football-6660810_1920.jpg");
-    background-size: cover;
-    margin: 0;
-    font-family: sans-serif;
-  }
-  
 
 .profileContainer {
     max-width: 600px;
@@ -15,8 +8,6 @@ body {
   
     /* Drop shadow */
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  
-    /* Subtle animation when hovering */
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
   
@@ -37,9 +28,12 @@ body {
   
   .profileDetails p {
     font-size: 18px;
+    font-style: bold;
+    font-weight: 1000;
     margin: 8px 0;
-    color: #333;
-    margin-bottom: 100px;
+    color: #282727;
+    margin-bottom: 10px;
+    
   }
   
   .formControl {
@@ -49,7 +43,7 @@ body {
   }
   
   .formControl label {
-    font-size: 14px;
+    font-size: 20px;
     font-weight: 600;
     margin-bottom: 5px;
     color: #444;

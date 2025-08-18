@@ -77,7 +77,8 @@ export default function UserProfileView() {
         minHeight: "100vh",
       }}
     >
-      {/* NEW: centering wrapper just like your Create page layout */}
+      
+      
       <div className={styles.pageInner}>
         <div className={styles.profileContainer}>
           <h2 className={styles.profileHeader}>Your Profile</h2>
@@ -90,7 +91,6 @@ export default function UserProfileView() {
               <p><strong>Email:</strong> {profile.email}</p>
   
               <div className={styles.actions}>
-                {/* use the blue button */}
                 <button className={styles.editBtn} onClick={() => setIsEditing(true)}>
                   Edit
                 </button>

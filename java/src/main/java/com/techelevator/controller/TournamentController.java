@@ -19,7 +19,7 @@ import java.util.List;
 @RestController
 @CrossOrigin
 @RequestMapping("/tournament")
-@PreAuthorize("isAuthenticated()")
+//@PreAuthorize("isAuthenticated()")
 public class TournamentController {
 
     private final TournamentDao tournamentDao;
@@ -43,6 +43,7 @@ public class TournamentController {
 
     // POST: create a new tournament
 // POST: create a new tournament
+    @PreAuthorize("isAuthenticated()")
     @PostMapping
     public ResponseEntity<Tournament> createTournament(@RequestBody Tournament tournament, Principal principal) {
         String username = principal.getName();
@@ -65,6 +66,7 @@ public class TournamentController {
     }
 
     // PUT: update an existing tournament
+    @PreAuthorize("isAuthenticated()")
     @ResponseStatus(HttpStatus.OK)
     @RequestMapping(path = "/{tournamentId}", method = RequestMethod.PUT)
     public Tournament updateTournament(@PathVariable int tournamentId,
@@ -83,12 +85,14 @@ public class TournamentController {
         return tournamentDao.updateTournament(tournamentId, updatedTournament);
     }
 
+    @PreAuthorize("isAuthenticated()")
     @ResponseStatus(HttpStatus.OK)
     @RequestMapping(path = "/{tournamentId}", method = RequestMethod.DELETE)
     public void deleteTournament(@PathVariable int tournamentId) {
         this.tournamentDao.deleteTournamentById(tournamentId);
     }
 
+    @PreAuthorize("isAuthenticated()")
     @ResponseStatus(HttpStatus.OK)
     @RequestMapping(path = "/{tournamentId}", method = RequestMethod.GET)
     public Tournament getTournamentById(@PathVariable int tournamentId, Principal principal) {

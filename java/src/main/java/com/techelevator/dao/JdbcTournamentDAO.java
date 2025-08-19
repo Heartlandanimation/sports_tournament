@@ -32,7 +32,7 @@ public class JdbcTournamentDAO implements TournamentDao {
 
         String sql = "SELECT t.tournament_id, t.name, t.season, t.start_date, t.end_date, " +
                 "t.number_of_rounds, t.entry_fee, t.prize_description, t.location, " +
-                "t.sport_id, sp.sport_name, t.organizer_id " +
+                "t.sport_id, sp.sport_name, t.organizer_id, t.tournament_state " +
                 "FROM tournament t " +
                 "JOIN sport sp ON t.sport_id = sp.sport_id";
 
@@ -49,10 +49,12 @@ public class JdbcTournamentDAO implements TournamentDao {
     public Tournament createTournament(Tournament tournament, int organizerId) {
         String sql = """
                     INSERT INTO tournament (sport_id, name, season, start_date, end_date,
-                    number_of_rounds, organizer_id, entry_fee, prize_description, location)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    number_of_rounds, organizer_id, entry_fee, prize_description, location, tournament_state)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     RETURNING tournament_id
                 """;
+
+        tournament.setTournamentState("X,X,X,X,X,X,X,X,X,X,X,X,X,X,X");
 
         Integer tournamentId = jdbcTemplate.queryForObject(
                 sql,
@@ -66,7 +68,8 @@ public class JdbcTournamentDAO implements TournamentDao {
                 organizerId,
                 tournament.getEntryFee(),
                 tournament.getPrizeDescription(),
-                tournament.getLocation()
+                tournament.getLocation(),
+                tournament.getTournamentState()
         );
 
         tournament.setTournamentId(tournamentId);
@@ -129,7 +132,7 @@ public class JdbcTournamentDAO implements TournamentDao {
 
         String sql = "SELECT t.tournament_id, t.name, t.season, t.start_date, t.end_date, " +
                 "t.number_of_rounds, t.entry_fee, t.prize_description, t.location, " +
-                "t.sport_id, sp.sport_name, t.organizer_id " +
+                "t.sport_id, sp.sport_name, t.organizer_id, t.tournament_state " +
                 "FROM tournament t " +
                 "JOIN sport sp ON t.sport_id = sp.sport_id " +
                 "WHERE t.tournament_id = ?";
@@ -163,8 +166,18 @@ public class JdbcTournamentDAO implements TournamentDao {
             return tournament;
         }
 
+    @Override
+    public Tournament updatePairings(String status, int tournamentId) {
 
-        private Tournament mapRowToTournament (SqlRowSet rs){
+        String sql = "UPDATE tournament set tournament_state = ? WHERE tournament_id = ?";
+
+        jdbcTemplate.update(sql, status, tournamentId );
+
+        return getTournamentById(tournamentId);
+    }
+
+
+    private Tournament mapRowToTournament (SqlRowSet rs){
             Tournament tournament = new Tournament();
 
             tournament.setTournamentId(rs.getInt("tournament_id"));
@@ -179,6 +192,7 @@ public class JdbcTournamentDAO implements TournamentDao {
             tournament.setLocation(rs.getString("location"));
             tournament.setOrganizerId(rs.getInt("organizer_id"));  // <-- Add this line
             tournament.setSportName(rs.getString("sport_name")); // new field
+            tournament.setTournamentState(rs.getString("tournament_state"));
 
             return tournament;
         }

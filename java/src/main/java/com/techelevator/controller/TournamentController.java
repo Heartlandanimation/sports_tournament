@@ -4,6 +4,7 @@ import com.techelevator.dao.TournamentDao;
 import com.techelevator.dao.UserDao;
 import com.techelevator.exception.DaoException;
 import com.techelevator.model.Tournament;
+import com.techelevator.model.TournamentStatusDTO;
 import com.techelevator.model.User;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,6 +40,14 @@ public class TournamentController {
         } catch (DaoException e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage(), e);
         }
+    }
+
+    //TODO: Front End , pick the teams that will be in the 1st round. Populate the 1st 8 slots of the array
+    // send this array to this endpoint:
+    
+    @RequestMapping(path="/update-pairing/{id}", method=RequestMethod.PUT)
+    public Tournament something(@RequestBody TournamentStatusDTO tournamentStatusDTO, @PathVariable int id) {
+        return tournamentDao.updatePairings(tournamentStatusDTO.getStatus(), id);
     }
 
     // POST: create a new tournament

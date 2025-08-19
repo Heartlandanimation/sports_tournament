@@ -16,6 +16,16 @@ public class Tournament {
     private String location;
     private String sportName;
 
+    private String tournamentState;
+
+    public String getTournamentState() {
+        return tournamentState;
+    }
+
+    public void setTournamentState(String tournamentState) {
+        this.tournamentState = tournamentState;
+    }
+
     public Tournament(int tournamentId, int sportId, String name, String season, LocalDate startDate, LocalDate endDate,
                       int numberOfRounds, int entryFee, String prizeDescription, String location) {
         this.tournamentId = tournamentId;

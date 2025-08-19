@@ -35,6 +35,7 @@ CREATE TABLE tournament (
     entry_fee         INT,
     prize_description VARCHAR(100) NOT NULL,
     location          VARCHAR(100) NOT NULL,
+    tournament_state VARCHAR(100),
     CONSTRAINT chk_dates CHECK (start_date <= end_date)
 );
 -- TEAMS
@@ -69,6 +70,7 @@ CREATE TABLE match_games (
     round_number INT NOT NULL DEFAULT 1,  -- Track which round this match belongs to
     CONSTRAINT chk_teams_distinct CHECK (team_1_id IS NULL OR team_2_id IS NULL OR team_1_id <> team_2_id)
 );
+
 
 CREATE TABLE team_join_request (
     request_id   SERIAL PRIMARY KEY,

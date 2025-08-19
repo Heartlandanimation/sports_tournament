@@ -50,6 +50,10 @@ export default function MainNav() {
         <NavLink to="viewTeams">Browse Teams</NavLink>
       </div>
 
+      <div className={styles.navLink}>
+        <NavLink to="bracketsView">View Brackets</NavLink>
+      </div>
+
       {/* <div className={styles.navLink}>
         <NavLink to="joinTeam">Join Teams</NavLink>
       </div> */}

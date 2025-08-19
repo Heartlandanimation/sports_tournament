@@ -13,6 +13,7 @@ import JoinTournamentView from './views/JoinTournamentView/JoinTournamentView.js
 import BrowseTournaments from './views/BrowseTournamentView/BrowseTournaments.jsx';
 import BrowsePlayersView from './views/BrowsePlayersView/BrowsePlayersView.jsx';
 import CreateTeamView from './views/CreateTeamView/CreateTeamView.jsx';
+import BracketsView from './views/BracketsView/BracketsVIew.jsx';
 
 
 
@@ -37,6 +38,7 @@ export default function App() {
               <Route path="/login" element={<LoginView />} />
               <Route path="/logout" element={<LogoutView />} />
               <Route path="/browseUsers" element={<BrowsePlayersView />} />
+              <Route path="/tournament/:id" element={<BracketsView/>}/>
               
 
               <Route

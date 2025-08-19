@@ -161,3 +161,202 @@ body {
     border-radius: 8px;
   }
 }
+
+/* --- Decorative sports vibes --- */
+.decorBall,
+.decorCourt,
+.decorNet {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.08;
+  filter: blur(0.2px);
+}
+
+/* Floating ball */
+.decorBall {
+  width: 180px;
+  height: 180px;
+  top: -40px;
+  right: -20px;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
+              radial-gradient(circle at 65% 65%, rgba(0,0,0,.35), rgba(0,0,0,0) 60%);
+  border-radius: 50%;
+  animation: floatY 8s ease-in-out infinite;
+}
+
+/* Subtle court stripe */
+.decorCourt {
+  width: 55%;
+  height: 220px;
+  left: -8%;
+  top: 90px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,.25) 0 6px,
+    rgba(255,255,255,.1) 6px 20px
+  );
+  border-radius: 24px;
+  transform: rotate(-4deg);
+}
+
+/* Volleyball net hint */
+.decorNet {
+  width: 220px;
+  height: 140px;
+  bottom: -20px;
+  left: 8%;
+  background:
+    linear-gradient(transparent 12px, currentColor 12px, currentColor 14px, transparent 14px),
+    linear-gradient(90deg, transparent 12px, currentColor 12px, currentColor 14px, transparent 14px);
+  color: rgba(255,255,255,.35);
+  background-size: 100% 26px, 26px 100%;
+  border-radius: 8px;
+  transform: rotate(3deg);
+  animation: floatX 10s ease-in-out infinite;
+}
+
+@keyframes floatY {
+  0%,100% { transform: translateY(0) }
+  50% { transform: translateY(14px) }
+}
+@keyframes floatX {
+  0%,100% { transform: translateX(0) }
+  50% { transform: translateX(14px) }
+}
+
+/* Badge arrow on tiles */
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(0,0,0,.35);
+  backdrop-filter: blur(6px);
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1;
+  padding: 8px 10px;
+  color: #fff;
+  box-shadow: 0 6px 12px rgba(0,0,0,.2);
+}
+
+/* --- Learn section --- */
+.learnSection {
+  position: relative;
+  z-index: 2;
+  margin: 8px auto 40px;
+  max-width: 1200px;
+  padding: 0 20px 24px;
+}
+
+.learnHeading {
+  margin: 12px 0 14px;
+  text-align: center;
+  font-size: 28px;
+  color: #2d5a26;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.learnGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.learnCard {
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.learnCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+}
+
+.learnHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.6));
+}
+.learnHeader h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #264b20;
+}
+
+.learnToggle {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #2e7d32;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(46,125,50,.25);
+}
+.learnToggle:hover { filter: brightness(1.05); }
+.learnToggle:active { transform: translateY(1px); }
+
+.learnBody {
+  padding: 14px 16px 16px;
+}
+
+.learnRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.rulesList {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+.rulesList li { margin-bottom: 6px; }
+
+.historyText {
+  margin: 8px 0 0;
+}
+
+.actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cta {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, #41b6e6, #2e7d32);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(0,0,0,.16);
+}
+.cta:hover { filter: brightness(1.05); }
+.cta:active { transform: translateY(1px); }
+
+.secondaryCta {
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  text-decoration: none;
+  background: rgba(0,0,0,.06);
+  color: #1c3b16;
+}
+.secondaryCta:hover { background: rgba(0,0,0,.08); }
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .learnGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .learnGrid { grid-template-columns: 1fr; }
+  .learnRow { grid-template-columns: 1fr; }
+}

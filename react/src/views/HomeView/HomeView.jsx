@@ -1,5 +1,5 @@
 import { useNavigate, Link } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./HomeView.module.css";
 
 // Images
@@ -9,6 +9,17 @@ import marioKartImage from "../../assets/mario kart/nintendo-switch-2154437_1920
 import basketballImage from "../../assets/basketball/womenBasketball.png";
 import chessImage from "../../assets/chess/pexels-tkirkgoz-11887251.jpg";
 import volleyballImage from "../../assets/volleyball/beach-volleyball-6483905_1920.jpg";
+
+
+import image1 from "../../assets/carousel/image1.jpg";
+import image2 from "../../assets/carousel/image2.jpg";
+import image3 from "../../assets/carousel/image3.jpg";
+import image4 from "../../assets/carousel/image4.jpg";
+import image5 from "../../assets/carousel/image5.jpg";
+import image6 from "../../assets/carousel/image6.jpg";
+import image7 from "../../assets/carousel/image7.jpg";
+import image8 from "../../assets/carousel/image8.jpg";
+import image9 from "../../assets/carousel/image9.jpg";
 
 const SPORT_INFO = {
   Soccer: {
@@ -73,11 +84,28 @@ const SPORT_INFO = {
   }
 };
 
+const CAROUSEL_IMAGES = [
+  image1, image2, image3, image4, image5, image6, image7, image8
+];
+
 export default function HomeView() {
   const navigate = useNavigate();
   const [expanded, setExpanded] = useState(null);
 
   const goTo = (sport) => navigate(`/createTournament?sport=${encodeURIComponent(sport)}`);
+
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  // Add this useEffect after your existing state:
+useEffect(() => {
+  const interval = setInterval(() => {
+    setCurrentImageIndex((prevIndex) => 
+      (prevIndex + 1) % CAROUSEL_IMAGES.length
+    );
+  }, 2000); // 32seconds
+
+  return () => clearInterval(interval); // Clean up the interval on unmount
+}, []);
 
   const tiles = [
     { label: "Soccer", sport: "Soccer", image: soccerBall },
@@ -216,6 +244,28 @@ export default function HomeView() {
           })}
         </div>
       </section>
+{/* Image Carousel */}
+<section className={styles.carouselSection} aria-label="Featured images">
+  <div className={styles.carouselContainer}>
+    <div className={styles.carouselTrack}>
+      {CAROUSEL_IMAGES.map((image, index) => (
+        <div
+          key={index}
+          className={`${styles.carouselSlide} ${
+            index === currentImageIndex ? styles.active : ''
+          }`}
+        >
+          <img
+            src={image}
+            alt={`Featured image ${index + 1}`}
+            className={styles.carouselImage}
+          />
+        </div>
+      ))}
+     </div> {/* Close carouselTrack */}
+  </div>   {/* Close carouselContainer */}
+</section> {/* Close carouselSection */}
     </main>
   );
 }
+

@@ -2,11 +2,17 @@ import React, { useState, useEffect } from 'react';
 import styles from './BrowseTournament.module.css';
 import TournamentService from '../../services/TournamentService';
 import tournamentsBackground from '../../assets/chess/chess-3791454_1280.jpg';
+// new
+import { useNavigate } from "react-router-dom";
+
 
 const TournamentsView = () => {
   const [tournaments, setTournaments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
+  // new
+  const navigate = useNavigate(); // hook from react-router
+
 
   useEffect(() => {
     TournamentService.getTournament()
@@ -48,47 +54,41 @@ const TournamentsView = () => {
           </div>
 
           <table className={styles.tournamentsTable}>
-            <thead>
-              <tr className={styles.tableHeader}>
-                <th>Tournament ID</th>
-                <th>Name</th>
-                <th>Sport ID</th>
-                <th>Sport</th>
-                <th>Start Date</th>
-                <th>End Date</th>
-                <th>Status</th>
+      <thead>
+        {/* header */}
+      </thead>
+      <tbody>
+        {!loading &&
+          tournaments.map((tournament) => {
+            const status = getStatus(tournament);
+            return (
+              <tr
+                key={tournament.tournamentId}
+                className={styles.clickableRow}
+                onClick={() => navigate(`/tournament/${tournament.tournamentId}`)}
+              >
+                <td>{tournament.tournamentId}</td>
+                <td>{tournament.name}</td>
+                <td>{tournament.sportId}</td>
+                <td>{tournament.sportName}</td>
+                <td>{tournament.startDate}</td>
+                <td>{tournament.endDate}</td>
+                <td>
+                  <span
+                    className={
+                      status === "Active"
+                        ? styles.activeStatus
+                        : styles.inactiveStatus
+                    }
+                  >
+                    {status}
+                  </span>
+                </td>
               </tr>
-            </thead>
-            <tbody>
-              {(loading || tournaments.length === 0) &&
-                Array.from({ length: 8 }).map((_, i) => (
-                  <tr key={`skeleton-${i}`}>
-                    {Array.from({ length: 7 }).map((_, j) => (
-                      <td key={j} className={styles.skeletonCell}></td>
-                    ))}
-                  </tr>
-                ))}
-              {!loading &&
-                tournaments.map((tournament, index) => {
-                  const status = getStatus(tournament);
-                  return (
-                    <tr key={tournament.tournamentId}>
-                      <td>{tournament.tournamentId}</td>
-                      <td>{tournament.name}</td>
-                      <td>{tournament.sportId}</td>
-                      <td>{tournament.sportName}</td>
-                      <td>{tournament.startDate}</td>
-                      <td>{tournament.endDate}</td>
-                      <td>
-                        <span className={status === 'Active' ? styles.activeStatus : styles.inactiveStatus}>
-                          {status}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-            </tbody>
-          </table>
+            );
+          })}
+      </tbody>
+    </table>
 
           <div className={styles.buttonRow}>
             <button className={styles.roundedBtn} onClick={() => sortData('name')}>

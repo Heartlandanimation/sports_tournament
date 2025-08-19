@@ -5,8 +5,12 @@
   background-color: rgb(255, 255, 255);
   background-image: url(src/assets/basketball/BasketballPics/istockphoto-1224353618-612x612.jpg);
   background-size: cover;
+  /* Tom added this */
+  min-height: calc(100vh - 60px); /* adjust based on header/footer */
+  padding: 20px;
+  }
 
-}
+
 .container{
   display: flexbox;
   justify-content: center;

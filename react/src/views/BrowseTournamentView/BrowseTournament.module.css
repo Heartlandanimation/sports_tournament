@@ -129,3 +129,15 @@
   height: 20px;
   border-radius: 4px;
 }
+
+/* new */
+.clickableRow {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clickableRow:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background-color: #f9fcff; /* optional: slight highlight */
+}

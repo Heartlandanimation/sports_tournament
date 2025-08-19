@@ -48,53 +48,53 @@ export default function LoginView() {
         </div>
       </section>
 
-{/* Right: login card */}
-<section className={styles.rightPane}>
-  <div className={styles.rightFlex}>
-    <h2 className={styles.loginHeader}>Log In here</h2>
+      {/* Right: login card */}
+      <section className={styles.rightPane}>
+        <h2 className={styles.loginHeader}>Log In here</h2>
 
-    <Notification
-      notification={notification}
-      clearNotification={() => setNotification(null)}
-    />
-
-    <form onSubmit={handleSubmit} className={styles.form}>
-      <div className={styles.formControl}>
-        <label htmlFor="username">Username</label>
-        <input
-          type="text"
-          id="username"
-          value={username}
-          required
-          autoFocus
-          autoComplete="username"
-          onChange={(e) => setUsername(e.target.value)}
+        <Notification
+          notification={notification}
+          clearNotification={() => setNotification(null)}
         />
-      </div>
 
-      <div className={styles.formControl}>
-        <label htmlFor="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          value={password}
-          required
-          autoComplete="current-password"
-          onChange={(e) => setPassword(e.target.value)}
-        />
-      </div>
+        <div className={styles.card}>
+          <form onSubmit={handleSubmit} className={styles.form}>
+            <div className={styles.formControl}>
+              <label htmlFor="username">Username</label>
+              <input
+                type="text"
+                id="username"
+                value={username}
+                required
+                autoFocus
+                autoComplete="username"
+                onChange={(e) => setUsername(e.target.value)}
+              />
+            </div>
 
-      <button type="submit" className={`btn-primary ${styles.formButton}`}>
-        Sign in
-      </button>
+            <div className={styles.formControl}>
+              <label htmlFor="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                value={password}
+                required
+                autoComplete="current-password"
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
 
-      <div className={styles.linksRow}>
-        <Link to="/register">Create new account</Link>
-        <Link to="/forgot">Forgot password?</Link>
-      </div>
-    </form>
-  </div>
-</section>
+            <button type="submit" className={`btn-primary ${styles.formButton}`}>
+              Sign in
+            </button>
+
+            <div className={styles.linksRow}>
+              <Link to="/register">Create new account</Link>
+              <Link to="/forgot">Forgot password?</Link>
+            </div>
+          </form>
+        </div>
+      </section>
     </div>
   );
 }

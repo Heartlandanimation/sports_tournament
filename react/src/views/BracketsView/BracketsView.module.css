@@ -1,10 +1,11 @@
 .pageContainer {
     min-height: 100vh;
     background: #f9f9f9;
-    padding: 40px 20px;
+    padding: 10px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
   }
   
   .heading {
@@ -25,12 +26,58 @@
 
   .bracket {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    grid-template-areas: "1rl 3rl 4rl w 4rr 3rr 1rr";
     gap: 30px;
-    max-width: 800px;
+    max-width: auto;
     width: 100%;
   }
+
+  .bracket > div {
+      display: flex;
+      flex-direction: column;
+      max-width: 200px;
+      justify-content: space-evenly;
+  }
   
+  .firstRoundLeft{
+      grid-area: 1rl;
+      display: flex;
+      justify-content: space-evenly;
+  }
+
+  .secondRoundLeft{
+    grid-area: 2rl;
+}
+
+.thirdRoundLeft{
+  grid-area: 3rl;
+}
+
+.winner{
+  grid-area: w;
+}
+
+.firstRoundRight{
+  grid-area: 3rr;
+}
+
+.secondRoundRight{
+  grid-area: 2rr;
+}
+
+.thirdRoundRight{
+  grid-area: 1rr;
+}
+
+.fourthRoundLeft {
+  grid-area: 4rl;
+}
+
+.fourthRoundRight {
+  grid-area: 4rr;
+}
+
   .bracketSlot {
     background: white;
     padding: 20px;

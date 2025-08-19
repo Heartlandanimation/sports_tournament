@@ -12,6 +12,10 @@ export default function BracketsView() {
     { id: 2, team: "" },
     { id: 3, team: "" },
     { id: 4, team: "" },
+    { id: 5, team: "" },
+    { id: 6, team: "" },
+    { id: 7, team: "" },
+    { id: 8, team: "" },
   ]);
 
   // Fetch teams once
@@ -52,7 +56,148 @@ export default function BracketsView() {
       </h1>
 
       <div className={styles.bracket}>
-        {bracket.map((slot) => (
+
+        <div className={styles.firstRoundLeft}>
+          {/* map */}
+          <select className={styles.select}>
+            {teams.map((team) => (
+              <option key={team.teamId} value={team.teamId}>
+                {team.teamName}
+              </option>
+            ))}
+          </select>
+          <select className={styles.select}>
+            {teams.map((team) => (
+              <option key={team.teamId} value={team.teamId}>
+                {team.teamName}
+              </option>
+            ))}
+          </select>
+          <select className={styles.select}>
+            {teams.map((team) => (
+              <option key={team.teamId} value={team.teamId}>
+                {team.teamName}
+              </option>
+            ))}
+          </select>
+          <select className={styles.select}>
+            {teams.map((team) => (
+              <option key={team.teamId} value={team.teamId}>
+                {team.teamName}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* <div className={styles.secondRoundLeft}>
+          <select className={styles.select}></select>
+          <select className={styles.select}></select>
+        </div> */}
+
+        <div className={styles.thirdRoundLeft}>
+          <select className={styles.select}>
+            {teams.map((team) => (
+              <option key={team.teamId} value={team.teamId}>
+                {team.teamName}
+              </option>
+            ))}
+          </select>
+          <select className={styles.select}>
+            {teams.map((team) => (
+              <option key={team.teamId} value={team.teamId}>
+                {team.teamName}
+              </option>
+            ))}
+          </select>
+        </div>
+
+
+
+          <div className={styles.fourthRoundLeft}>
+            <select className={styles.select}>
+              {teams.map((team) => (
+                <option key={team.teamId} value={team.teamId}>
+                  {team.teamName}
+                </option>
+              ))}
+            </select>
+          </div>
+
+        <div className={styles.winner}>
+                      <select className={styles.select}>
+              {teams.map((team) => (
+                <option key={team.teamId} value={team.teamId}>
+                  {team.teamName}
+                </option>
+              ))}
+            </select>
+        </div>
+
+        <div className={styles.fourthRoundRight}>
+            <select className={styles.select}>
+              {teams.map((team) => (
+                <option key={team.teamId} value={team.teamId}>
+                  {team.teamName}
+                </option>
+              ))}
+            </select>
+          </div>
+
+        <div className={styles.firstRoundRight}>
+          <select className={styles.select}>
+            {teams.map((team) => (
+              <option key={team.teamId} value={team.teamId}>
+                {team.teamName}
+              </option>
+            ))}
+          </select>
+          <select className={styles.select}>
+            {teams.map((team) => (
+              <option key={team.teamId} value={team.teamId}>
+                {team.teamName}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* <div className={styles.secondRoundRight}>
+          <select className={styles.select}></select>
+          <select className={styles.select}></select>
+        </div> */}
+
+        <div className={styles.thirdRoundRight}>
+          <select className={styles.select}>
+            {teams.map((team) => (
+              <option key={team.teamId} value={team.teamId}>
+                {team.teamName}
+              </option>
+            ))}
+          </select>
+          <select className={styles.select}>
+            {teams.map((team) => (
+              <option key={team.teamId} value={team.teamId}>
+                {team.teamName}
+              </option>
+            ))}
+          </select>
+          <select className={styles.select}>
+            {teams.map((team) => (
+              <option key={team.teamId} value={team.teamId}>
+                {team.teamName}
+              </option>
+            ))}
+          </select>
+          <select className={styles.select}>
+            {teams.map((team) => (
+              <option key={team.teamId} value={team.teamId}>
+                {team.teamName}
+              </option>
+            ))}
+          </select>
+        </div>
+
+
+        {/* {bracket.map((slot) => (
           <div key={slot.id} className={styles.bracketSlot}>
             <label className={styles.label}>Match Slot {slot.id}</label>
             <select
@@ -68,7 +213,7 @@ export default function BracketsView() {
               ))}
             </select>
           </div>
-        ))}
+        ))} */}
       </div>
     </div>
   );

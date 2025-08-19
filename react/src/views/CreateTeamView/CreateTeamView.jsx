@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import TeamService from "../../services/TeamService";
+import TeamService from '../../services/TeamService';
 import styles from './CreateTeam.module.css';
-
+import sportsBackground from '../../assets/soccer/SoccerPics/pexels-jonathanborba-18026365.jpg';
 
 const SPORT_MAP = {
-  Soccer: "1",
-  "Volley Ball": "2",
-  Basketball: "3",
-  "Pickle Ball": "4",
-  Chess: "5",
-  "Mario Kart": "6"
+  Soccer: '1',
+  'Volley Ball': '2',
+  Basketball: '3',
+  'Pickle Ball': '4',
+  Chess: '5',
+  'Mario Kart': '6'
 };
 
 export default function CreateTeam() {
@@ -18,8 +18,9 @@ export default function CreateTeam() {
     teamName: '',
     sportName: '',
     acceptingMembers: false,
-    numberOfMembers: '',
+    numberOfMembers: ''
   });
+
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -37,16 +38,16 @@ export default function CreateTeam() {
 
     const payload = {
       teamName: team.teamName,
-      sportId: SPORT_MAP[team.sportName],       // send ID, not name
-      numberOfMembers: team.numberOfMembers.toString(), // backend expects string
-      acceptingMembers: team.acceptingMembers.toString(), // backend expects string
+      sportId: SPORT_MAP[team.sportName],
+      numberOfMembers: team.numberOfMembers.toString(),
+      acceptingMembers: team.acceptingMembers.toString()
     };
 
     try {
-      const res = await TeamService.createTeam(payload); // ensure this posts to /team/register
+      const res = await TeamService.createTeam(payload);
       if (res.status === 201) {
         alert('Team created successfully');
-        navigate('/'); // or navigate('/teams')
+        navigate('/');
       }
     } catch (err) {
       console.error(err);
@@ -55,54 +56,86 @@ export default function CreateTeam() {
   };
 
   return (
-    <div className={styles.teamBody}>
-      <div className={styles.pageInner}>
-        <form onSubmit={submitForm} className={styles.formWrap}>
-          <h2 className={styles.cardTitle}>Create Team</h2>
+    <div className={styles.pageContainer}>
+      <div
+        className={styles.mainContent}
+        style={{ backgroundImage: `url(${sportsBackground})` }}
+      >
+        <div className={styles.formContainer}>
+          <form onSubmit={submitForm} className={styles.form}>
+            <div className={styles.title}>Create Team</div>
 
-          <div className={styles.field}>
-            <p className={styles.label}>Sport</p>
-            <select className={styles.input} name="sportName" value={team.sportName}
-              onChange={handleChange} required>
-              <option value="" disabled>Select your sport…</option>
-              {Object.keys(SPORT_MAP).map((sport) => (
-                <option key={sport} value={sport}>{sport}</option>
-              ))}
-            </select>
-          </div>
+            <div className={styles.formControl}>
+              <label className={styles.label}>Sport</label>
+              <select
+                className={styles.input}
+                name="sportName"
+                value={team.sportName}
+                onChange={handleChange}
+                required
+              >
+                <option value="" disabled>
+                  Select your sport…
+                </option>
+                {Object.keys(SPORT_MAP).map((sport) => (
+                  <option key={sport} value={sport}>
+                    {sport}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div className={styles.field}>
-            <p className={styles.label}>Team Name</p>
-            <input className={styles.input} type="text" name="teamName"
-              value={team.teamName} onChange={handleChange} required />
-          </div>
+            <div className={styles.formControl}>
+              <label className={styles.label}>Team Name</label>
+              <input
+                className={styles.input}
+                type="text"
+                name="teamName"
+                value={team.teamName}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-          <div className={styles.field}>
-            <p className={styles.label}>Accepting New Members?</p>
-            <label className={styles.checkboxRow}>
-              <input type="checkbox" name="acceptingMembers"
-                checked={team.acceptingMembers} onChange={handleCheckbox} />
-              <span>Yes, we are recruiting</span>
-            </label>
-          </div>
+            <div className={styles.formControl}>
+              <label className={styles.label}>Accepting New Members?</label>
+              <label className={styles.checkboxRow}>
+                <input
+                  type="checkbox"
+                  name="acceptingMembers"
+                  checked={team.acceptingMembers}
+                  onChange={handleCheckbox}
+                />
+                <span>Yes, we are recruiting</span>
+              </label>
+            </div>
 
-          <div className={styles.field}>
-            <p className={styles.label}>Number of Members</p>
-            <select className={styles.input} name="numberOfMembers"
-              value={team.numberOfMembers} onChange={handleChange} required>
-              <option value="" disabled>Select team size…</option>
-              {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
-                <option key={n} value={n}>{n}</option>
-              ))}
-            </select>
-          </div>
+            <div className={styles.formControl}>
+              <label className={styles.label}>Number of Members</label>
+              <select
+                className={styles.input}
+                name="numberOfMembers"
+                value={team.numberOfMembers}
+                onChange={handleChange}
+                required
+              >
+                <option value="" disabled>
+                  Select team size…
+                </option>
+                {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div className={styles.actionsButton}>
-            <button type="submit" className={styles.primaryBtn}>Create Team</button>
-          </div>
-        </form>
+            <button type="submit" className={styles.submitButton}>
+              Create Team
+            </button>
+          </form>
+        </div>
       </div>
-
     </div>
   );
 }

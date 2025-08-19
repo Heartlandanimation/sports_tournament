@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import TeamService from '../../services/TeamService';
 import { Link } from 'react-router-dom';
 import styles from './TeamView.module.css';
-import teamsBackground from '../../assets/chess/chess-3791454_1280.jpg';
+// import teamsBackground from '../../assets/soccer/SoccerPics/pexels-quyn-ph-m-255082234-13907448.jpg';
+import teamsBackground from '../../assets/volleyball/VolleyballPics/beach-volleyball-6483796_1280.jpg';
 
 const TeamsView = () => {
   const [teams, setTeams] = useState([]);

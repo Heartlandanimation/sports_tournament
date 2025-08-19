@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import styles from "./BrowseTournament.module.css";
 import TournamentService from "../../services/TournamentService";
-import tournamentsBackground from "../../assets/chess/chess-3791454_1280.jpg";
+// import tournamentsBackground from "../../assets/chess/chess-3791454_1280.jpg";
+import tournamentsBackground from "../../assets/pickelball/venti-views-UfnsQzOGLu8-unsplash.jpg";
 import { useNavigate } from "react-router-dom";
 
 const TournamentsView = ({ isAdmin = false }) => {

@@ -161,7 +161,7 @@ export default function HomeView() {
 
       {/* Learn section */}
       <section className={styles.learnSection} aria-label="Learn the basics">
-        <h2 className={styles.learnHeading}>Learn the basics</h2>
+        <h2 className={styles.learnHeading}>Learn the Basics</h2>
 
         <div className={styles.learnGrid}>
           {Object.keys(SPORT_INFO).map((sport) => {

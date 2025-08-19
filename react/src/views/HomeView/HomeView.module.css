@@ -21,7 +21,18 @@ body {
   0 20px 60px rgba(0,0,0,0.25),
   0 5px 15px rgba(0,0,0,0.15),
   inset 0 1px 0 rgba(255,255,255,0.4);
-  
+  animation: slideInFade 0.8s ease-out;
+  }
+
+  @keyframes slideInFade {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
 
@@ -43,7 +54,7 @@ body {
 .headline {
   color: #2d5a26;
   font-weight: 700;
-  font-size: 32px;
+  font-size: 38px;
   text-align: center;
   margin: 0 auto 10px auto;
   padding: 20px 20px 0 20px;
@@ -111,9 +122,60 @@ body {
   box-shadow: 0 16px 32px rgba(0,0,0,.25);
 }
 
+.box:hover .badge {
+  transform: scale(1.1);
+  background: rgba(46, 125, 50, 0.9);
+}
+
+@keyframes badgePulse {
+  0%, 100% { 
+    box-shadow: 0 6px 12px rgba(0,0,0,.2), 0 0 0 0 rgba(255,255,255,0.4); 
+  }
+  50% { 
+    box-shadow: 0 8px 16px rgba(0,0,0,.25), 0 0 0 8px rgba(255,255,255,0.1); 
+  }
+}
+
 .box:active {
   transform: translateY(-2px) scale(1.01);
   transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(0,0,0,0.2));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.box:hover::before {
+  opacity: 1;
+}
+
+
+.box::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+  transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.box:hover::after {
+  transform: translateX(100%) translateY(100%) rotate(45deg);
 }
 
 .title {
@@ -238,6 +300,28 @@ body {
   padding: 8px 10px;
   color: #fff;
   box-shadow: 0 6px 12px rgba(0,0,0,.2);
+  animation: badgePulse 2s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+/* Staggered animation for tiles on load */
+.box:nth-child(1) { animation: tileSlideIn 0.6s ease-out 0.1s both; }
+.box:nth-child(2) { animation: tileSlideIn 0.6s ease-out 0.2s both; }
+.box:nth-child(3) { animation: tileSlideIn 0.6s ease-out 0.3s both; }
+
+.row:nth-child(2) .box:nth-child(1) { animation: tileSlideIn 0.6s ease-out 0.4s both; }
+.row:nth-child(2) .box:nth-child(2) { animation: tileSlideIn 0.6s ease-out 0.5s both; }
+.row:nth-child(2) .box:nth-child(3) { animation: tileSlideIn 0.6s ease-out 0.6s both; }
+
+@keyframes tileSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* --- Learn section --- */
@@ -250,13 +334,22 @@ body {
 }
 
 .learnHeading {
-  margin: 12px 0 14px;
-  text-align: center;
-  font-size: 28px;
+  margin: 12px auto 14px auto !important;
+  text-align: center !important;
   color: #2d5a26;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  font-weight: 700;
+  font-size: 38px;
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  text-indent: 0 !important;
+  position: relative;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
 }
-
 .learnGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -270,10 +363,16 @@ body {
   box-shadow: 0 8px 22px rgba(0,0,0,0.08);
   overflow: hidden;
   transition: transform .2s ease, box-shadow .2s ease;
+  transform-origin: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .learnCard:hover {
   transform: translateY(-3px);
   box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+  transform: translateY(-8px) rotateY(2deg);
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.15),
+    0 0 20px rgba(46,125,50,0.1);
 }
 
 .learnHeader {

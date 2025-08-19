@@ -10,7 +10,6 @@ import basketballImage from "../../assets/basketball/womenBasketball.png";
 import chessImage from "../../assets/chess/pexels-tkirkgoz-11887251.jpg";
 import volleyballImage from "../../assets/volleyball/beach-volleyball-6483905_1920.jpg";
 
-
 import image1 from "../../assets/carousel/image1.jpg";
 import image2 from "../../assets/carousel/image2.jpg";
 import image3 from "../../assets/carousel/image3.jpg";
@@ -19,7 +18,6 @@ import image5 from "../../assets/carousel/image5.jpg";
 import image6 from "../../assets/carousel/image6.jpg";
 import image7 from "../../assets/carousel/image7.jpg";
 import image8 from "../../assets/carousel/image8.jpg";
-import image9 from "../../assets/carousel/image9.jpg";
 
 const SPORT_INFO = {
   Soccer: {
@@ -84,28 +82,21 @@ const SPORT_INFO = {
   }
 };
 
-const CAROUSEL_IMAGES = [
-  image1, image2, image3, image4, image5, image6, image7, image8
-];
+const CAROUSEL_IMAGES = [image1, image2, image3, image4, image5, image6, image7, image8];
 
 export default function HomeView() {
   const navigate = useNavigate();
   const [expanded, setExpanded] = useState(null);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const goTo = (sport) => navigate(`/createTournament?sport=${encodeURIComponent(sport)}`);
 
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-  // Add this useEffect after your existing state:
-useEffect(() => {
-  const interval = setInterval(() => {
-    setCurrentImageIndex((prevIndex) => 
-      (prevIndex + 1) % CAROUSEL_IMAGES.length
-    );
-  }, 2000); // 32seconds
-
-  return () => clearInterval(interval); // Clean up the interval on unmount
-}, []);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((i) => (i + 1) % CAROUSEL_IMAGES.length);
+    }, 2000); // 2 seconds
+    return () => clearInterval(interval);
+  }, []);
 
   const tiles = [
     { label: "Soccer", sport: "Soccer", image: soccerBall },
@@ -117,155 +108,146 @@ useEffect(() => {
   ];
 
   return (
-    <main className={styles.main}>
-      {/* Decorative animated shapes */}
-      <div className={styles.decorBall} aria-hidden="true" />
-      <div className={styles.decorCourt} aria-hidden="true" />
-      <div className={styles.decorNet} aria-hidden="true" />
+    <div className={styles.page}>
+      <main className={styles.main}>
+        {/* Decorative animated shapes */}
+        <div className={styles.decorBall} aria-hidden="true" />
+        <div className={styles.decorCourt} aria-hidden="true" />
+        <div className={styles.decorNet} aria-hidden="true" />
 
-      <h1 className={styles.headline}>Where competition meets community!</h1>
+        <h1 className={styles.headline}>Where competition meets community!</h1>
 
-      <div className={styles.tagline}>
-        <div>Browse upcoming events</div>
-        <div>Start your own tournament today!</div>
-        <div>Click on the sport or game to see available tournaments</div>
-      </div>
-
-      <section className={styles.sportsGrid} aria-label="Choose a sport">
-        {/* Row 1 */}
-        <div className={styles.row}>
-          {tiles.slice(0, 3).map((t, i) => (
-            <div
-              key={i}
-              className={styles.box}
-              style={{ backgroundImage: `url(${t.image})` }}
-              onClick={() => goTo(t.sport)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && goTo(t.sport)}
-            >
-              <span className={styles.badge} aria-hidden="true">▶</span>
-              <h3 className={styles.title}>
-                {t.label.includes("\n") ? (
-                  <>
-                    {t.label.split("\n")[0]} <br />
-                    {t.label.split("\n")[1]}
-                  </>
-                ) : (
-                  t.label
-                )}
-              </h3>
+        {/* >>> Moved carousel here <<< */}
+        <section className={styles.carouselSection} aria-label="Featured images">
+          <div className={styles.carouselContainer}>
+            <div className={styles.carouselTrack}>
+              {CAROUSEL_IMAGES.map((image, index) => (
+                <div
+                  key={index}
+                  className={`${styles.carouselSlide} ${index === currentImageIndex ? styles.active : ""}`}
+                >
+                  <img src={image} alt={`Featured ${index + 1}`} className={styles.carouselImage} />
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+
+          {/* dots */}
+          <div className={styles.carouselDots}>
+            {CAROUSEL_IMAGES.map((_, i) => (
+              <button
+                key={i}
+                className={`${styles.dot} ${i === currentImageIndex ? styles.activeDot : ""}`}
+                onClick={() => setCurrentImageIndex(i)}
+                aria-label={`Go to slide ${i + 1}`}
+              />
+            ))}
+          </div>
+        </section>
+
+        <div className={styles.tagline}>
+          <div>Browse upcoming events</div>
+          <div>Start your own tournament today!</div>
+          <div>Click on the sport or game to see available tournaments</div>
         </div>
 
-        {/* Row 2 */}
-        <div className={styles.row}>
-          {tiles.slice(3).map((t, i) => (
-            <div
-              key={i + 3}
-              className={styles.box}
-              style={{ backgroundImage: `url(${t.image})` }}
-              onClick={() => goTo(t.sport)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && goTo(t.sport)}
-            >
-              <span className={styles.badge} aria-hidden="true">▶</span>
-              <h3 className={styles.title}>
-                {t.label.includes("\n") ? (
-                  <>
-                    {t.label.split("\n")[0]} <br />
-                    {t.label.split("\n")[1]}
-                  </>
-                ) : (
-                  t.label
-                )}
-              </h3>
-            </div>
-          ))}
-        </div>
-      </section>
+        <section className={styles.sportsGrid} aria-label="Choose a sport">
+          <div className={styles.row}>
+            {tiles.slice(0, 3).map((t, i) => (
+              <div
+                key={i}
+                className={styles.box}
+                style={{ backgroundImage: `url(${t.image})` }}
+                onClick={() => goTo(t.sport)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && goTo(t.sport)}
+              >
+                <span className={styles.badge} aria-hidden="true">▶</span>
+                <h3 className={styles.title}>
+                  {t.label.includes("\n") ? (
+                    <>
+                      {t.label.split("\n")[0]} <br />
+                      {t.label.split("\n")[1]}
+                    </>
+                  ) : (
+                    t.label
+                  )}
+                </h3>
+              </div>
+            ))}
+          </div>
 
-      {/* Learn section */}
-      <section className={styles.learnSection} aria-label="Learn the basics">
-        <h2 className={styles.learnHeading}>Learn the Basics</h2>
+          <div className={styles.row}>
+            {tiles.slice(3).map((t, i) => (
+              <div
+                key={i + 3}
+                className={styles.box}
+                style={{ backgroundImage: `url(${t.image})` }}
+                onClick={() => goTo(t.sport)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && goTo(t.sport)}
+              >
+                <span className={styles.badge} aria-hidden="true">▶</span>
+                <h3 className={styles.title}>{t.label}</h3>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        <div className={styles.learnGrid}>
-          {Object.keys(SPORT_INFO).map((sport) => {
-            const isOpen = expanded === sport;
-            return (
-              <article key={sport} className={styles.learnCard}>
-                <header className={styles.learnHeader}>
-                  <h3>{sport}</h3>
-                  <button
-                    className={styles.learnToggle}
-                    aria-expanded={isOpen}
-                    aria-controls={`panel-${sport}`}
-                    onClick={() => setExpanded(isOpen ? null : sport)}
-                  >
-                    {isOpen ? "Hide" : "Quick read"}
-                  </button>
-                </header>
+        <section className={styles.learnSection} aria-label="Learn the basics">
+          <h2 className={styles.learnHeading}>Learn the Basics</h2>
+          <div className={styles.learnGrid}>
+            {Object.keys(SPORT_INFO).map((sport) => {
+              const isOpen = expanded === sport;
+              return (
+                <article key={sport} className={styles.learnCard}>
+                  <header className={styles.learnHeader}>
+                    <h3>{sport}</h3>
+                    <button
+                      className={styles.learnToggle}
+                      aria-expanded={isOpen}
+                      aria-controls={`panel-${sport}`}
+                      onClick={() => setExpanded(isOpen ? null : sport)}
+                    >
+                      {isOpen ? "Hide" : "Quick read"}
+                    </button>
+                  </header>
 
-                {isOpen && (
-                  <div id={`panel-${sport}`} className={styles.learnBody}>
-                    <div className={styles.learnRow}>
-                      <div>
-                        <h4>Rules (overview)</h4>
-                        <ul className={styles.rulesList}>
-                          {SPORT_INFO[sport].rules.map((r, idx) => (
-                            <li key={idx}>{r}</li>
-                          ))}
-                        </ul>
+                  {isOpen && (
+                    <div id={`panel-${sport}`} className={styles.learnBody}>
+                      <div className={styles.learnRow}>
+                        <div>
+                          <h4>Rules (overview)</h4>
+                          <ul className={styles.rulesList}>
+                            {SPORT_INFO[sport].rules.map((r, idx) => (
+                              <li key={idx}>{r}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <h4>History (short)</h4>
+                          <p className={styles.historyText}>{SPORT_INFO[sport].history}</p>
+                        </div>
                       </div>
-                      <div>
-                        <h4>History (short)</h4>
-                        <p className={styles.historyText}>{SPORT_INFO[sport].history}</p>
+
+                      <div className={styles.actions}>
+                        <button className={styles.cta} onClick={() => goTo(sport)}>
+                          Create a {sport} tournament
+                        </button>
+                        <Link className={styles.secondaryCta} to={`/browseTournaments?sport=${encodeURIComponent(sport)}`}>
+                          Browse {sport} tournaments
+                        </Link>
                       </div>
                     </div>
-
-                    <div className={styles.actions}>
-                      <button
-                        className={styles.cta}
-                        onClick={() => goTo(sport)}
-                        aria-label={`Create a ${sport} tournament`}
-                      >
-                        Create a {sport} tournament
-                      </button>
-                      <Link className={styles.secondaryCta} to={`/browseTournaments?sport=${encodeURIComponent(sport)}`}>
-                        Browse {sport} tournaments
-                      </Link>
-                    </div>
-                  </div>
-                )}
-              </article>
-            );
-          })}
-        </div>
-      </section>
-{/* Image Carousel */}
-<section className={styles.carouselSection} aria-label="Featured images">
-  <div className={styles.carouselContainer}>
-    <div className={styles.carouselTrack}>
-      {CAROUSEL_IMAGES.map((image, index) => (
-        <div
-          key={index}
-          className={`${styles.carouselSlide} ${
-            index === currentImageIndex ? styles.active : ''
-          }`}
-        >
-          <img
-            src={image}
-            alt={`Featured image ${index + 1}`}
-            className={styles.carouselImage}
-          />
-        </div>
-      ))}
-     </div> {/* Close carouselTrack */}
-  </div>   {/* Close carouselContainer */}
-</section> {/* Close carouselSection */}
-    </main>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }
-

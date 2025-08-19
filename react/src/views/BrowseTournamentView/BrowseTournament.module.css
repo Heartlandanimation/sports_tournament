@@ -141,3 +141,12 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   background-color: #f9fcff; /* optional: slight highlight */
 }
+
+.canceledStatus {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  background-color: #ffa500; /* orange */
+  color: white;
+}

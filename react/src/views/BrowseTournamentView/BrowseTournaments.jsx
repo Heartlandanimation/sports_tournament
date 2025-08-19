@@ -1,18 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import styles from './BrowseTournament.module.css';
-import TournamentService from '../../services/TournamentService';
-import tournamentsBackground from '../../assets/chess/chess-3791454_1280.jpg';
-// new
+import React, { useState, useEffect } from "react";
+import styles from "./BrowseTournament.module.css";
+import TournamentService from "../../services/TournamentService";
+import tournamentsBackground from "../../assets/chess/chess-3791454_1280.jpg";
 import { useNavigate } from "react-router-dom";
 
-
-const TournamentsView = () => {
+const TournamentsView = ({ isAdmin = false }) => {
   const [tournaments, setTournaments] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
-  // new
-  const navigate = useNavigate(); // hook from react-router
-
+  const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
+  const navigate = useNavigate();
 
   useEffect(() => {
     TournamentService.getTournament()
@@ -22,13 +18,14 @@ const TournamentsView = () => {
   }, []);
 
   const sortData = (key) => {
-    let direction = 'asc';
-    if (sortConfig.key === key && sortConfig.direction === 'asc') direction = 'desc';
+    let direction = "asc";
+    if (sortConfig.key === key && sortConfig.direction === "asc")
+      direction = "desc";
     setSortConfig({ key, direction });
 
     const sorted = [...tournaments].sort((a, b) => {
-      if (a[key] < b[key]) return direction === 'asc' ? -1 : 1;
-      if (a[key] > b[key]) return direction === 'asc' ? 1 : -1;
+      if (a[key] < b[key]) return direction === "asc" ? -1 : 1;
+      if (a[key] > b[key]) return direction === "asc" ? 1 : -1;
       return 0;
     });
 
@@ -38,7 +35,35 @@ const TournamentsView = () => {
   const getStatus = (tournament) => {
     const today = new Date();
     const endDate = new Date(tournament.endDate);
-    return endDate < today ? 'Complete' : 'Active';
+
+    if (tournament.status === "Canceled") return "Canceled";
+    return endDate < today ? "Complete" : "Active";
+  };
+
+  const handleStatusClick = (tournament, e) => {
+    e.stopPropagation(); // don’t trigger row navigation
+
+    const today = new Date();
+    const endDate = new Date(tournament.endDate);
+
+    if (!isAdmin) return; // only admins can change
+    if (endDate < today) return; // can’t edit past tournaments
+
+    const newStatus =
+      tournament.status === "Canceled" ? "Active" : "Canceled"; // toggle
+
+    // Update backend (assumes this service exists)
+    TournamentService.updateTournamentStatus(tournament.tournamentId, newStatus)
+      .then(() => {
+        setTournaments((prev) =>
+          prev.map((t) =>
+            t.tournamentId === tournament.tournamentId
+              ? { ...t, status: newStatus }
+              : t
+          )
+        );
+      })
+      .catch((err) => console.error("Error updating status:", err));
   };
 
   return (
@@ -54,51 +79,114 @@ const TournamentsView = () => {
           </div>
 
           <table className={styles.tournamentsTable}>
-      <thead>
-        {/* header */}
-      </thead>
-      <tbody>
-        {!loading &&
-          tournaments.map((tournament) => {
-            const status = getStatus(tournament);
-            return (
-              <tr
-                key={tournament.tournamentId}
-                className={styles.clickableRow}
-                onClick={() => navigate(`/tournament/${tournament.tournamentId}`)}
-              >
-                <td>{tournament.tournamentId}</td>
-                <td>{tournament.name}</td>
-                <td>{tournament.sportId}</td>
-                <td>{tournament.sportName}</td>
-                <td>{tournament.startDate}</td>
-                <td>{tournament.endDate}</td>
-                <td>
-                  <span
-                    className={
-                      status === "Active"
-                        ? styles.activeStatus
-                        : styles.inactiveStatus
-                    }
-                  >
-                    {status}
-                  </span>
-                </td>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Sport ID</th>
+                <th>Sport</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
               </tr>
-            );
-          })}
-      </tbody>
-    </table>
+            </thead>
+            <tbody>
+  {!loading &&
+    tournaments.map((tournament) => {
+      const today = new Date();
+      const endDate = new Date(tournament.endDate);
+
+      // Determine status, preferring frontend toggle state
+      const status = tournament.status
+        ? tournament.status
+        : endDate < today
+        ? "Complete"
+        : "Active";
+
+      return (
+        <tr
+          key={tournament.tournamentId}
+          className={styles.clickableRow}
+          onClick={() =>
+            navigate(`/tournament/${tournament.tournamentId}`)
+          }
+        >
+          <td>{tournament.tournamentId}</td>
+          <td>{tournament.name}</td>
+          <td>{tournament.sportId}</td>
+          <td>{tournament.sportName}</td>
+          <td>{tournament.startDate}</td>
+          <td>{tournament.endDate}</td>
+          <td>
+            <span
+              className={
+                status === "Active"
+                  ? styles.activeStatus
+                  : status === "Canceled"
+                  ? styles.canceledStatus
+                  : styles.inactiveStatus
+              }
+              style={{
+                cursor: endDate >= today ? "pointer" : "not-allowed",
+              }}
+              onClick={(e) => {
+                e.stopPropagation(); // prevent row navigation
+                if (endDate < today) return; // can't change past tournaments
+
+                // Toggle status locally
+                const newStatus =
+                  status === "Canceled" ? "Active" : "Canceled";
+                setTournaments((prev) =>
+                  prev.map((t) =>
+                    t.tournamentId === tournament.tournamentId
+                      ? { ...t, status: newStatus }
+                      : t
+                  )
+                );
+              }}
+            >
+              {status}
+            </span>
+          </td>
+        </tr>
+      );
+    })}
+</tbody>
+          </table>
 
           <div className={styles.buttonRow}>
-            <button className={styles.roundedBtn} onClick={() => sortData('name')}>
-              Sort by Name {sortConfig.key === 'name' ? (sortConfig.direction === 'asc' ? '↑' : '↓') : ''}
+            <button
+              className={styles.roundedBtn}
+              onClick={() => sortData("name")}
+            >
+              Sort by Name{" "}
+              {sortConfig.key === "name"
+                ? sortConfig.direction === "asc"
+                  ? "↑"
+                  : "↓"
+                : ""}
             </button>
-            <button className={styles.roundedBtn} onClick={() => sortData('sportName')}>
-              Sort by Sport {sortConfig.key === 'sportName' ? (sortConfig.direction === 'asc' ? '↑' : '↓') : ''}
+            <button
+              className={styles.roundedBtn}
+              onClick={() => sortData("sportName")}
+            >
+              Sort by Sport{" "}
+              {sortConfig.key === "sportName"
+                ? sortConfig.direction === "asc"
+                  ? "↑"
+                  : "↓"
+                : ""}
             </button>
-            <button className={styles.roundedBtn} onClick={() => sortData('startDate')}>
-              Sort by Start Date {sortConfig.key === 'startDate' ? (sortConfig.direction === 'asc' ? '↑' : '↓') : ''}
+            <button
+              className={styles.roundedBtn}
+              onClick={() => sortData("startDate")}
+            >
+              Sort by Start Date{" "}
+              {sortConfig.key === "startDate"
+                ? sortConfig.direction === "asc"
+                  ? "↑"
+                  : "↓"
+                : ""}
             </button>
           </div>
         </div>

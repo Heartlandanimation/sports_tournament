@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import AuthService from '../../services/AuthService';
 import Notification from '../../components/Notification/Notification';
-import sportsBackground from '../../assets/chess/chess-3791454_1280.jpg';
+import sportsBackground from '../../assets/chess/leanna-cushman-_GF3sgGkSB0-unsplash.jpg';
 
 import styles from './RegisterView.module.css';
 

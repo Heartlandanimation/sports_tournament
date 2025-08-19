@@ -44,7 +44,7 @@ public class TournamentController {
 
     //TODO: Front End , pick the teams that will be in the 1st round. Populate the 1st 8 slots of the array
     // send this array to this endpoint:
-    
+
     @RequestMapping(path="/update-pairing/{id}", method=RequestMethod.PUT)
     public Tournament something(@RequestBody TournamentStatusDTO tournamentStatusDTO, @PathVariable int id) {
         return tournamentDao.updatePairings(tournamentStatusDTO.getStatus(), id);

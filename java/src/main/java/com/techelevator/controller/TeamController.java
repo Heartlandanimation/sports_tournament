@@ -19,7 +19,7 @@ import java.util.List;
 @RestController
 @CrossOrigin
 @RequestMapping("/team")
-@PreAuthorize("isAuthenticated()")
+//@PreAuthorize("isAuthenticated()")
 public class TeamController {
 
     private final TeamDAO teamDao;
@@ -42,6 +42,7 @@ public class TeamController {
     }
 
     // GET team by ID
+    @PreAuthorize("isAuthenticated()")
     @RequestMapping(path = "/{teamId}", method = RequestMethod.GET)
     public Team getTeamById(@PathVariable int teamId) {
         Team team = teamDao.getTeamById(teamId);
@@ -52,6 +53,7 @@ public class TeamController {
     }
 
     // POST: create a new team
+    @PreAuthorize("isAuthenticated()")
     @RequestMapping(path = "/register", method = RequestMethod.POST)
     public ResponseEntity<Team> createTeam(@Valid @RequestBody Team team, Principal principal) {
         String username = principal.getName();
@@ -71,6 +73,7 @@ public class TeamController {
     }
 
     // PUT: update an existing team
+    @PreAuthorize("isAuthenticated()")
     @RequestMapping(path = "/{teamId}", method = RequestMethod.PUT)
     @ResponseStatus(HttpStatus.OK)
     public Team updateTeam(@PathVariable int teamId,
@@ -93,6 +96,7 @@ public class TeamController {
     }
 
     // DELETE: delete team by ID
+    @PreAuthorize("isAuthenticated()")
     @RequestMapping(path = "/{teamId}", method = RequestMethod.DELETE)
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<String> deleteTeamById(@PathVariable int teamId, Principal principal) {

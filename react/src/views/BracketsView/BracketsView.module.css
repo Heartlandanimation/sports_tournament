@@ -23,18 +23,52 @@
     color: darkred;
     font-size: 2rem;
   } */
-
   .bracket {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
-    grid-template-areas: "1rl 3rl 4rl w 4rr 3rr 1rr";
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-areas:
+      "r1l r2l win r2r r1r";
     gap: 30px;
-    max-width: auto;
-    /* width: 100%; */
-  /* THIS IS WHAT CONTROLS THE OVERALL SPACING */
-    height: 1000px; 
+    width: 100%;
+    padding: 20px;
+    justify-items: center;
   }
-
+  
+  .firstRoundLeft {
+    grid-area: r1l;
+  }
+  
+  .secondRoundLeft {
+    grid-area: r2l;
+  }
+  
+  .finals {
+    grid-area: win;
+  }
+  
+  .secondRoundRight {
+    grid-area: r2r;
+  }
+  
+  .firstRoundRight {
+    grid-area: r1r;
+  }
+  
+  .bracket > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    min-height: 500px;
+  }
+  
+  .select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    height: 70px;
+    min-width: 160px;
+  }
   .bracket > div {
       display: flex;
       flex-direction: column;
@@ -42,42 +76,7 @@
       justify-content: space-evenly;
   }
   
-  .firstRoundLeft{
-      grid-area: 1rl;
- 
-  }
 
-  .secondRoundLeft{
-    grid-area: 2rl;
-}
-
-.thirdRoundLeft{
-  grid-area: 3rl;
-}
-
-.winner{
-  grid-area: w;
-}
-
-.firstRoundRight{
-  grid-area: 3rr;
-}
-
-.secondRoundRight{
-  grid-area: 2rr;
-}
-
-.thirdRoundRight{
-  grid-area: 1rr;
-}
-
-.fourthRoundLeft {
-  grid-area: 4rl;
-}
-
-.fourthRoundRight {
-  grid-area: 4rr;
-}
 
   .bracketSlot {
     background: white;

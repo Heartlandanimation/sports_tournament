@@ -43,12 +43,44 @@ export default function BracketsView() {
 
   const getMatchOptions = (teamIds) => {
     return teamIds
-      .map(id => teams.find(t => t.teamId === id))
+      .filter(Boolean)
+      .map(id => teams.find(t => String(t.teamId) === String(id)))
       .filter(Boolean);
   };
 
+
+
+  const buildTournamentStateString = () => {
+    const state = [
+      ...round1Left,
+      ...round1Right,
+      ...round2Left,
+      ...round2Right,
+      ...finals,
+      champion
+    ];
+
+    // Replace any empty strings with "X"
+    return state.map(id => (id ? id : "X")).join(",");
+  };
+
+
+  const handleSaveStandings = () => {
+    if (!tournament) return;
+  
+    const updatedTournament = {
+      ...tournament,
+      tournamentState: buildTournamentStateString()
+    };
+
+    console.log(updatedTournament);
+  }
+
   return (
     <div className={styles.pageContainer}>
+
+      {JSON.stringify(tournament)}
+
       <h1 className={styles.heading}>
         {tournament ? tournament.name : "Loading tournament..."}
       </h1>
@@ -57,6 +89,7 @@ export default function BracketsView() {
 
         {/* First Round Left */}
         <div className={styles.firstRoundLeft}>
+          Round 1 LEFT
           {round1Left.map((teamId, i) => (
             <select
               key={i}
@@ -75,6 +108,8 @@ export default function BracketsView() {
 
         {/* First Round Right */}
         <div className={styles.firstRoundRight}>
+          Round 1 RIGHT
+
           {round1Right.map((teamId, i) => (
             <select
               key={i}
@@ -93,8 +128,10 @@ export default function BracketsView() {
 
         {/* Second Round Left */}
         <div className={styles.secondRoundLeft}>
+          Round 2 LEFT
+
           {round2Left.map((teamId, i) => {
-            const matchTeams = getMatchOptions([round1Left[i*2], round1Left[i*2+1]]);
+            const matchTeams = getMatchOptions([round1Left[i * 2], round1Left[i * 2 + 1]]);
             return (
               <select
                 key={i}
@@ -115,8 +152,10 @@ export default function BracketsView() {
 
         {/* Second Round Right */}
         <div className={styles.secondRoundRight}>
+          Round 2 LEFT
+
           {round2Right.map((teamId, i) => {
-            const matchTeams = getMatchOptions([round1Right[i*2], round1Right[i*2+1]]);
+            const matchTeams = getMatchOptions([round1Right[i * 2], round1Right[i * 2 + 1]]);
             return (
               <select
                 key={i}
@@ -170,6 +209,10 @@ export default function BracketsView() {
             ))}
           </select>
         </div>
+
+        <button onClick={handleSaveStandings}>
+          Save Tournament Standings
+        </button>
 
       </div>
     </div>

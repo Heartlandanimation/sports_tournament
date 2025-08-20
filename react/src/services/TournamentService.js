@@ -8,6 +8,12 @@ export default {
 
     getTournament(){
         return axios.get('/tournament')
+    },
+
+    updateTournamentState(tournamentState, id) {
+
+        console.log(tournamentState);
+        return axios.put(`tournament/update-pairing/${id}`, tournamentState)
     }
 
 

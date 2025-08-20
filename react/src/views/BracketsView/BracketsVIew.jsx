@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import styles from "./BracketsView.module.css";
+import TournamentService from "../../services/TournamentService";
 
 export default function BracketsView() {
   const { id } = useParams();
@@ -74,6 +75,15 @@ export default function BracketsView() {
     };
 
     console.log(updatedTournament);
+
+    TournamentService.updateTournamentState({status : updatedTournament.tournamentState}, id).then(
+
+      (response) => {
+        if(response.status === 200) {
+          alert('Tournament Updated');
+        }
+      }
+    )
   }
 
   return (

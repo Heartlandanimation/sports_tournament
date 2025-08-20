@@ -109,13 +109,18 @@ export default function HomeView() {
 
   return (
     <div className={styles.page}>
+      <div
+        className={styles.mainContent}
+        style={{ backgroundImage: `url(${volleyballImage})` }}
+      >
+
       <main className={styles.main}>
         {/* Decorative animated shapes */}
         <div className={styles.decorBall} aria-hidden="true" />
         <div className={styles.decorCourt} aria-hidden="true" />
         <div className={styles.decorNet} aria-hidden="true" />
 
-        <h1 className={styles.headline}>Where competition meets community!</h1>
+        <h1 className={styles.headline}></h1>
 
         {/* >>> Moved carousel here <<< */}
         <section className={styles.carouselSection} aria-label="Featured images">
@@ -248,6 +253,7 @@ export default function HomeView() {
           </div>
         </section>
       </main>
+      </div>
     </div>
   );
 }

@@ -25,6 +25,7 @@ export default function CreateTournament() {
     entryFee: '',
     prizeDescription: '',
     location: '',
+    tournamentState: '',
     sportName: '',
   });
   const navigate = useNavigate();
@@ -212,6 +213,23 @@ export default function CreateTournament() {
                 <option value="New York">New York</option>
               </select>
             </div>
+
+            <div className={styles.formControl}>
+              <label htmlFor="tournamentState">Tournament state:</label>
+              <input
+                type="number"
+                id="tournamentState"
+                name="tournamentState"
+                min="0"
+                step="1"
+                placeholder="e.g., 100"
+                value={tournament.tournamentState}
+                className={styles.input}
+                required
+                onChange={handleChange}
+              />
+            </div>
+
 
             <button type="submit" className={styles.submitButton}>
               Create Tournament

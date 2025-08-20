@@ -3,6 +3,8 @@ import { useParams } from "react-router-dom";
 import axios from "axios";
 import styles from "./BracketsView.module.css";
 import TournamentService from "../../services/TournamentService";
+import teamsBackground from '../../assets/soccer/SoccerPics/pexels-edgar-wetsing-tankou-322731922-13920037.jpg';
+
 
 export default function BracketsView() {
   const { id } = useParams();
@@ -86,145 +88,318 @@ export default function BracketsView() {
     )
   }
 
+
   return (
+    
+    
     <div className={styles.pageContainer}>
+      {/* Remove the JSON debug */}
+      {/* {JSON.stringify(tournament)} */}
 
-      {JSON.stringify(tournament)}
-
-      <h1 className={styles.heading}>
-        {tournament ? tournament.name : "Loading tournament..."}
-      </h1>
-
-      <div className={styles.bracket}>
-
+      <div
+        className={styles.mainCon}
+        style={{ backgroundImage: `url(${teamsBackground})` }}
+      >
+  
+      <header className={styles.header}>
+        <div>
+          <h1 className={styles.heading}>
+            {tournament ? tournament.name : "Loading tournament..."}
+          </h1>
+          {tournament && (
+            <p className={styles.meta}>
+              {tournament.season} • {tournament.location} • {tournament.startDate} – {tournament.endDate}
+            </p>
+          )}
+        </div>
+  
+        <div className={styles.toolbar}>
+          <button className={styles.primaryBtn} onClick={handleSaveStandings}>
+            Save Tournament Standings
+          </button>
+        </div>
+      </header>
+  
+      <main className={styles.bracket}>
         {/* First Round Left */}
-        <div className={styles.firstRoundLeft}>
-          Round 1 LEFT
+        <div className={`${styles.col} ${styles.firstRoundLeft}`}>
+          <div className={styles.roundTitle}>Round 1 — Left</div>
           {round1Left.map((teamId, i) => (
-            <select
-              key={i}
-              className={styles.select}
-              value={teamId}
-              onChange={e => handleChange(setRound1Left, i, e.target.value, round1Left)}
-            >
-              <option value="">-- Select Team --</option>
-              {teams.filter(t => !round1Left.includes(t.teamId) || t.teamId === teamId)
-                .map(t => (
-                  <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
-                ))}
-            </select>
+            <div key={i} className={styles.selectGroup}>
+              <label className={styles.label}>Match {i + 1}</label>
+              <select
+                className={styles.select}
+                value={teamId}
+                onChange={e => handleChange(setRound1Left, i, e.target.value, round1Left)}
+              >
+                <option value="">-- Select Team --</option>
+                {teams
+                  .filter(t => !round1Left.includes(t.teamId) || t.teamId === teamId)
+                  .map(t => (
+                    <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
+                  ))}
+              </select>
+            </div>
           ))}
         </div>
-
-        {/* First Round Right */}
-        <div className={styles.firstRoundRight}>
-          Round 1 RIGHT
-
-          {round1Right.map((teamId, i) => (
-            <select
-              key={i}
-              className={styles.select}
-              value={teamId}
-              onChange={e => handleChange(setRound1Right, i, e.target.value, round1Right)}
-            >
-              <option value="">-- Select Team --</option>
-              {teams.filter(t => !round1Right.includes(t.teamId) || t.teamId === teamId)
-                .map(t => (
-                  <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
-                ))}
-            </select>
-          ))}
-        </div>
-
+  
         {/* Second Round Left */}
-        <div className={styles.secondRoundLeft}>
-          Round 2 LEFT
-
+        <div className={`${styles.col} ${styles.secondRoundLeft}`}>
+          <div className={styles.roundTitle}>Semifinals — Left</div>
           {round2Left.map((teamId, i) => {
             const matchTeams = getMatchOptions([round1Left[i * 2], round1Left[i * 2 + 1]]);
             return (
-              <select
-                key={i}
-                className={styles.select}
-                value={teamId}
-                onChange={e => setRound2Left(prev => {
-                  const copy = [...prev]; copy[i] = e.target.value; return copy;
-                })}
-              >
-                <option value="">-- Select Winner --</option>
-                {matchTeams.map(t => (
-                  <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
-                ))}
-              </select>
+              <div key={i} className={styles.selectGroup}>
+                <label className={styles.label}>Winner of L{i * 2 + 1} vs L{i * 2 + 2}</label>
+                <select
+                  className={styles.select}
+                  value={teamId}
+                  onChange={e => setRound2Left(prev => {
+                    const copy = [...prev]; copy[i] = e.target.value; return copy;
+                  })}
+                >
+                  <option value="">-- Select Winner --</option>
+                  {matchTeams.map(t => (
+                    <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
+                  ))}
+                </select>
+              </div>
             );
           })}
         </div>
-
-        {/* Second Round Right */}
-        <div className={styles.secondRoundRight}>
-          Round 2 LEFT
-
-          {round2Right.map((teamId, i) => {
-            const matchTeams = getMatchOptions([round1Right[i * 2], round1Right[i * 2 + 1]]);
-            return (
-              <select
-                key={i}
-                className={styles.select}
-                value={teamId}
-                onChange={e => setRound2Right(prev => {
-                  const copy = [...prev]; copy[i] = e.target.value; return copy;
-                })}
-              >
-                <option value="">-- Select Winner --</option>
-                {matchTeams.map(t => (
-                  <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
-                ))}
-              </select>
-            );
-          })}
-        </div>
-
+  
         {/* Finals */}
-        <div className={styles.finals}>
+        <div className={`${styles.col} ${styles.finals}`}>
+          <div className={styles.roundTitle}>Final</div>
           {finals.map((teamId, i) => {
             const matchTeams = getMatchOptions([round2Left[i], round2Right[i]]);
             return (
-              <select
-                key={i}
-                className={styles.select}
-                value={teamId}
-                onChange={e => setFinals(prev => {
-                  const copy = [...prev]; copy[i] = e.target.value; return copy;
-                })}
-              >
-                <option value="">-- Select Finalist --</option>
-                {matchTeams.map(t => (
-                  <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
-                ))}
-              </select>
+              <div key={i} className={styles.selectGroup}>
+                <label className={styles.label}>Finalist</label>
+                <select
+                  className={styles.select}
+                  value={teamId}
+                  onChange={e => setFinals(prev => {
+                    const copy = [...prev]; copy[i] = e.target.value; return copy;
+                  })}
+                >
+                  <option value="">-- Select Finalist --</option>
+                  {matchTeams.map(t => (
+                    <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
+                  ))}
+                </select>
+              </div>
+            );
+          })}
+  
+          <div className={styles.selectGroup}>
+            <label className={styles.label}>Champion</label>
+            <select
+              className={styles.select}
+              value={champion}
+              onChange={e => setChampion(e.target.value)}
+            >
+              <option value="">-- Select Champion --</option>
+              {getMatchOptions(finals).map(t => (
+                <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+  
+        {/* Second Round Right */}
+        <div className={`${styles.col} ${styles.secondRoundRight}`}>
+          <div className={styles.roundTitle}>Semifinals — Right</div>
+          {round2Right.map((teamId, i) => {
+            const matchTeams = getMatchOptions([round1Right[i * 2], round1Right[i * 2 + 1]]);
+            return (
+              <div key={i} className={styles.selectGroup}>
+                <label className={styles.label}>Winner of R{i * 2 + 1} vs R{i * 2 + 2}</label>
+                <select
+                  className={styles.select}
+                  value={teamId}
+                  onChange={e => setRound2Right(prev => {
+                    const copy = [...prev]; copy[i] = e.target.value; return copy;
+                  })}
+                >
+                  <option value="">-- Select Winner --</option>
+                  {matchTeams.map(t => (
+                    <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
+                  ))}
+                </select>
+              </div>
             );
           })}
         </div>
-
-        {/* Champion */}
-        <div className={styles.winner}>
-          <select
-            className={styles.select}
-            value={champion}
-            onChange={e => setChampion(e.target.value)}
-          >
-            <option value="">-- Select Champion --</option>
-            {getMatchOptions(finals).map(t => (
-              <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
-            ))}
-          </select>
+  
+        {/* First Round Right */}
+        <div className={`${styles.col} ${styles.firstRoundRight}`}>
+          <div className={styles.roundTitle}>Round 1 — Right</div>
+          {round1Right.map((teamId, i) => (
+            <div key={i} className={styles.selectGroup}>
+              <label className={styles.label}>Match {i + 1}</label>
+              <select
+                className={styles.select}
+                value={teamId}
+                onChange={e => handleChange(setRound1Right, i, e.target.value, round1Right)}
+              >
+                <option value="">-- Select Team --</option>
+                {teams
+                  .filter(t => !round1Right.includes(t.teamId) || t.teamId === teamId)
+                  .map(t => (
+                    <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
+                  ))}
+              </select>
+            </div>
+          ))}
         </div>
-
-        <button onClick={handleSaveStandings}>
-          Save Tournament Standings
-        </button>
-
+        
+      </main>
       </div>
     </div>
   );
 }
+  
+
+//   return (
+//     <div className={styles.pageContainer}>
+
+//       {JSON.stringify(tournament)}
+
+//       <h1 className={styles.heading}>
+//         {tournament ? tournament.name : "Loading tournament..."}
+//       </h1>
+
+//       <div className={styles.bracket}>
+
+//         {/* First Round Left */}
+//         <div className={styles.firstRoundLeft}>
+//           Round 1 LEFT
+//           {round1Left.map((teamId, i) => (
+//             <select
+//               key={i}
+//               className={styles.select}
+//               value={teamId}
+//               onChange={e => handleChange(setRound1Left, i, e.target.value, round1Left)}
+//             >
+//               <option value="">-- Select Team --</option>
+//               {teams.filter(t => !round1Left.includes(t.teamId) || t.teamId === teamId)
+//                 .map(t => (
+//                   <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
+//                 ))}
+//             </select>
+//           ))}
+//         </div>
+
+//         {/* First Round Right */}
+//         <div className={styles.firstRoundRight}>
+//           Round 1 RIGHT
+
+//           {round1Right.map((teamId, i) => (
+//             <select
+//               key={i}
+//               className={styles.select}
+//               value={teamId}
+//               onChange={e => handleChange(setRound1Right, i, e.target.value, round1Right)}
+//             >
+//               <option value="">-- Select Team --</option>
+//               {teams.filter(t => !round1Right.includes(t.teamId) || t.teamId === teamId)
+//                 .map(t => (
+//                   <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
+//                 ))}
+//             </select>
+//           ))}
+//         </div>
+
+//         {/* Second Round Left */}
+//         <div className={styles.secondRoundLeft}>
+//           Round 2 LEFT
+
+//           {round2Left.map((teamId, i) => {
+//             const matchTeams = getMatchOptions([round1Left[i * 2], round1Left[i * 2 + 1]]);
+//             return (
+//               <select
+//                 key={i}
+//                 className={styles.select}
+//                 value={teamId}
+//                 onChange={e => setRound2Left(prev => {
+//                   const copy = [...prev]; copy[i] = e.target.value; return copy;
+//                 })}
+//               >
+//                 <option value="">-- Select Winner --</option>
+//                 {matchTeams.map(t => (
+//                   <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
+//                 ))}
+//               </select>
+//             );
+//           })}
+//         </div>
+
+//         {/* Second Round Right */}
+//         <div className={styles.secondRoundRight}>
+//           Round 2 LEFT
+
+//           {round2Right.map((teamId, i) => {
+//             const matchTeams = getMatchOptions([round1Right[i * 2], round1Right[i * 2 + 1]]);
+//             return (
+//               <select
+//                 key={i}
+//                 className={styles.select}
+//                 value={teamId}
+//                 onChange={e => setRound2Right(prev => {
+//                   const copy = [...prev]; copy[i] = e.target.value; return copy;
+//                 })}
+//               >
+//                 <option value="">-- Select Winner --</option>
+//                 {matchTeams.map(t => (
+//                   <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
+//                 ))}
+//               </select>
+//             );
+//           })}
+//         </div>
+
+//         {/* Finals */}
+//         <div className={styles.finals}>
+//           {finals.map((teamId, i) => {
+//             const matchTeams = getMatchOptions([round2Left[i], round2Right[i]]);
+//             return (
+//               <select
+//                 key={i}
+//                 className={styles.select}
+//                 value={teamId}
+//                 onChange={e => setFinals(prev => {
+//                   const copy = [...prev]; copy[i] = e.target.value; return copy;
+//                 })}
+//               >
+//                 <option value="">-- Select Finalist --</option>
+//                 {matchTeams.map(t => (
+//                   <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
+//                 ))}
+//               </select>
+//             );
+//           })}
+//         </div>
+
+//         {/* Champion */}
+//         <div className={styles.winner}>
+//           <select
+//             className={styles.select}
+//             value={champion}
+//             onChange={e => setChampion(e.target.value)}
+//           >
+//             <option value="">-- Select Champion --</option>
+//             {getMatchOptions(finals).map(t => (
+//               <option key={t.teamId} value={t.teamId}>{t.teamName}</option>
+//             ))}
+//           </select>
+//         </div>
+
+//         <button onClick={handleSaveStandings}>
+//           Save Tournament Standings
+//         </button>
+
+//       </div>
+//     </div>
+//   );
+// }

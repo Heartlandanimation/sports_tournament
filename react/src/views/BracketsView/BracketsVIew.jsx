@@ -51,6 +51,42 @@ export default function BracketsView() {
       .filter(Boolean);
   };
 
+  // Converts the CSV in tournament.tournamentState back into your round arrays
+function hydrateFromState(csv) {
+  if (!csv) return null;
+  const parts = csv.split(",");
+  // expected layout: 4 + 4 + 2 + 2 + 2 + 1 = 15
+  if (parts.length < 15) return null;
+
+  // keep values as strings so they drop straight into <select value="">
+  const v = (x) => (x && x !== "X" ? String(x) : "");
+
+  let i = 0;
+  const r1L = [v(parts[i++]), v(parts[i++]), v(parts[i++]), v(parts[i++])];
+  const r1R = [v(parts[i++]), v(parts[i++]), v(parts[i++]), v(parts[i++])];
+  const r2L = [v(parts[i++]), v(parts[i++])];
+  const r2R = [v(parts[i++]), v(parts[i++])];
+  const fnl = [v(parts[i++]), v(parts[i++])];
+  const champ = v(parts[i++]);
+
+  return { r1L, r1R, r2L, r2R, fnl, champ };
+}
+
+
+useEffect(() => {
+  if (!tournament?.tournamentState) return;
+  const parsed = hydrateFromState(tournament.tournamentState);
+  if (!parsed) return;
+
+  setRound1Left(parsed.r1L);
+  setRound1Right(parsed.r1R);
+  setRound2Left(parsed.r2L);
+  setRound2Right(parsed.r2R);
+  setFinals(parsed.fnl);
+  setChampion(parsed.champ);
+}, [tournament]);
+
+
 
 
   const buildTournamentStateString = () => {

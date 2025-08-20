@@ -15,47 +15,38 @@ import BrowsePlayersView from './views/BrowsePlayersView/BrowsePlayersView.jsx';
 import CreateTeamView from './views/CreateTeamView/CreateTeamView.jsx';
 import BracketsView from './views/BracketsView/BracketsVIew.jsx';
 
-
+import styles from './App.module.css';   // <-- import styles
 
 export default function App() {
-
   return (
-    <>
     <BrowserRouter>
-      <div id="app">
-          <MainNav />
-          <main id="main-content">
-            <Routes>
-
-              <Route path="/register" element={<RegisterView />} />
-              <Route path="/createTournament" element={<CreateTournament/>}/>
-              <Route path="/browseTournaments" element={<BrowseTournaments/>}/>
-              <Route path="/createTeam" element={<CreateTeamView/>}/>
-              <Route path="/viewTeams" element={<TeamsView/>}/>
-              <Route path="/joinTeam" element={<JoinTeamView/>}/>
-              <Route path="/joinTournament" element={<JoinTournamentView/>}/>
-              <Route path="/" element={<HomeView />} />
-              <Route path="/login" element={<LoginView />} />
-              <Route path="/logout" element={<LogoutView />} />
-              <Route path="/browseUsers" element={<BrowsePlayersView />} />
-              <Route path="/tournament/:id" element={<BracketsView/>}/>
-              
-
-              <Route
-                path="/userProfile"
-                element={
-                  <ProtectedRoute>
-                    <UserProfileView />
-                  </ProtectedRoute>
-                }
-              />
-              
-              
-            </Routes>
-
-          </main>
+      <div className={styles.app}>
+        <MainNav />
+        <main className={styles.mainContent}>
+          <Routes>
+            <Route path="/register" element={<RegisterView />} />
+            <Route path="/createTournament" element={<CreateTournament />} />
+            <Route path="/browseTournaments" element={<BrowseTournaments />} />
+            <Route path="/createTeam" element={<CreateTeamView />} />
+            <Route path="/viewTeams" element={<TeamsView />} />
+            <Route path="/joinTeam" element={<JoinTeamView />} />
+            <Route path="/joinTournament" element={<JoinTournamentView />} />
+            <Route path="/" element={<HomeView />} />
+            <Route path="/login" element={<LoginView />} />
+            <Route path="/logout" element={<LogoutView />} />
+            <Route path="/browseUsers" element={<BrowsePlayersView />} />
+            <Route path="/tournament/:id" element={<BracketsView />} />
+            <Route
+              path="/userProfile"
+              element={
+                <ProtectedRoute>
+                  <UserProfileView />
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </main>
       </div>
     </BrowserRouter>
-    </>
   );
 }

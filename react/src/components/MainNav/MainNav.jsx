@@ -69,25 +69,19 @@ export default function MainNav() {
 
       {/* Profile - Login - Log-out */}
       {user ? (
-        <>
-          <div className="nav-link">
-            <NavLink to="/userProfile">
-              Profile
-            </NavLink>
-          </div>
-          <div className="nav-link">
-            <Link to="/logout">
-              Logout
-            </Link>
-          </div>
-        </>
-      ) : (
-        <div className="nav-link">
-          <NavLink to="/login">
-            Login
-          </NavLink>
-        </div>
-      )}
+  <>
+    <div className={styles.navLink}>
+      <NavLink to="/userProfile">Profile</NavLink>
+    </div>
+    <div className={styles.navLink}>
+      <Link to="/logout">Logout</Link>
+    </div>
+  </>
+) : (
+  <div className={styles.navLink}>
+    <NavLink to="/login">Login</NavLink>
+  </div>
+)}
 
 
 

@@ -1,0 +1,12 @@
+
+.app {
+    display: flex;          /* nav + main side by side */
+    min-height: 100vh;
+    background: #e8f8f0;    /* light green background behind sidebar */
+  }
+  
+  .mainContent {
+    flex: 1;
+    background: #5e7e65;       /* keep content area white */
+    padding: 2rem;
+  }

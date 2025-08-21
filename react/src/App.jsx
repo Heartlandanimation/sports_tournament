@@ -14,6 +14,7 @@ import BrowseTournaments from './views/BrowseTournamentView/BrowseTournaments.js
 import BrowsePlayersView from './views/BrowsePlayersView/BrowsePlayersView.jsx';
 import CreateTeamView from './views/CreateTeamView/CreateTeamView.jsx';
 import BracketsView from './views/BracketsView/BracketsVIew.jsx';
+import OurTeamView from './views/OurTeamView/OurTeamView.jsx';
 
 import FooterView from './FooterView/FooterView'; // site-wide footer
 import styles from './App.module.css';
@@ -39,6 +40,7 @@ export default function App() {
               <Route path="/logout" element={<LogoutView />} />
               <Route path="/browseUsers" element={<BrowsePlayersView />} />
               <Route path="/tournament/:id" element={<BracketsView />} />
+              <Route path="/ourTeam" element={<OurTeamView />} />
               <Route
                 path="/userProfile"
                 element={

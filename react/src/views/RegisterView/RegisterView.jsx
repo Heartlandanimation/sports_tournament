@@ -115,7 +115,7 @@ export default function RegisterView() {
                 required
               >
                 <option value="">-- Select a role --</option>
-                <option value="ADMIN">Admin</option>
+                <option value="ADMIN">Organizer</option>
                 <option value="PLAYER">Player</option>
                 <option value="CAPTAIN">Captain</option>
               </select>
